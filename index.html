@@ -4,8 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DISHA PYQ — RPSC, RAS, CET, REET &amp; Patwari Bilingual PYQ Practice</title>
-    <meta name="description" content="DISHA PYQ: राजस्थान (RPSC, RSSB) व राष्ट्रीय प्रतियोगी परीक्षाओं के द्विभाषी (Hindi &amp; English) Official PYQ, 5th-Option (E) OMR मॉक टेस्ट और Disha AI Tutor — 16,004+ प्रश्न।" />
-    <meta name="robots" content="index, follow" />
+    <meta name="description" content="DISHA PYQ: राजस्थान (RPSC, RSSB) व राष्ट्रीय प्रतियोगी परीक्षाओं के द्विभाषी (Hindi &amp; English) Official PYQ, 5th-Option (E) OMR मॉक टेस्ट और Disha AI Tutor — 16,004+ प्रश्न बिल्कुल फ़्री।" />
+    <meta name="author" content="DISHA PYQ Editorial Team" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <link rel="canonical" href="https://dishapyq.online/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -13,6 +14,8 @@
     <meta name="theme-color" content="#FAF9F7" />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DISHA PYQ" />
+    <meta property="og:locale" content="hi_IN" />
     <meta property="og:title" content="DISHA PYQ — Bilingual PYQ Vault &amp; 5th-Option OMR Mock Tests" />
     <meta property="og:description" content="16,004+ bilingual MCQs, Official PYQ Vault, 5th-Option (E) OMR simulation, and Disha AI Tutor for RPSC RAS, CET, REET, Patwari, LDC, Police, SSC &amp; UPSC." />
     <meta property="og:url" content="https://dishapyq.online/" />
@@ -31,15 +34,25 @@
         "@graph": [
           {
             "@type": "Organization",
+            "@id": "https://dishapyq.online/#organization",
             "name": "DISHA PYQ",
             "url": "https://dishapyq.online/",
-            "logo": "https://dishapyq.online/favicon.png",
-            "email": "support@dishapyq.online"
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://dishapyq.online/favicon.png",
+              "width": 192,
+              "height": 192
+            },
+            "email": "support@dishapyq.online",
+            "description": "Independent bilingual competitive-exam preparation platform for Rajasthan (RPSC, RSSB) and national exams."
           },
           {
             "@type": "WebSite",
+            "@id": "https://dishapyq.online/#website",
             "name": "DISHA PYQ",
-            "url": "https://dishapyq.online/"
+            "url": "https://dishapyq.online/",
+            "publisher": { "@id": "https://dishapyq.online/#organization" },
+            "inLanguage": ["hi-IN", "en-IN"]
           },
           {
             "@type": "MobileApplication",
@@ -70,6 +83,22 @@
               },
               {
                 "@type": "Question",
+                "name": "How does the RPSC/RSSB 5th-Option (E) OMR rule work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If you do not want to attempt a question, you must fill the 5th bubble (Option E) to avoid penalty. Leaving more than 10% of questions completely blank can lead to disqualification under RPSC/RSSB exam rules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are questions available in both Hindi and English?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Questions, options, and AI explanations across the 16,004+ live question bank are available bilingually in both Hindi and English."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Is DISHA PYQ affiliated with Disha Publication or RPSC/RSSB?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -83,40 +112,49 @@
     </script>
     <script src="/app.js" defer></script>
     <script defer src="/ga-init.js"></script>
-</head>
+  </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
       <div class="container nav-wrap">
         <a class="brand" href="/">
-          <img src="/assets/brand-logo.webp" alt="DISHA PYQ logo" width="34" height="34" />
+          <img src="/assets/brand-logo.webp" alt="DISHA PYQ logo" width="32" height="32" />
           <span>DISHA <span class="accent">PYQ</span></span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Main navigation">
           <a href="#features"><span class="hi">फ़ीचर्स</span><span class="en">Features</span></a>
-          <a href="/news/"><span class="hi">Exam Guides</span><span class="en">Exam Guides</span></a>
           <a href="#exams"><span class="hi">परीक्षाएँ</span><span class="en">Exams</span></a>
+          <a href="/news/"><span class="hi">Exam Guides</span><span class="en">Exam Guides</span></a>
           <a href="/pricing"><span class="hi">फ़्री व VIP</span><span class="en">Pricing</span></a>
           <a href="/compare/"><span class="hi">तुलना</span><span class="en">Compare</span></a>
           <a href="/about"><span class="hi">परिचय</span><span class="en">About</span></a>
-          <a href="https://app.dishapyq.online" class="btn btn-primary btn-sm"><span class="hi">Web App खोलें ↗</span><span class="en">Open Web App ↗</span></a>
+          <a href="https://app.dishapyq.online" class="btn btn-primary btn-sm">
+            <span class="hi">Web App खोलें</span>
+            <span class="en">Open Web App</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
         </nav>
 
         <div class="nav-controls">
-          <button class="chip-btn" id="langToggle" type="button" title="Switch language">EN</button>
-          <button class="mobile-toggle" id="mobileMenu" type="button" aria-label="Menu">☰</button>
+          <div class="segmented" role="group" aria-label="Language switch">
+            <button type="button" data-set-lang="hi" class="is-active" aria-pressed="true">हि</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="mobile-toggle" id="mobileMenu" type="button" aria-label="Menu" aria-expanded="false">☰</button>
         </div>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="hero">
         <div class="container hero-grid">
           <div>
             <div class="badge">
-              <span class="dot"></span>
-              <span class="hi">RPSC • RSSB • 5th Option (E) OMR तैयार</span>
-              <span class="en">RPSC • RSSB • 5th Option (E) OMR Ready</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="hi">RPSC · RSSB · 5th Option (E) OMR तैयार</span>
+              <span class="en">RPSC · RSSB · 5th Option (E) OMR Ready</span>
             </div>
 
             <h1>
@@ -128,64 +166,93 @@
               आधिकारिक PYQ Vault, 5th-Option (E) OMR मॉक टेस्ट (1/3rd नेगेटिव मार्किंग के साथ), और Disha AI Tutor — हिंदी व अंग्रेज़ी दोनों में, बिना किसी भटकाव के।
             </p>
             <p class="lead en">
-              Official PYQ Vault, 5th-Option (E) OMR Mock Tests with 1/3rd negative marking, and Disha AI Tutor — completely bilingual (Hindi &amp; English), distraction-free.
+              Official PYQ Vault, 5th-Option (E) OMR Mock Tests with 1/3rd negative marking, and Disha AI Tutor — completely bilingual in Hindi &amp; English, built for deep focus.
             </p>
 
             <div class="cta-row">
               <a class="btn btn-primary" href="https://app.dishapyq.online">
-                <span class="hi">🚀 Web App शुरू करें</span>
-                <span class="en">🚀 Launch Web App</span>
+                <span class="hi">Web App शुरू करें</span>
+                <span class="en">Launch Web App</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
               <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">
-                <span class="hi">▶ Google Play ऐप</span>
-                <span class="en">▶ Get on Google Play</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span class="hi">Google Play ऐप</span>
+                <span class="en">Get on Google Play</span>
               </a>
             </div>
+
+            <div class="trust-row">
+              <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>100% Free Core (₹0)</span>
+              <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hindi &amp; English</span>
+              <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Offline PWA + Android</span>
+            </div>
+
             <p class="hero-note">
-              <span class="hi">मेन वेबसाइट: <strong>dishapyq.online</strong> · पूरा ऐप (PWA): <strong>app.dishapyq.online</strong></span>
-              <span class="en">Main Website: <strong>dishapyq.online</strong> · Full Web App (PWA): <strong>app.dishapyq.online</strong></span>
+              <span class="hi">वेबसाइट: <strong>dishapyq.online</strong> · इंटरैक्टिव ऐप (PWA): <strong>app.dishapyq.online</strong></span>
+              <span class="en">Guides &amp; Hub: <strong>dishapyq.online</strong> · Full Web App (PWA): <strong>app.dishapyq.online</strong></span>
             </p>
           </div>
 
-          <aside class="omr-card" aria-label="Interactive 5th Option OMR preview">
+          <aside class="omr-card" id="omrSimulator" aria-label="Interactive 5th Option OMR simulator">
             <div class="omr-top">
-              <span class="omr-pill">5-Option OMR Demo</span>
-              <span class="tabular">−1/3 Neg. Marking</span>
+              <span class="omr-pill"><span class="dot" aria-hidden="true"></span><span id="omrTag">Raj. Geography · PYQ</span></span>
+              <span class="omr-meta-right">
+                <span class="omr-score" id="omrScore">Score: 0.00</span>
+              </span>
             </div>
-            <p class="omr-q hi">क्षेत्रफल की दृष्टि से राजस्थान का सबसे बड़ा ज़िला कौन-सा है?</p>
-            <p class="omr-q en">Which is the largest district of Rajasthan by area?</p>
-            <div class="omr-options">
-              <button type="button" class="omr-opt" data-status="wrong"><span class="bubble">A</span><span class="hi">बाड़मेर</span><span class="en">Barmer</span></button>
-              <button type="button" class="omr-opt" data-status="correct"><span class="bubble">B</span><span class="hi">जैसलमेर</span><span class="en">Jaisalmer</span></button>
-              <button type="button" class="omr-opt" data-status="wrong"><span class="bubble">C</span><span class="hi">बीकानेर</span><span class="en">Bikaner</span></button>
-              <button type="button" class="omr-opt" data-status="wrong"><span class="bubble">D</span><span class="hi">जोधपुर</span><span class="en">Jodhpur</span></button>
-              <button type="button" class="omr-opt" data-status="skip"><span class="bubble">E</span><span class="hi">अनुत्तरित प्रश्न (Skip — 0 अंक)</span><span class="en">Question not attempted (0 marks)</span></button>
+
+            <div class="omr-tabs" role="tablist" aria-label="Sample questions">
+              <button type="button" class="omr-tab is-active" role="tab" aria-selected="true">Q1</button>
+              <button type="button" class="omr-tab" role="tab" aria-selected="false">Q2</button>
+              <button type="button" class="omr-tab" role="tab" aria-selected="false">Q3</button>
             </div>
-            <div class="omr-feedback" id="omrFeedback">
-              <span class="hi">किसी भी ऑप्शन पर क्लिक करके OMR नियम आज़माएँ।</span>
-              <span class="en">Tap any option to try the 5th-Option OMR rule.</span>
+
+            <p class="omr-q" id="omrQuestion">क्षेत्रफल की दृष्टि से राजस्थान का सबसे बड़ा ज़िला कौन-सा है?</p>
+
+            <div class="omr-options" id="omrOptions">
+              <button type="button" class="omr-opt" data-status="wrong"><span class="bubble">A</span><span>बाड़मेर</span></button>
+              <button type="button" class="omr-opt" data-status="correct"><span class="bubble">B</span><span>जैसलमेर</span></button>
+              <button type="button" class="omr-opt" data-status="wrong"><span class="bubble">C</span><span>बीकानेर</span></button>
+              <button type="button" class="omr-opt" data-status="wrong"><span class="bubble">D</span><span>जोधपुर</span></button>
+              <button type="button" class="omr-opt" data-status="skip"><span class="bubble">E</span><span>अनुत्तरित प्रश्न (Skip — 0 अंक)</span></button>
+            </div>
+
+            <div class="omr-feedback" id="omrFeedback" aria-live="polite">
+              किसी भी ऑप्शन पर क्लिक करके 5th-Option OMR नियम आज़माएँ।
+            </div>
+
+            <div class="omr-footer">
+              <span class="tabular">+1 Correct · −1/3 Wrong · 0 Skip (E)</span>
+              <button type="button" class="btn-ghost" id="omrNext" style="font-size:12px;font-weight:600;border:0;background:transparent;cursor:pointer;padding:0;color:var(--accent);">अगला प्रश्न →</button>
             </div>
           </aside>
         </div>
       </section>
 
-      <section class="stats-strip">
-        <div class="container stats-grid">
-          <div class="stat-card">
-            <div class="stat-num">16,004</div>
-            <div class="stat-label"><span class="hi">द्विभाषी MCQs (लाइव बैंक)</span><span class="en">Bilingual MCQs (Live Bank)</span></div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">7</div>
-            <div class="stat-label"><span class="hi">मुख्य विषय कवर</span><span class="en">Core Subjects Covered</span></div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">719+</div>
-            <div class="stat-label"><span class="hi">CET 12th आधिकारिक PYQs</span><span class="en">CET 12th Official PYQs</span></div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">₹0</div>
-            <div class="stat-label"><span class="hi">कोर प्रैक्टिस बिल्कुल फ़्री</span><span class="en">Core Practice 100% Free</span></div>
+      <section class="stats-strip" aria-label="Platform metrics">
+        <div class="container">
+          <div class="metrics-band">
+            <div class="metric-cell">
+              <span class="metric-eyebrow"><span class="hi">प्रश्न बैंक</span><span class="en">Question Bank</span></span>
+              <div class="metric-num">16,004</div>
+              <div class="stat-label"><span class="hi">द्विभाषी MCQs लाइव</span><span class="en">Verified Bilingual MCQs</span></div>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-eyebrow"><span class="hi">आधिकारिक PYQs</span><span class="en">Official PYQs</span></span>
+              <div class="metric-num">719+</div>
+              <div class="stat-label"><span class="hi">CET 12th शिफ्ट प्रश्नपत्र</span><span class="en">CET 12th Shift Papers</span></div>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-eyebrow"><span class="hi">तैयारी गाइड्स</span><span class="en">Study Library</span></span>
+              <div class="metric-num">41</div>
+              <div class="stat-label"><span class="hi">सत्यापित परीक्षा गाइड्स</span><span class="en">Verified Exam Guides</span></div>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-eyebrow"><span class="hi">शुरुआती शुल्क</span><span class="en">Core Access</span></span>
+              <div class="metric-num">₹0</div>
+              <div class="stat-label"><span class="hi">कोर प्रैक्टिस बिल्कुल फ़्री</span><span class="en">Free on Web &amp; Android</span></div>
+            </div>
           </div>
         </div>
       </section>
@@ -193,59 +260,101 @@
       <section class="section" id="features">
         <div class="container">
           <div class="section-head">
-            <span class="eyebrow"><span class="hi">कोर फ़ीचर्स</span><span class="en">Core Features</span></span>
-            <h2><span class="hi">पढ़ाई से लेकर रैंक तक — सब एक जगह</span><span class="en">From Practice to Merit Rank — Built for Serious Aspirants</span></h2>
-            <p><span class="hi">सारे इंटरैक्टिव टेस्ट और प्रैक्टिस टूल्स तेज़ व इंस्टॉल करने योग्य <strong>app.dishapyq.online</strong> वेब ऐप पर उपलब्ध हैं।</span><span class="en">Every interactive test, AI explanation, and revision tool runs on the dedicated <strong>app.dishapyq.online</strong> Web App / PWA.</span></p>
+            <span class="eyebrow"><span class="hi">कोर फ़ीचर्स</span><span class="en">Core Platform</span></span>
+            <h2><span class="hi">पढ़ाई से लेकर रैंक तक — सब एक जगह</span><span class="en">Everything You Need From Practice to Merit Rank</span></h2>
+            <p><span class="hi">सभी इंटरैक्टिव टेस्ट, AI व्याख्या और रिवीज़न टूल्स हमारे तेज़ <strong>app.dishapyq.online</strong> वेब ऐप पर उपलब्ध हैं।</span><span class="en">Every interactive test, AI explanation, and revision workflow runs seamlessly on <strong>app.dishapyq.online</strong>.</span></p>
           </div>
           <div class="grid-3">
             <article class="card">
-              <div class="card-icon">📚</div>
-              <h3><span class="hi">Official PYQ Vault</span><span class="en">Official PYQ Vault</span></h3>
-              <p><span class="hi">आधिकारिक उत्तर कुंजी और विस्तृत व्याख्या के साथ RPSC/RSSB के पिछले वर्षों के प्रश्नपत्र।</span><span class="en">Real RPSC &amp; RSSB previous year question papers with official answer keys and explanations.</span></p>
+              <div class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg></div>
+              <h3>Official PYQ Vault</h3>
+              <p><span class="hi">आधिकारिक उत्तर कुंजी और विस्तृत व्याख्या के साथ RPSC व RSSB के पिछले वर्षों के प्रश्नपत्र।</span><span class="en">Authentic RPSC &amp; RSSB previous year question papers paired with official answer keys and explanations.</span></p>
             </article>
             <article class="card">
-              <div class="card-icon emerald">🎯</div>
-              <h3><span class="hi">5th-Option (E) OMR टेस्ट</span><span class="en">5th-Option (E) OMR Mode</span></h3>
-              <p><span class="hi">असली परीक्षा नियम: 1/3rd नेगेटिव मार्किंग, 10% खाली प्रश्न नियम और राज्य-स्तरीय रैंक।</span><span class="en">Authentic exam rules: 1/3rd negative marking, 10% blank-question rule, and state-wide rank.</span></p>
+              <div class="card-icon emerald"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+              <h3>5th-Option (E) OMR Mode</h3>
+              <p><span class="hi">असली परीक्षा नियम: 1/3rd नेगेटिव मार्किंग, 10% खाली प्रश्न नियम और लाइव राज्य-स्तरीय रैंक।</span><span class="en">Real exam simulation with 1/3rd negative marking, the 10% blank-question check, and live merit ranking.</span></p>
             </article>
             <article class="card">
-              <div class="card-icon indigo">✨</div>
-              <h3><span class="hi">Disha AI Tutor</span><span class="en">Disha AI Tutor</span></h3>
-              <p><span class="hi">हर कठिन सवाल का हिंदी व अंग्रेज़ी में स्टेप-बाय-स्टेप स्पष्टीकरण तुरंत पाएँ।</span><span class="en">Instant step-by-step bilingual explanations whenever you get stuck on a concept.</span></p>
+              <div class="card-icon indigo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></div>
+              <h3>Disha AI Tutor</h3>
+              <p><span class="hi">हर कठिन सवाल का हिंदी व अंग्रेज़ी में स्टेप-बाय-स्टेप स्पष्टीकरण तुरंत पाएँ।</span><span class="en">Instant bilingual step-by-step explanations whenever you hit a tricky concept or doubt.</span></p>
             </article>
             <article class="card">
-              <div class="card-icon amber">🔁</div>
-              <h3><span class="hi">Mistake Revision Bank</span><span class="en">Mistake Revision Bank</span></h3>
-              <p><span class="hi">गलत हुए प्रश्न अपने-आप सेव होते हैं — परीक्षा से पहले स्मार्ट रिवीज़न करें।</span><span class="en">Automatically tracks wrong attempts so you revise weak areas before exam day.</span></p>
+              <div class="card-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
+              <h3>Mistake Revision Bank</h3>
+              <p><span class="hi">गलत हुए प्रश्न अपने-आप सेव होते हैं — परीक्षा से पहले कमज़ोर टॉपिक्स का स्मार्ट रिवीज़न।</span><span class="en">Wrong attempts are automatically saved so you can target weak areas before exam day.</span></p>
             </article>
             <article class="card">
-              <div class="card-icon sky">📰</div>
-              <h3><span class="hi">Daily Current Affairs</span><span class="en">Daily Current Affairs</span></h3>
-              <p><span class="hi">राजस्थान व राष्ट्रीय समसामयिकी के परीक्षा-उपयोगी प्रश्न और गाइड्स।</span><span class="en">Exam-focused Rajasthan &amp; national current affairs paired with study guides.</span></p>
+              <div class="card-icon sky"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div>
+              <h3>Daily Current Affairs</h3>
+              <p><span class="hi">राजस्थान व राष्ट्रीय समसामयिकी के परीक्षा-उपयोगी प्रश्न और विस्तृत अध्ययन गाइड्स।</span><span class="en">Exam-focused Rajasthan &amp; national current affairs paired with structured study guides.</span></p>
             </article>
             <article class="card">
-              <div class="card-icon crimson">📱</div>
-              <h3><span class="hi">Android + PWA (Offline)</span><span class="en">Android + Offline PWA</span></h3>
-              <p><span class="hi">Google Play ऐप और डेस्कटॉप/iOS पर इंस्टॉल होने वाला हल्का वेब ऐप — तीनों थीम के साथ।</span><span class="en">Use on Android via Google Play or install the lightweight PWA with Daylight, Ink &amp; AMOLED themes.</span></p>
+              <div class="card-icon crimson"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+              <h3>Android + Offline PWA</h3>
+              <p><span class="hi">Google Play ऐप डाउनलोड करें या डेस्कटॉप/iOS पर हल्का ऑफ़लाइन PWA इंस्टॉल करें।</span><span class="en">Install from Google Play on Android or run the fast offline-ready PWA on desktop and iOS.</span></p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" id="subjects">
         <div class="container">
-          <div class="section-head">
-            <span class="eyebrow"><span class="hi">लाइव प्रश्न बैंक</span><span class="en">Live Question Bank</span></span>
-            <h2><span class="hi">विषयवार द्विभाषी MCQs (16,004)</span><span class="en">Subject-wise Bilingual MCQs (16,004)</span></h2>
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow"><span class="hi">लाइव प्रश्न बैंक</span><span class="en">Question Bank Breakdown</span></span>
+              <h2><span class="hi">विषयवार द्विभाषी MCQs (16,004)</span><span class="en">Subject-wise Distribution (16,004 MCQs)</span></h2>
+              <p><span class="hi">किसी भी विषय पर क्लिक करके उसके dedicated PYQ हब और तैयारी गाइड्स देखें।</span><span class="en">Select any subject below to explore its dedicated PYQ landing page and topic overview.</span></p>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://app.dishapyq.online/topics">
+              <span class="hi">सभी विषय प्रैक्टिस करें</span>
+              <span class="en">Practice All Topics</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
           </div>
-          <div class="subject-grid">
-            <a class="subject-item" href="https://app.dishapyq.online/topics/rajasthan-geography"><strong>Rajasthan Geography</strong><span>5,908</span></a>
-            <a class="subject-item" href="https://app.dishapyq.online/topics/rajasthan-art-culture"><strong>Art &amp; Culture</strong><span>3,870</span></a>
-            <a class="subject-item" href="https://app.dishapyq.online/topics/rajasthan-history"><strong>Rajasthan History</strong><span>3,398</span></a>
-            <a class="subject-item" href="https://app.dishapyq.online/topics/rajasthan-polity"><strong>Rajasthan Polity</strong><span>1,377</span></a>
-            <a class="subject-item" href="https://app.dishapyq.online/topics"><strong>Rajasthan Adhyayan 10th</strong><span>1,250</span></a>
-            <a class="subject-item" href="https://app.dishapyq.online/topics/current-affairs"><strong>Current Affairs</strong><span>120</span></a>
-            <a class="subject-item" href="https://app.dishapyq.online/topics/general-science"><strong>Science 10th</strong><span>81</span></a>
+
+          <div class="subject-bar-grid">
+            <a class="subject-bar-card" href="/topics/rajasthan-geography">
+              <div class="subject-bar-head"><strong>Rajasthan Geography</strong><span class="subject-bar-count">5,908 MCQs</span></div>
+              <div class="subject-bar-track"><div class="subject-bar-fill" style="width:100%"></div></div>
+              <div class="subject-bar-meta"><span>Physiography, Rivers, Climate &amp; Districts</span><span class="subject-share">36.9%</span></div>
+            </a>
+            <a class="subject-bar-card" href="/topics/rajasthan-art-culture">
+              <div class="subject-bar-head"><strong>Art &amp; Culture</strong><span class="subject-bar-count">3,870 MCQs</span></div>
+              <div class="subject-bar-track"><div class="subject-bar-fill" style="width:65.5%"></div></div>
+              <div class="subject-bar-meta"><span>Forts, Folk Arts, Fairs &amp; Architecture</span><span class="subject-share">24.2%</span></div>
+            </a>
+            <a class="subject-bar-card" href="/topics/rajasthan-history">
+              <div class="subject-bar-head"><strong>Rajasthan History</strong><span class="subject-bar-count">3,398 MCQs</span></div>
+              <div class="subject-bar-track"><div class="subject-bar-fill" style="width:57.5%"></div></div>
+              <div class="subject-bar-meta"><span>Civilizations, Dynasties &amp; 1857 Revolt</span><span class="subject-share">21.2%</span></div>
+            </a>
+            <a class="subject-bar-card" href="/topics/rajasthan-polity">
+              <div class="subject-bar-head"><strong>Rajasthan Polity</strong><span class="subject-bar-count">1,377 MCQs</span></div>
+              <div class="subject-bar-track"><div class="subject-bar-fill" style="width:23.3%"></div></div>
+              <div class="subject-bar-meta"><span>Governor, Legislature &amp; Panchayati Raj</span><span class="subject-share">8.6%</span></div>
+            </a>
+            <a class="subject-bar-card" href="/topics/rajasthan-economy">
+              <div class="subject-bar-head"><strong>Rajasthan Economy</strong><span class="subject-bar-count">Hub</span></div>
+              <div class="subject-bar-track"><div class="subject-bar-fill" style="width:21.2%"></div></div>
+              <div class="subject-bar-meta"><span>Budget, Schemes &amp; Agriculture</span><span class="subject-share">Guide</span></div>
+            </a>
+            <a class="subject-bar-card" href="/topics/hindi-grammar">
+              <div class="subject-bar-head"><strong>Hindi Grammar</strong><span class="subject-bar-count">Hub</span></div>
+              <div class="subject-bar-track"><div class="subject-bar-fill" style="width:16%"></div></div>
+              <div class="subject-bar-meta"><span>Sandhi, Samas, Shuddhi &amp; Vocabulary</span><span class="subject-share">Guide</span></div>
+            </a>
+            <a class="subject-bar-card" href="/topics/current-affairs">
+              <div class="subject-bar-head"><strong>Current Affairs</strong><span class="subject-bar-count">120 MCQs</span></div>
+              <div class="subject-bar-track"><div class="subject-bar-fill" style="width:6%"></div></div>
+              <div class="subject-bar-meta"><span>Rajasthan &amp; National Updates</span><span class="subject-share">Live</span></div>
+            </a>
+            <a class="subject-bar-card" href="/topics/general-science">
+              <div class="subject-bar-head"><strong>General Science (10th)</strong><span class="subject-bar-count">81 MCQs</span></div>
+              <div class="subject-bar-track"><div class="subject-bar-fill" style="width:4%"></div></div>
+              <div class="subject-bar-meta"><span>Physics, Chemistry &amp; Biology Basics</span><span class="subject-share">Core</span></div>
+            </a>
           </div>
         </div>
       </section>
@@ -253,18 +362,169 @@
       <section class="section" id="exams">
         <div class="container">
           <div class="section-head">
-            <span class="eyebrow"><span class="hi">लक्षित परीक्षाएँ</span><span class="en">Target Exams</span></span>
-            <h2><span class="hi">प्रमुख राजस्थान व राष्ट्रीय परीक्षाएँ</span><span class="en">Major Rajasthan &amp; National Exams</span></h2>
+            <span class="eyebrow"><span class="hi">लक्षित परीक्षाएँ</span><span class="en">Target Exam Hubs</span></span>
+            <h2><span class="hi">प्रमुख राजस्थान व राष्ट्रीय परीक्षाएँ (15 Hubs)</span><span class="en">15 Dedicated Rajasthan &amp; National Exam Hubs</span></h2>
+            <p><span class="hi">हर परीक्षा के लिए समर्पित सिलेबस, PYQ पेपर, वेटेज और फ्री प्रैक्टिस लिंक।</span><span class="en">Dedicated preparation hubs featuring official patterns, solved PYQ archives, and direct practice links.</span></p>
           </div>
           <div class="exam-grid">
-            <a class="exam-card" href="https://app.dishapyq.online/exam/ras"><div class="title">RPSC RAS</div><div class="sub">Pre &amp; Mains</div></a>
-            <a class="exam-card" href="https://app.dishapyq.online/exam/cet"><div class="title">RSSB CET</div><div class="sub">12th &amp; Graduation Level</div></a>
-            <a class="exam-card" href="https://app.dishapyq.online/exam/reet"><div class="title">REET</div><div class="sub">Level 1 &amp; Level 2 / Mains</div></a>
-            <a class="exam-card" href="https://app.dishapyq.online/exam/patwar"><div class="title">Patwari</div><div class="sub">RSSB Revenue</div></a>
-            <a class="exam-card" href="https://app.dishapyq.online/exam/high-court-ldc"><div class="title">LDC / High Court</div><div class="sub">Clerk Grade-II</div></a>
-            <a class="exam-card" href="https://app.dishapyq.online/exam/rajasthan-police"><div class="title">Police Constable &amp; SI</div><div class="sub">Rajasthan Police</div></a>
-            <a class="exam-card" href="https://app.dishapyq.online/exam/ssc"><div class="title">SSC</div><div class="sub">CGL, CHSL, GD, MTS</div></a>
-            <a class="exam-card" href="https://app.dishapyq.online/exam/upsc"><div class="title">UPSC</div><div class="sub">Civil Services GS</div></a>
+            <a class="exam-card" href="/exam/ras"><div class="title">RPSC RAS</div><div class="sub">Pre &amp; Mains PYQs</div></a>
+            <a class="exam-card" href="/exam/cet"><div class="title">RSSB CET</div><div class="sub">All Levels Hub</div></a>
+            <a class="exam-card" href="/exam/cet/12th"><div class="title">CET 12th Level</div><div class="sub">719+ Shift Questions</div></a>
+            <a class="exam-card" href="/exam/cet/graduate"><div class="title">CET Graduate</div><div class="sub">150-Q Pattern</div></a>
+            <a class="exam-card" href="/exam/reet"><div class="title">REET</div><div class="sub">L1, L2 &amp; Mains Hub</div></a>
+            <a class="exam-card" href="/exam/reet/level-1"><div class="title">REET Level 1</div><div class="sub">Primary Teacher</div></a>
+            <a class="exam-card" href="/exam/reet/level-2"><div class="title">REET Level 2</div><div class="sub">Upper Primary</div></a>
+            <a class="exam-card" href="/exam/patwar"><div class="title">Patwari</div><div class="sub">RSSB Revenue</div></a>
+            <a class="exam-card" href="/exam/vdo"><div class="title">RSSB VDO</div><div class="sub">Gram Vikas Adhikari</div></a>
+            <a class="exam-card" href="/exam/high-court-ldc"><div class="title">High Court LDC</div><div class="sub">Clerk Grade-II</div></a>
+            <a class="exam-card" href="/exam/rajasthan-police"><div class="title">Rajasthan Police</div><div class="sub">Constable &amp; SI</div></a>
+            <a class="exam-card" href="/exam/1st-grade-teacher"><div class="title">1st Grade Teacher</div><div class="sub">School Lecturer</div></a>
+            <a class="exam-card" href="/exam/2nd-grade-teacher"><div class="title">2nd Grade Teacher</div><div class="sub">Senior Teacher</div></a>
+            <a class="exam-card" href="/exam/ssc"><div class="title">SSC</div><div class="sub">CGL, CHSL, GD, MTS</div></a>
+            <a class="exam-card" href="/exam/upsc"><div class="title">UPSC</div><div class="sub">Civil Services GS</div></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow"><span class="hi">कैसे काम करता है</span><span class="en">Study Workflow</span></span>
+            <h2><span class="hi">तीन सरल चरणों में परीक्षा की तैयारी</span><span class="en">A Calm, Repeatable 3-Step Routine</span></h2>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">01</div>
+              <h3><span class="hi">परीक्षा और विषय चुनें</span><span class="en">Pick Your Exam &amp; Topic</span></h3>
+              <p><span class="hi">RAS, CET, REET, Patwari या SSC चुनें और विषय-वार आधिकारिक प्रश्न बैंक तुरंत शुरू करें।</span><span class="en">Choose your target exam and drill curated bilingual MCQs organized by subject and historical shift weightage.</span></p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">02</div>
+              <h3><span class="hi">5th-Option OMR टेस्ट दें</span><span class="en">Simulate 5th-Option OMR</span></h3>
+              <p><span class="hi">टाइमर, 1/3rd नेगेटिव मार्किंग और Option (E) नियम के साथ वास्तविक परीक्षा का दबाव समझें।</span><span class="en">Build exam temperament with realistic timers, 1/3rd negative marking, and mandatory Option (E) blank-check practice.</span></p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">03</div>
+              <h3><span class="hi">गलतियों से रिवीज़न करें</span><span class="en">Revise Weak Spots with AI</span></h3>
+              <p><span class="hi">हर गलत प्रश्न Mistake Bank में सेव होता है — Disha AI Tutor से तुरंत आसान स्पष्टीकरण लें।</span><span class="en">Review saved wrong attempts automatically and ask Disha AI Tutor for clear step-by-step bilingual explanations.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="guides">
+        <div class="container">
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow"><span class="hi">परीक्षा गाइड्स</span><span class="en">Editorial Library</span></span>
+              <h2><span class="hi">नवीनतम Exam Guides और PYQ विश्लेषण</span><span class="en">Latest Exam Guides &amp; PYQ Strategy</span></h2>
+              <p><span class="hi">पैटर्न, सिलेबस, कट-ऑफ़, वेतन और पिछले वर्षों के प्रश्नपत्र PDF एक ही जगह।</span><span class="en">In-depth Hindi guides covering exam patterns, syllabi, solved PDFs, and practical revision plans.</span></p>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="/news/">
+              <span class="hi">सभी 41 गाइड्स देखें</span>
+              <span class="en">Browse All 41 Guides</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="guide-grid">
+            <a class="guide-card" href="/news/rajasthan-cet-12th-level-complete-exam-guide-hindi">
+              <div class="guide-thumb"><img src="/images/news/41-cet-12th-level-guide.jpg" alt="Rajasthan CET 12th Level Complete Guide Hindi" loading="lazy" decoding="async" /></div>
+              <div class="guide-body">
+                <div class="guide-date">2026-12-27 · CET</div>
+                <h3>Rajasthan CET 12th Level Complete Guide Hindi</h3>
+                <p>Eligibility, 150-question pattern, 300-mark syllabus, no negative marking rule, and free PYQs.</p>
+              </div>
+            </a>
+            <a class="guide-card" href="/news/rssb-ldc-complete-exam-guide-syllabus-pyq-hindi">
+              <div class="guide-thumb"><img src="/images/news/40-rssb-ldc-complete-guide.jpg" alt="RSSB LDC Complete Guide Hindi" loading="lazy" decoding="async" /></div>
+              <div class="guide-body">
+                <div class="guide-date">2026-12-27 · LDC</div>
+                <h3>RSSB LDC Complete Guide: Syllabus, Typing &amp; PYQs</h3>
+                <p>CET eligibility, Paper 1 &amp; Paper 2 pattern, Hindi/English typing test, Pay Matrix L-5, and PYQs.</p>
+              </div>
+            </a>
+            <a class="guide-card" href="/news/rajasthan-police-si-complete-exam-guide-hindi">
+              <div class="guide-thumb"><img src="/images/news/39-rajasthan-police-si-guide.jpg" alt="Rajasthan Police SI Complete Guide Hindi" loading="lazy" decoding="async" /></div>
+              <div class="guide-body">
+                <div class="guide-date">2026-12-27 · Police SI</div>
+                <h3>Rajasthan Police SI Complete Guide &amp; Physical PET</h3>
+                <p>Hindi &amp; GK paper breakdown, 5th Option (E) rule, PET/PST standards, salary, and PYQ strategy.</p>
+              </div>
+            </a>
+            <a class="guide-card" href="/news/upsc-prelims-complete-exam-guide-syllabus-pyq-hindi">
+              <div class="guide-thumb"><img src="/images/news/38-upsc-prelims-complete-guide.jpg" alt="UPSC Prelims Complete Guide Hindi" loading="lazy" decoding="async" /></div>
+              <div class="guide-body">
+                <div class="guide-date">2026-12-27 · UPSC</div>
+                <h3>UPSC Prelims Complete Guide: GS, CSAT &amp; PYQs</h3>
+                <p>Age limit, GS Paper 1 &amp; CSAT structure, negative marking, standard booklist, and free practice.</p>
+              </div>
+            </a>
+            <a class="guide-card" href="/news/ssc-cgl-chsl-gd-complete-exam-guide-hindi">
+              <div class="guide-thumb"><img src="/images/news/37-ssc-complete-guide.jpg" alt="SSC CGL CHSL GD Complete Guide Hindi" loading="lazy" decoding="async" /></div>
+              <div class="guide-body">
+                <div class="guide-date">2026-12-27 · SSC</div>
+                <h3>SSC CGL, CHSL &amp; GD Complete Guide Hindi</h3>
+                <p>Tier 1/2 exam pattern, syllabus overview, pay matrix salary guide, and study plan.</p>
+              </div>
+            </a>
+            <a class="guide-card" href="/news/rpsc-5th-option-e-omr-mock-test-guide">
+              <div class="guide-thumb"><img src="/images/news/25-rpsc-5th-option-e-omr.jpg" alt="RPSC 5th Option E OMR Guide" loading="lazy" decoding="async" /></div>
+              <div class="guide-body">
+                <div class="guide-date">2026-12-26 · OMR Rule</div>
+                <h3>5th Option (E) OMR Guide: RAS, REET, CET &amp; VDO</h3>
+                <p>When to mark Option E, blank-bubble deductions, the 10% disqualification rule, and mock practice.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="compare">
+        <div class="container">
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow"><span class="hi">पारदर्शी तुलना</span><span class="en">Why Aspirants Switch</span></span>
+              <h2><span class="hi">साफ़, तेज़ और कोर प्रैक्टिस हमेशा फ़्री</span><span class="en">Built Without Clutter or Paywalls</span></h2>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="/compare/">
+              <span class="hi">पूरी तुलना देखें</span>
+              <span class="en">View Comparisons</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="compare-card">
+            <table class="compare-mini">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col" class="col-disha">DISHA PYQ</th>
+                  <th scope="col">Static PDF / Coaching Portals</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Core Question Bank Cost</th>
+                  <td class="col-disha">₹0 — 16,004 Bilingual MCQs Free</td>
+                  <td>Often locked behind monthly subscriptions</td>
+                </tr>
+                <tr>
+                  <th scope="row">5th-Option (E) OMR Simulation</th>
+                  <td class="col-disha">Built-in 1/3rd negative + 10% blank check</td>
+                  <td>Static PDFs with no timer or OMR check</td>
+                </tr>
+                <tr>
+                  <th scope="row">Language Experience</th>
+                  <td class="col-disha">Instant Hindi &amp; English toggle</td>
+                  <td>Usually single-language or scattered PDFs</td>
+                </tr>
+                <tr>
+                  <th scope="row">Revision &amp; Offline Support</th>
+                  <td class="col-disha">Auto Mistake Bank + Offline PWA &amp; Android</td>
+                  <td>Manual bookmarking, online-only viewing</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -278,11 +538,19 @@
           <div class="faq-list">
             <details class="faq" open>
               <summary><span class="hi">dishapyq.online और app.dishapyq.online में क्या फ़र्क़ है?</span><span class="en">What is the difference between dishapyq.online and app.dishapyq.online?</span></summary>
-              <p><span class="hi"><code>dishapyq.online</code> हमारी हल्की मेन वेबसाइट है जहाँ परीक्षा जानकारी, तुलना और नीतियाँ मिलती हैं। <code>app.dishapyq.online</code> पर पूरा इंटरैक्टिव वेब ऐप (PYQ Vault, OMR Mock Tests, AI Tutor और लॉगिन) चलता है।</span><span class="en"><code>dishapyq.online</code> is our lightweight SEO website for exam overview, comparisons, and policies. <code>app.dishapyq.online</code> runs the complete interactive Web App / PWA with PYQ Vault, OMR Mock Tests, AI Tutor, and login.</span></p>
+              <p><span class="hi"><code>dishapyq.online</code> हमारी हल्की मेन वेबसाइट है जहाँ परीक्षा जानकारी, गाइड्स, तुलना और नीतियाँ मिलती हैं। <code>app.dishapyq.online</code> पर पूरा इंटरैक्टिव वेब ऐप (PYQ Vault, OMR Mock Tests, AI Tutor और लॉगिन) चलता है।</span><span class="en"><code>dishapyq.online</code> is our lightweight SEO website for exam overview, guides, comparisons, and policies. <code>app.dishapyq.online</code> runs the complete interactive Web App / PWA with PYQ Vault, OMR Mock Tests, AI Tutor, and login.</span></p>
             </details>
             <details class="faq">
               <summary><span class="hi">क्या DISHA PYQ बिल्कुल मुफ़्त है?</span><span class="en">Is DISHA PYQ free?</span></summary>
               <p><span class="hi">हाँ, मुख्य द्विभाषी PYQ प्रैक्टिस और OMR मॉक टेस्ट बिल्कुल फ़्री (₹0) हैं। अतिरिक्त प्रीमियम सुविधा के लिए ऐप के अंदर वैकल्पिक VIP Pass उपलब्ध है।</span><span class="en">Yes, core bilingual PYQ practice and OMR mock tests are free (₹0). An optional VIP Pass is available inside the app for extra perks.</span></p>
+            </details>
+            <details class="faq">
+              <summary><span class="hi">RPSC/RSSB 5th-Option (E) नियम कैसे काम करता है?</span><span class="en">How does the RPSC/RSSB 5th-Option (E) rule work?</span></summary>
+              <p><span class="hi">यदि आप किसी प्रश्न का उत्तर नहीं देना चाहते हैं तो 5वाँ गोला (Option E) भरना अनिवार्य है। बिना कोई गोला भरे 10% से अधिक प्रश्न खाली छोड़ने पर अयोग्यता (Disqualification) हो सकती है।</span><span class="en">If you skip a question, you must fill the 5th bubble (Option E). Leaving more than 10% of questions completely blank can lead to disqualification under RPSC/RSSB exam rules.</span></p>
+            </details>
+            <details class="faq">
+              <summary><span class="hi">क्या सभी प्रश्न हिंदी और अंग्रेज़ी दोनों में हैं?</span><span class="en">Are questions available in both Hindi and English?</span></summary>
+              <p><span class="hi">हाँ, 16,004+ लाइव प्रश्न बैंक के प्रश्न, ऑप्शन और AI स्पष्टीकरण हिंदी व अंग्रेज़ी दोनों भाषाओं में उपलब्ध हैं।</span><span class="en">Yes. Questions, options, and AI explanations across the 16,004+ live question bank are available bilingually in Hindi and English.</span></p>
             </details>
             <details class="faq">
               <summary><span class="hi">क्या DISHA PYQ किसी सरकारी बोर्ड या Disha Publication से जुड़ा है?</span><span class="en">Is DISHA PYQ affiliated with Disha Publication or any government board?</span></summary>
@@ -295,11 +563,20 @@
       <section class="section">
         <div class="container">
           <div class="cta-banner">
-            <h2><span class="hi">आज ही अपनी प्रैक्टिस शुरू करें</span><span class="en">Start Practicing Smarter Today</span></h2>
-            <p><span class="hi">ब्राउज़र में तुरंत खोलें या अपने Android फ़ोन पर Play Store ऐप डाउनलोड करें — बिल्कुल फ़्री।</span><span class="en">Open instantly in your browser or install the Android app from Google Play — completely free to start.</span></p>
+            <span class="eyebrow" style="justify-content:center;margin-bottom:14px;">Start Free Today</span>
+            <h2><span class="hi">आज ही अपनी स्मार्ट प्रैक्टिस शुरू करें</span><span class="en">Begin Your Focused Study Session</span></h2>
+            <p><span class="hi">ब्राउज़र में तुरंत खोलें या अपने Android फ़ोन पर Play Store ऐप डाउनलोड करें — बिल्कुल फ़्री।</span><span class="en">Open instantly in your browser or install the Android app from Google Play — zero paywalls on core PYQ practice.</span></p>
             <div class="cta-row">
-              <a class="btn btn-white" href="https://app.dishapyq.online"><span class="hi">app.dishapyq.online खोलें →</span><span class="en">Open app.dishapyq.online →</span></a>
-              <a class="btn btn-outline-white" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener"><span class="hi">Google Play पर डाउनलोड</span><span class="en">Download on Google Play</span></a>
+              <a class="btn btn-primary" href="https://app.dishapyq.online">
+                <span class="hi">app.dishapyq.online खोलें</span>
+                <span class="en">Open app.dishapyq.online</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span class="hi">Google Play पर डाउनलोड</span>
+                <span class="en">Download on Google Play</span>
+              </a>
             </div>
           </div>
         </div>
@@ -314,7 +591,7 @@
               <img src="/assets/brand-logo.webp" alt="DISHA PYQ" width="32" height="32" />
               <span>DISHA <span class="accent">PYQ</span></span>
             </a>
-            <p style="color:var(--text-muted);font-size:0.88rem;margin-top:12px;max-width:34ch;">
+            <p class="footer-brand-desc">
               <span class="hi">स्वतंत्र द्विभाषी प्रतियोगी परीक्षा अभ्यास प्लेटफ़ॉर्म। किसी सरकारी बोर्ड या Disha Publication से संबद्ध नहीं।</span>
               <span class="en">Independent bilingual competitive-exam preparation platform. Not affiliated with any government board or Disha Publication.</span>
             </p>

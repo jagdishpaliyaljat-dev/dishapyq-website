@@ -34,10 +34,11 @@
     <script defer src="/ga-init.js"></script>
 </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container nav-wrap">
         <a class="brand" href="/">
-          <img src="/assets/brand-logo.webp" alt="DISHA PYQ logo" width="34" height="34" />
+          <img src="/assets/brand-logo.webp" alt="DISHA PYQ logo" width="32" height="32" />
           <span>DISHA <span class="accent">PYQ</span></span>
         </a>
         <nav class="nav-links" id="navLinks" aria-label="Main navigation">
@@ -53,7 +54,7 @@
       </div>
     </header>
 
-    <main class="container article-shell">
+    <main id="main" class="container article-shell">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a> <span>/</span> <a href="/news/">Exam Guides</a> <span>/</span> <span>Rajasthan CET Previous Year Paper PDF Hindi</span>
       </nav>
@@ -62,7 +63,7 @@
         <div class="badge"><span class="dot"></span><span>Exam Guide · Updated 2026-12-26</span></div>
         <h1>Rajasthan CET Previous Year Paper PDF Hindi</h1>
         <p class="article-lead">Rajasthan CET previous year paper PDF से practice करें — 150 प्रश्न, 300 marks pattern, section-wise weightage, 5वाँ विकल्प E और 30-day revision plan।</p>
-        <figure class="article-hero-img"><img src="/images/news/23-cet-previous-year-paper.jpg" alt="Rajasthan CET Previous Year Paper PDF Hindi" loading="eager" decoding="async" /></figure>
+        <figure class="article-hero-img"><img src="/images/news/23-cet-previous-year-paper.jpg" alt="Rajasthan CET Previous Year Paper PDF Hindi" loading="eager" fetchpriority=\"high\" decoding="async" /></figure>
       </header>
 
       <div class="article-cta-bar">
@@ -114,10 +115,18 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-bottom">
-        <span>© 2026 DISHA PYQ — स्वतंत्र द्विभाषी परीक्षा अभ्यास मंच।</span>
-        <span><a href="/news/">All Guides</a> · <a href="/about">About</a> · <a href="/privacy-policy">Privacy</a> · <a href="/contact">Contact</a></span>
+        <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="/"><img src="/assets/brand-logo.webp" alt="DISHA PYQ" width="32" height="32" /><span>DISHA <span class="accent">PYQ</span></span></a>
+            <p class="footer-brand-desc">Independent bilingual competitive-exam preparation platform. Not affiliated with any government board or Disha Publication.</p>
+          </div>
+          <div class="footer-col"><h4>Platform</h4><ul><li><a href="https://app.dishapyq.online">Web App</a></li><li><a href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">Android App</a></li><li><a href="https://app.dishapyq.online/pyq-vault">Official PYQ Vault</a></li><li><a href="https://app.dishapyq.online/live-tests">5th-Option Mock Tests</a></li></ul></div>
+          <div class="footer-col"><h4>Resources</h4><ul><li><a href="/news/">Exam Guides &amp; News</a></li><li><a href="/pricing">Free &amp; VIP Pass</a></li><li><a href="/compare/">Compare Platforms</a></li><li><a href="/about">About Us</a></li><li><a href="/contact">Contact Support</a></li></ul></div>
+          <div class="footer-col"><h4>Legal</h4><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms-of-service">Terms of Service</a></li><li><a href="/disclaimer">Disclaimer</a></li><li><a href="mailto:support@dishapyq.online">support@dishapyq.online</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 DISHA PYQ (dishapyq.online). All rights reserved.</span><span>Package: <code>com.rajexam.prep</code></span></div>
       </div>
     </footer>
   </body>
