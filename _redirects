@@ -94,5 +94,12 @@
 /news/rscit-important-questions-2026-model-paper-hindi /exam/rscit 301
 /news/rssb-ldc-complete-exam-guide-syllabus-pyq-hindi /exam/rssb-ldc 301
 /news/rssb-vdo-previous-year-papers-hindi /exam/vdo 301
-/news/ssc-cgl-chsl-gd-complete-exam-guide-hindi /exam/ssc 301
-/news/upsc-prelims-complete-exam-guide-syllabus-pyq-hindi /exam/upsc 301
+/news/ssc-cgl-chsl-gd-complete-exam-guide-hindi /exams/ 301
+/news/upsc-prelims-complete-exam-guide-syllabus-pyq-hindi /exams/ 301
+
+# --- Retired Central Exams (Rajasthan-only focus) ---
+/exam/ssc /exams/ 301
+/exam/ssc-cgl /exams/ 301
+/exam/ssc-chsl /exams/ 301
+/exam/ssc-gd /exams/ 301
+/exam/upsc /exams/ 301

@@ -1,6 +1,6 @@
 {
   "version": "2026-12-28",
-  "total": 35,
+  "total": 31,
   "exams": [
     {
       "slug": "ras",
@@ -31,7 +31,7 @@
       "similar": [
         "cet-graduate",
         "police-si",
-        "upsc"
+        "eo-ro"
       ],
       "trending": true,
       "typing_or_pet": "None / Written Only",
@@ -557,41 +557,6 @@
       "updated": "2026-12-27"
     },
     {
-      "slug": "upsc",
-      "url": "/exam/upsc",
-      "name": "UPSC CSE Prelims",
-      "board": "UPSC",
-      "board_full": "UPSC New Delhi",
-      "pattern": "GS-1 (200) + CSAT (200)",
-      "negative": "1/3rd Negative Marking",
-      "portal_name": "upsc.gov.in",
-      "portal_url": "https://upsc.gov.in",
-      "app_url": "https://app.dishapyq.online/exam/upsc",
-      "img": "/og/upsc.jpg",
-      "desc": "UPSC CSE Prelims की A–Z हिंदी जानकारी: Notification, Admit Card (upsc.gov.in), Eligibility & Attempts, GS-1 व CSAT पैटर्न, सिलेबस, मानक पुस्तक सूची और PYQ-आधारित रणनीति।",
-      "qual": "Graduate",
-      "age": "21–32",
-      "cet": "No",
-      "pay": "Level-10+",
-      "valid": "Single Cycle",
-      "stages": [
-        "Prelims (GS + CSAT)",
-        "Mains (1750 Marks)",
-        "Personality Test (275 Marks)",
-        "Final Merit"
-      ],
-      "papers_count": 0,
-      "faqs_count": 8,
-      "similar": [
-        "ras",
-        "ssc-cgl",
-        "police-si"
-      ],
-      "trending": false,
-      "typing_or_pet": "None / Written Only",
-      "updated": "2026-12-27"
-    },
-    {
       "slug": "animal-attendant",
       "url": "/exam/animal-attendant",
       "name": "Animal Attendant (पशु परिचर)",
@@ -1064,7 +1029,7 @@
       "similar": [
         "1st-grade-teacher",
         "ras",
-        "upsc"
+        "2nd-grade-teacher"
       ],
       "trending": false,
       "typing_or_pet": "Interview (24 Marks)",
@@ -1103,111 +1068,6 @@
       ],
       "trending": true,
       "typing_or_pet": "PET / PST Walk (25/16 km)",
-      "updated": "2026-12-28"
-    },
-    {
-      "slug": "ssc-cgl",
-      "url": "/exam/ssc-cgl",
-      "name": "SSC CGL",
-      "board": "SSC",
-      "board_full": "SSC (ssc.gov.in)",
-      "pattern": "Tier-I (200) + Tier-II CBT",
-      "negative": "0.50 (T-I) / 1 Mark (T-II)",
-      "portal_name": "ssc.gov.in",
-      "portal_url": "https://ssc.gov.in",
-      "app_url": "https://app.dishapyq.online/exam/ssc",
-      "img": "/og/ssc.jpg",
-      "desc": "SSC CGL (Combined Graduate Level) की A–Z हिंदी जानकारी: पात्रता (Graduate), आयु सीमा, Tier-I व Tier-II पैटर्न, 7th CPC वेतन (Level 4–8), Admit Card (ssc.gov.in) और रणनीति।",
-      "qual": "Graduate",
-      "age": "18–32",
-      "cet": "No",
-      "pay": "Level-4 to L-8",
-      "valid": "Single Cycle",
-      "stages": [
-        "OTR Registration",
-        "Tier-I CBT (Qualifying)",
-        "Tier-II CBT + Typing",
-        "Final Merit & DV"
-      ],
-      "papers_count": 0,
-      "faqs_count": 5,
-      "similar": [
-        "ssc-chsl",
-        "ras",
-        "upsc"
-      ],
-      "trending": true,
-      "typing_or_pet": "DEST / Typing (Tier-II)",
-      "updated": "2026-12-28"
-    },
-    {
-      "slug": "ssc-chsl",
-      "url": "/exam/ssc-chsl",
-      "name": "SSC CHSL (10+2)",
-      "board": "SSC",
-      "board_full": "SSC (ssc.gov.in)",
-      "pattern": "Tier-I (200) + Tier-II + Typing",
-      "negative": "0.50 (T-I) / 1 Mark (T-II)",
-      "portal_name": "ssc.gov.in",
-      "portal_url": "https://ssc.gov.in",
-      "app_url": "https://app.dishapyq.online/exam/ssc",
-      "img": "/og/ssc.jpg",
-      "desc": "SSC CHSL (LDC, JSA एवं DEO) की A–Z हिंदी जानकारी: 12वीं पात्रता, आयु सीमा (18–27), Tier-I + Tier-II पैटर्न, टाइपिंग टेस्ट, Pay Matrix L-2/4/5 और ssc.gov.in Admit Card।",
-      "qual": "12th Pass",
-      "age": "18–27",
-      "cet": "No",
-      "pay": "Level-2 to L-5",
-      "valid": "Single Cycle",
-      "stages": [
-        "OTR Registration",
-        "Tier-I CBT (Qualifying)",
-        "Tier-II CBT + Typing/Skill",
-        "DV & Posting"
-      ],
-      "papers_count": 0,
-      "faqs_count": 5,
-      "similar": [
-        "ssc-cgl",
-        "ssc-gd",
-        "rssb-ldc"
-      ],
-      "trending": true,
-      "typing_or_pet": "Typing / Skill Test (Mandatory)",
-      "updated": "2026-12-28"
-    },
-    {
-      "slug": "ssc-gd",
-      "url": "/exam/ssc-gd",
-      "name": "SSC GD Constable",
-      "board": "SSC",
-      "board_full": "SSC (ssc.gov.in)",
-      "pattern": "80 Qs / 160 Marks + PET",
-      "negative": "0.25 Marks (1/8th)",
-      "portal_name": "ssc.gov.in",
-      "portal_url": "https://ssc.gov.in",
-      "app_url": "https://app.dishapyq.online/exam/ssc",
-      "img": "/og/ssc.jpg",
-      "desc": "SSC GD Constable (BSF, CISF, CRPF, ITBP, SSB, AR, SSF) की A–Z हिंदी जानकारी: 10वीं पात्रता, 80 प्रश्न/160 अंक CBT पैटर्न, Physical PET/PST, Pay Level-3 और ssc.gov.in Admit Card।",
-      "qual": "10th Pass",
-      "age": "18–23",
-      "cet": "No",
-      "pay": "Level-3",
-      "valid": "Single Cycle",
-      "stages": [
-        "CBT Exam (160 Marks)",
-        "PET & PST Physical",
-        "Medical Exam (DME)",
-        "Final Merit"
-      ],
-      "papers_count": 0,
-      "faqs_count": 5,
-      "similar": [
-        "police-constable",
-        "ssc-chsl",
-        "forest-guard"
-      ],
-      "trending": true,
-      "typing_or_pet": "PET / PST (5km / 1.6km Run)",
       "updated": "2026-12-28"
     }
   ]

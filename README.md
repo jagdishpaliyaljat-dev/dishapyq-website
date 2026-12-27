@@ -118,5 +118,5 @@ Open `http://localhost:8080`.
 
 ## Disclaimer & License
 
-DISHA PYQ is an independent competitive-exam preparation platform and is **not** affiliated with Disha Publication, RPSC, RSSB/RSMSSB, SSC, UPSC, or any government board.  
+DISHA PYQ is an independent competitive-exam preparation platform and is **not** affiliated with Disha Publication, RPSC, RSSB/RSMSSB, BSER, Rajasthan Police, VMOU, or any government board.  
 © 2026 DISHA PYQ (`dishapyq.online`). All rights reserved.

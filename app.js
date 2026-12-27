@@ -473,16 +473,12 @@
 
     const RULES = [
       { slug: 'rscit', name: 'RSCIT (VMOU)', minQ: 10, minAge: 14, maxAge: 99, req: 'none' },
-      { slug: 'ssc-gd', name: 'SSC GD Constable', minQ: 10, minAge: 18, maxAge: 23, req: 'none' },
-      { slug: 'ssc-chsl', name: 'SSC CHSL (10+2)', minQ: 12, minAge: 18, maxAge: 27, req: 'none' },
-      { slug: 'ssc-cgl', name: 'SSC CGL', minQ: 15, minAge: 18, maxAge: 32, req: 'none' },
       { slug: 'cet-12th', name: 'CET 12th Level', minQ: 12, minAge: 18, maxAge: 40, req: 'none' },
       { slug: 'police-constable', name: 'Police Constable', minQ: 12, minAge: 18, maxAge: 28, req: 'cet12' },
       { slug: 'rssb-ldc', name: 'RSSB LDC / Jr. Asst.', minQ: 12, minAge: 18, maxAge: 40, req: 'cet12' },
       { slug: 'reet-level-1', name: 'REET Level 1 (D.El.Ed)', minQ: 12, minAge: 18, maxAge: 99, req: 'none' },
       { slug: 'cet-graduate', name: 'CET Graduate Level', minQ: 15, minAge: 18, maxAge: 40, req: 'none' },
       { slug: 'ras', name: 'RPSC RAS', minQ: 15, minAge: 21, maxAge: 40, req: 'none' },
-      { slug: 'upsc', name: 'UPSC CSE Prelims', minQ: 15, minAge: 21, maxAge: 32, req: 'none' },
       { slug: 'patwar', name: 'Rajasthan Patwari', minQ: 15, minAge: 18, maxAge: 40, req: 'cetgrad' },
       { slug: 'vdo', name: 'RSSB VDO', minQ: 15, minAge: 18, maxAge: 40, req: 'cetgrad' },
       { slug: 'high-court-ldc', name: 'High Court LDC', minQ: 15, minAge: 18, maxAge: 40, req: 'none' },
@@ -665,16 +661,11 @@
       ['reet-level-1', 'reet-mains', 55],
       ['reet-level-2', 'reet-mains', 58],
       ['1st-grade-teacher', '2nd-grade-teacher', 62],
-      ['ras', 'police-si', 66],
-      ['ras', 'upsc', 52],
-      ['computer-instructor', 'rscit', 45],
+      ['ras', 'police-si', 66],      ['computer-instructor', 'rscit', 45],
       ['ras', 'cet-graduate', 70],
       ['animal-attendant', 'rajasthan-4th-grade', 72],
       ['animal-attendant', 'forest-guard', 68],
-      ['forest-guard', 'forester', 82],
-      ['ssc-cgl', 'ssc-chsl', 84],
-      ['ssc-chsl', 'ssc-gd', 65],
-      ['cet-graduate', 'junior-accountant', 62],
+      ['forest-guard', 'forester', 82],      ['cet-graduate', 'junior-accountant', 62],
       ['cet-graduate', 'women-supervisor', 74],
       ['computer-instructor', 'informatics-assistant', 80],
       ['bstc', 'ptet', 78],
@@ -690,7 +681,7 @@
 
     let diffOnly = false;
 
-    fetch('/data/exams.json?v=20261227r8')
+    fetch('/data/exams.json?v=20261228r4')
       .then((r) => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
@@ -711,7 +702,7 @@
           const key = [slugA, slugB].sort().join('|');
           if (OVERLAP_MAP[key]) return OVERLAP_MAP[key];
           const a = bySlug[slugA], b = bySlug[slugB];
-          if (a.board === b.board && a.board !== 'SSC' && a.board !== 'UPSC') return 55;
+          if (a.board === b.board) return 55;
           const raj = ['RPSC', 'RSSB', 'BSER', 'High Court', 'Police'];
           if (raj.includes(a.board) && raj.includes(b.board)) return 40;
           return 28;

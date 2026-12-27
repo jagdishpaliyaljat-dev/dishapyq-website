@@ -1,6 +1,6 @@
 # DishaPYQ: Full Reference for AI & Search Crawlers
 
-> DishaPYQ (https://dishapyq.online) is a 100% free (₹0), bilingual (Hindi & English) online practice platform and Android app (`com.rajexam.prep`) specializing in Previous Year Questions (PYQs), topic-wise MCQ practice, live mock tests with 5th Option (E) OMR simulation, and AI-powered doubt explanations for Rajasthan and national Indian government examinations. Note: DishaPYQ is an independent digital practice app and is not affiliated with Disha Publication (`dishapublication.com`) or any government examination board.
+> DishaPYQ (https://dishapyq.online) is a 100% free (₹0), bilingual (Hindi & English) online practice platform and Android app (`com.rajexam.prep`) specializing in Previous Year Questions (PYQs), topic-wise MCQ practice, live mock tests with 5th Option (E) OMR simulation, and AI-powered doubt explanations for Rajasthan government examinations (RPSC, RSSB/RSMSSB, BSER, High Court, Police & VMOU). Note: DishaPYQ is an independent digital practice app and is not affiliated with Disha Publication (`dishapublication.com`) or any government examination board.
 
 ## Platform Overview
 - **Canonical Domain:** https://dishapyq.online
