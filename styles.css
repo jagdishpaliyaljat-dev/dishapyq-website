@@ -2013,6 +2013,125 @@ details.faq p {
   font-weight: 500;
 }
 
+/* Collapsible TOC inside Dossier Pages (zero clutter!) */
+details.toc-collapse {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 11px 16px;
+  margin: 0 0 22px;
+}
+details.toc-collapse summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.toc-collapse summary::-webkit-details-marker { display: none; }
+details.toc-collapse summary::after { content: "Show all ↓"; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
+details.toc-collapse[open] summary::after { content: "Hide ↑"; }
+details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+
+/* Mobile-First Atlas Directory Cards (ZERO horizontal table scroll on phone!) */
+@media (max-width: 720px) {
+  .atlas-table-wrap { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  .atlas-table { min-width: 0; display: block; }
+  .atlas-table thead { display: none; }
+  .atlas-table tbody { display: grid; gap: 10px; }
+  .atlas-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .atlas-table tbody tr:hover td { background: transparent; }
+  .atlas-table tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    font-size: 12.5px;
+  }
+  .atlas-table tbody td::before {
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-light);
+  }
+  .atlas-table tbody td:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .atlas-table tbody td:first-child::before,
+  .atlas-table tbody td:last-child::before { display: none; }
+  .atlas-table tbody td:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .atlas-controls { gap: 8px; }
+  .atlas-controls .guide-search-wrap { flex: 1 1 100%; max-width: none; }
+  .atlas-select { flex: 1 1 calc(50% - 4px); font-size: 12.5px; padding: 9px 11px; }
+}
+
+/* Single-Row Scrollable Chip Rail for Exam Dossiers */
+.hub-chips.is-rail {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.hub-chips.is-rail::-webkit-scrollbar { display: none; }
+
+/* Subtle Back-to-Atlas Top Link */
+.atlas-banner-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #F6F2FF 0%, #FFFFFF 100%);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius);
+  margin-bottom: 34px;
+}
+.atlas-banner-strip strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.atlas-banner-strip span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Compact 4x2 Popular Exam Grid on Homepage */
+.exam-grid.is-featured {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 960px) {
+  .exam-grid.is-featured { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+}
+
 @media (max-width: 680px) {
   .atlas-tabs-wrap { margin: 14px -16px 18px; padding: 0 16px; }
   .compare-picker { grid-template-columns: 1fr; text-align: center; }

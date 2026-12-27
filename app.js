@@ -45,8 +45,8 @@
       },
       {
         key: 'exams',
-        href: '/#exams',
-        label: 'Exams',
+        href: '/exams/',
+        label: 'Atlas',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>',
       },
       {
@@ -114,10 +114,7 @@
     }
 
     const headings = Array.from(prose.querySelectorAll('h2'));
-    if (headings.length >= 3 && !document.querySelector('.toc-box')) {
-      const toc = document.createElement('nav');
-      toc.className = 'toc-box';
-      toc.setAttribute('aria-label', 'Table of contents');
+    if (headings.length >= 3 && !document.querySelector('.toc-box') && !document.querySelector('.toc-collapse')) {
       const items = headings.map((h, i) => {
         if (!h.id) {
           const slug = `sec-${i + 1}-${(h.textContent || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '-').replace(/^-|-$/g, '').slice(0, 42)}`;
@@ -125,8 +122,18 @@
         }
         return `<li><a href="#${h.id}">${(h.textContent || '').trim()}</a></li>`;
       }).join('');
-      toc.innerHTML = `<p class="toc-title">On this page</p><ol class="toc-list">${items}</ol>`;
-      prose.before(toc);
+      if (path.startsWith('/exam/')) {
+        const toc = document.createElement('details');
+        toc.className = 'toc-collapse';
+        toc.innerHTML = `<summary>Jump to any section (${headings.length})</summary><ol class="toc-list">${items}</ol>`;
+        prose.before(toc);
+      } else {
+        const toc = document.createElement('nav');
+        toc.className = 'toc-box';
+        toc.setAttribute('aria-label', 'Table of contents');
+        toc.innerHTML = `<p class="toc-title">On this page</p><ol class="toc-list">${items}</ol>`;
+        prose.before(toc);
+      }
     }
   }
 
