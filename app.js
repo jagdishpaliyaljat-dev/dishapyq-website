@@ -838,10 +838,11 @@
     } catch {}
   }
 
-  // Book Atlas Directory (/books/) — Multi-filter + Search + Recently Viewed
+  // Book Atlas Directory (/books/) — Multi-filter + Search + Shelf/Table Toggle + Recently Viewed
   function initBookAtlasDirectory() {
     const tbody = document.getElementById('bookAtlasTbody');
-    if (!tbody) return;
+    const shelf = document.getElementById('bookShelfGrid');
+    if (!tbody && !shelf) return;
 
     const search = document.getElementById('bookSearch');
     const subjectSel = document.getElementById('bookSubject');
@@ -852,6 +853,8 @@
     const emptyEl = document.getElementById('bookEmpty');
     const resetBtn = document.getElementById('bookReset');
     const recentWrap = document.getElementById('bookRecent');
+    const tableWrap = document.getElementById('bookTableWrap');
+    const viewBtns = Array.from(document.querySelectorAll('[data-book-view]'));
 
     try {
       const recent = JSON.parse(localStorage.getItem('dishapyq-recent-books') || '[]');
@@ -861,7 +864,20 @@
       }
     } catch {}
 
-    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const rows = tbody ? Array.from(tbody.querySelectorAll('tr')) : [];
+    const cards = shelf ? Array.from(shelf.querySelectorAll('.book-card')) : [];
+
+    function matches(el, q, s, t, ex, md) {
+      const hay = (el.dataset.search || '').toLowerCase();
+      const exams = (el.dataset.exams || '').split(',');
+      const okQ = !q || hay.includes(q);
+      const okS = s === 'all' || el.dataset.subject === s;
+      const okT = t === 'all' || el.dataset.type === t;
+      const okE = ex === 'all' || exams.includes(ex);
+      const okM = md === 'all' || (el.dataset.medium || '').toLowerCase().includes(md.toLowerCase());
+      return okQ && okS && okT && okE && okM;
+    }
+
     function apply() {
       const q = (search ? search.value : '').trim().toLowerCase();
       const s = subjectSel ? subjectSel.value : 'all';
@@ -869,20 +885,33 @@
       const ex = examSel ? examSel.value : 'all';
       const md = mediumSel ? mediumSel.value : 'all';
       let shown = 0;
+      const total = cards.length || rows.length;
       rows.forEach((tr) => {
-        const hay = (tr.dataset.search || '').toLowerCase();
-        const exams = (tr.dataset.exams || '').split(',');
-        const okQ = !q || hay.includes(q);
-        const okS = s === 'all' || tr.dataset.subject === s;
-        const okT = t === 'all' || tr.dataset.type === t;
-        const okE = ex === 'all' || exams.includes(ex);
-        const okM = md === 'all' || (tr.dataset.medium || '').toLowerCase().includes(md.toLowerCase());
-        const show = okQ && okS && okT && okE && okM;
+        const show = matches(tr, q, s, t, ex, md);
         tr.style.display = show ? '' : 'none';
+        if (!cards.length && show) shown += 1;
+      });
+      cards.forEach((card) => {
+        const show = matches(card, q, s, t, ex, md);
+        card.style.display = show ? '' : 'none';
         if (show) shown += 1;
       });
-      if (countEl) countEl.textContent = `Showing ${shown} of ${rows.length} books`;
+      if (countEl) countEl.textContent = `Showing ${shown} of ${total} books`;
       if (emptyEl) emptyEl.classList.toggle('is-visible', shown === 0);
+    }
+
+    if (viewBtns.length && shelf && tableWrap) {
+      const setView = (v) => {
+        viewBtns.forEach((btn) => {
+          const on = btn.dataset.bookView === v;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        shelf.classList.toggle('is-hidden', v === 'table');
+        tableWrap.classList.toggle('is-hidden', v === 'grid');
+      };
+      viewBtns.forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.bookView)));
+      setView('grid');
     }
 
     [search, subjectSel, typeSel, examSel, mediumSel].forEach((el) => {
@@ -1017,6 +1046,8 @@
             { label: 'Format & Official Availability', va: a.availability, vb: b.availability, rawA: a.availability, rawB: b.availability },
             { label: 'Edition Note', va: a.edition_note, vb: b.edition_note, rawA: a.edition_note, rawB: b.edition_note },
             { label: 'Best For (Key Strength)', va: a.best_for, vb: b.best_for, rawA: a.best_for, rawB: b.best_for },
+            { label: 'Estimated Study Pace', va: a.reading_time || 'Verify by syllabus', vb: b.reading_time || 'Verify by syllabus', rawA: a.reading_time || '', rawB: b.reading_time || '' },
+            { label: 'Best Companion Pair', va: a.companion || 'DISHA PYQ App', vb: b.companion || 'DISHA PYQ App', rawA: a.companion || '', rawB: b.companion || '' },
             { label: 'Limitations to Know', va: listHtml(a.cons), vb: listHtml(b.cons), rawA: (a.cons || []).join('|'), rawB: (b.cons || []).join('|') },
             { label: 'Rajasthan Exams Covered', va: `${(a.exams || []).length} exams`, vb: `${(b.exams || []).length} exams`, rawA: String((a.exams || []).length), rawB: String((b.exams || []).length) },
             { label: 'Verified FAQs', va: `${a.faqs_count} FAQs`, vb: `${b.faqs_count} FAQs`, rawA: String(a.faqs_count), rawB: String(b.faqs_count) },
@@ -1033,7 +1064,7 @@
 
           const overlapHtml = `<div class="overlap-card"><div class="overlap-head"><span>Exam Coverage Overlap</span><span class="overlap-pct">~${ov}%</span></div><div class="overlap-track"><div class="overlap-fill" style="width:${ov}%"></div></div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);">Based on shared Rajasthan exams covered by both books (${inter} common of ${union} total).</p></div>`;
 
-          const stickyHead = `<div class="cmp-sticky-head"><div class="cmp-col-head is-a"><strong>${a.short_name || a.name}</strong><span>${a.type}</span></div><div class="cmp-col-head"><strong>${b.short_name || b.name}</strong><span>${b.type}</span></div></div>`;
+          const stickyHead = `<div class="cmp-sticky-head"><div class="cmp-col-head has-cover is-a"><img class="cmp-col-cover" src="${a.cover || a.img}" alt="" loading="lazy" /><div><strong>${a.short_name || a.name}</strong><span>${a.type}</span></div></div><div class="cmp-col-head has-cover"><img class="cmp-col-cover" src="${b.cover || b.img}" alt="" loading="lazy" /><div><strong>${b.short_name || b.name}</strong><span>${b.type}</span></div></div></div>`;
 
           const cardsHtml = visibleRows.map((r) => {
             const isDiff = r.rawA !== r.rawB;

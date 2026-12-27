@@ -61,7 +61,20 @@
         "hindi-granth-akademi-rajasthan"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/rbse-rajasthan-adhyayan.svg",
+      "reading_time": "10–14 days @ 1.5 hr/day",
+      "companion": "Disha 20-20 or Moomal PYQ Bank",
+      "who_read": "Every Rajasthan aspirant (Class 6–12 official base) & anyone needing Answer Key Objection proof.",
+      "who_skip": "Nobody should skip this — even advanced toppers revise Class 9–10 before exams.",
+      "daily_routine": "35 min RBSE chapter → 20 min DISHA PYQ topic quiz → 10 min write dates/names on 1 sheet.",
+      "mistakes": [
+        "Reading Class 6–8 only and ignoring Class 9–10 freedom struggle & culture chapters.",
+        "Not cross-checking latest Rajasthan district/economic updates with Economic Review.",
+        "Memorizing passively without solving MCQs right after each chapter."
+      ],
+      "hi_title": "हमारा राजस्थान",
+      "badge_line": "CLASS 6–12 · GOVT FREE"
     },
     {
       "slug": "ncert-foundation",
@@ -106,7 +119,20 @@
         "m-laxmikanth-polity"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/ncert-foundation.svg",
+      "reading_time": "20–30 days @ 1.5 hr/day",
+      "companion": "RBSE Raj. Adhyayan + Lucent Science",
+      "who_read": "RAS, REET L2, Lab Assistant, 1st/2nd Grade & CET Graduate aspirants needing clear concepts.",
+      "who_skip": "Police Constable / 4th Grade candidates who can stick to selective Science Class 6–10 only.",
+      "daily_routine": "40 min NCERT chapter + box diagrams → 20 min bilingual Science/GS MCQs → 10 min summary.",
+      "mistakes": [
+        "Reading all Class 6–12 textbooks end-to-end when only selective chapters are in syllabus.",
+        "Ignoring end-of-chapter exercises and boxed terminology (frequently turned into MCQs).",
+        "Assuming NCERT covers Rajasthan-specific GK (pair it with RBSE)."
+      ],
+      "hi_title": "NCERT आधार",
+      "badge_line": "CLASS 6–12 · BILINGUAL"
     },
     {
       "slug": "rajasthan-economic-review",
@@ -148,7 +174,20 @@
         "rbse-rajasthan-adhyayan"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/rajasthan-economic-review.svg",
+      "reading_time": "7–10 days @ 1.5 hr/day",
+      "companion": "Moomal or Chronology Current Affairs",
+      "who_read": "RAS (Pre & Mains), EO/RO, Assistant Professor (Paper-III), 1st/2nd Grade & CET Graduate.",
+      "who_skip": "Animal Attendant / 4th Grade aspirants (only top 5–10 schemes summary is needed).",
+      "daily_routine": "30 min Chapter 1 tables & growth % → 20 min Flagship Schemes sheet → 10 min recall drill.",
+      "mistakes": [
+        "Studying last year’s Economic Review instead of the latest pre-exam financial year PDF.",
+        "Trying to memorize every minor district table instead of Macro Trends, Agriculture, Energy & Schemes.",
+        "Skipping the official Rajasthan Budget highlights alongside the Review."
+      ],
+      "hi_title": "आर्थिक समीक्षा",
+      "badge_line": "GOVT OF RAJASTHAN"
     },
     {
       "slug": "hindi-granth-akademi-rajasthan",
@@ -184,7 +223,20 @@
         "dharohar-rajasthan-gk"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/hindi-granth-akademi-rajasthan.svg",
+      "reading_time": "25–35 days @ 1.5 hr/day",
+      "companion": "RBSE Raj. Adhyayan + PYQ Bank",
+      "who_read": "RAS Mains, Assistant Professor, RPSC 1st Grade & serious History/Geography specialists.",
+      "who_skip": "Absolute beginners or Constable/CET 12th candidates preparing in under 60 days.",
+      "daily_routine": "45 min standard chapter → 15 min bullet-note extraction → 15 min PYQ statement check.",
+      "mistakes": [
+        "Jumping directly here before building basics with RBSE Class 9–10.",
+        "Buying the entire series instead of only the weak subject volume.",
+        "Treating academic prose as light reading without highlighting objection-worthy facts."
+      ],
+      "hi_title": "हिंदी ग्रंथ अकादमी",
+      "badge_line": "STATE AKADEMI REF."
     },
     {
       "slug": "disha-20-20-rajasthan-gk",
@@ -243,7 +295,20 @@
         "lakshya-rajasthan-gk"
       ],
       "faqs_count": 6,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/disha-20-20-rajasthan-gk.svg",
+      "reading_time": "25–30 days (3-Pass Plan)",
+      "companion": "RBSE Raj. Adhyayan + DISHA PYQ App",
+      "who_read": "RAS, CET (12th/Grad), Patwar, VDO, LDC, Police, REET & Teachers for topic-wise PYQs.",
+      "who_skip": "Someone who has zero Rajasthan GK basics yet — read RBSE Class 9–10 first, then start this.",
+      "daily_routine": "30 min 40–50 PYQs (cover answers!) → 20 min DISHA PYQ 5th-Option (E) timed quiz → 10 min mark ★.",
+      "mistakes": [
+        "Looking at answers below the question before mentally picking an option.",
+        "Downloading outdated/pirated PDFs with stale answer keys instead of verifying latest edition.",
+        "Highlighting every single line instead of starring only wrong/tricky facts for Pass 3."
+      ],
+      "hi_title": "दिशा 20-20",
+      "badge_line": "1992–2026 TOPIC-WISE"
     },
     {
       "slug": "moomal-exam-review",
@@ -301,7 +366,20 @@
         "nath-publication-rajasthan-gk"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/moomal-exam-review.svg",
+      "reading_time": "15–20 days @ 1.5 hr/day",
+      "companion": "Lakshya/RBSE (for base) + DISHA PYQ App",
+      "who_read": "Repeaters & final-month aspirants targeting CET, Patwar, VDO, LDC & Police.",
+      "who_skip": "Brand-new beginners who need detailed story/context explanations before rapid fact recall.",
+      "daily_routine": "35 min rapid PYQ drill → 20 min live timed mock → 10 min revise missed one-liners.",
+      "mistakes": [
+        "Confusing Moomal Exam Review (static GK PYQs) with Moomal Current Affairs magazine.",
+        "Skipping explanation checks on assertion-reason questions.",
+        "Ignoring negative marking discipline while reading straight Q&A lines."
+      ],
+      "hi_title": "मूमल रिव्यू",
+      "badge_line": "RAJASTHAN GK · PYQ"
     },
     {
       "slug": "nath-publication-rajasthan-gk",
@@ -341,7 +419,20 @@
         "lakshya-rajasthan-gk"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/nath-publication-rajasthan-gk.svg",
+      "reading_time": "25–35 days @ 1.5 hr/day",
+      "companion": "Rajasthan Economic Review + Current Affairs",
+      "who_read": "RPSC 1st/2nd Grade, REET Mains, EO/RO & RAS Pre/Mains serious candidates.",
+      "who_skip": "Students with <30 days left who only need crisp last-minute revision notes.",
+      "daily_routine": "40 min deep topic + notes → 20 min statement-based MCQs → 10 min condense key facts.",
+      "mistakes": [
+        "Owning Disha, Moomal & Nath together and finishing none completely.",
+        "Over-reading minor trivia outside the official exam syllabus.",
+        "Forgetting to pair static deep theory with timed 5th-Option (E) mock tests."
+      ],
+      "hi_title": "नाथ पब्लिकेशन",
+      "badge_line": "DETAILED EXPLANATION"
     },
     {
       "slug": "lakshya-rajasthan-gk",
@@ -385,7 +476,20 @@
         "rbse-rajasthan-adhyayan"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/lakshya-rajasthan-gk.svg",
+      "reading_time": "35–45 days @ 2 hr/day",
+      "companion": "Disha 20-20 PYQ + DISHA PYQ App",
+      "who_read": "Beginners who prefer one thick self-study theory guide covering complete Rajasthan GK.",
+      "who_skip": "Toppers who already finished coaching notes or Dharohar (avoid buying duplicate theory books).",
+      "daily_routine": "45 min 1 theory chapter → 20 min topic-wise PYQs immediately → 10 min short-note boxes.",
+      "mistakes": [
+        "Reading passively for weeks without testing yourself via PYQs.",
+        "Buying multiple bulky theory books (Lakshya + Dharohar + Panorama together).",
+        "Ignoring latest edition updates for current economic & administrative data."
+      ],
+      "hi_title": "लक्ष्य राजस्थान",
+      "badge_line": "COMPLETE THEORY"
     },
     {
       "slug": "dharohar-rajasthan-gk",
@@ -427,7 +531,20 @@
         "disha-20-20-rajasthan-gk"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/dharohar-rajasthan-gk.svg",
+      "reading_time": "30–40 days @ 2 hr/day",
+      "companion": "Moomal PYQ or Disha 20-20",
+      "who_read": "Self-study aspirants preferring clean comparison tables (Patwar, VDO, SI, RAS, Teachers).",
+      "who_skip": "Aspirants already revising Lakshya — choose ONE complete theory guide and master it.",
+      "daily_routine": "40 min theory + tables → 20 min Art/Culture or Geography PYQs → 10 min recall chart.",
+      "mistakes": [
+        "Memorizing every table row without checking which topics repeat in PYQs.",
+        "Skipping active recall tests in Hindi + English.",
+        "Mixing old and new administrative facts from unverified notes."
+      ],
+      "hi_title": "धरोहर · पैनोरमा",
+      "badge_line": "STRUCTURED THEORY"
     },
     {
       "slug": "moomal-current-affairs",
@@ -474,7 +591,20 @@
         "moomal-exam-review"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/moomal-current-affairs.svg",
+      "reading_time": "4–5 days per issue / 10 days Varshikank",
+      "companion": "Chronology (for RAS/SI) + DISHA PYQ CA",
+      "who_read": "All Rajasthan exam aspirants covering last 8–12 months of state awards, schemes & sports.",
+      "who_skip": "Anyone expecting static Rajasthan History/Geography inside this magazine.",
+      "daily_routine": "25 min Rajasthan section → 20 min National/Sports/Awards → 15 min CA MCQ drill.",
+      "mistakes": [
+        "Collecting 6 unread issues instead of finishing the latest Varshikank thoroughly.",
+        "Skipping state budget & flagship scheme dates/targets.",
+        "Not verifying breaking exam-week government announcements via official press notes."
+      ],
+      "hi_title": "मूमल करंट",
+      "badge_line": "RAJASTHAN & INDIA"
     },
     {
       "slug": "chronology-current-affairs",
@@ -513,7 +643,20 @@
         "m-laxmikanth-polity"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/chronology-current-affairs.svg",
+      "reading_time": "3–4 days per monthly issue",
+      "companion": "Moomal Varshikank before exams",
+      "who_read": "RAS Pre/Mains, Police SI, EO/RO & Asst. Professor aspirants building monthly discipline.",
+      "who_skip": "Students looking for bulky MCQ-only cramming on the final 3 days before exam.",
+      "daily_routine": "30 min monthly issue + underline → 15 min 2-page notes → 15 min CA revision quiz.",
+      "mistakes": [
+        "Letting 8–10 monthly issues pile up unread until exam month.",
+        "Copying whole paragraphs into notebooks instead of crisp bullet facts.",
+        "Skipping the Science & Defence / Indices pages."
+      ],
+      "hi_title": "क्रोनोलॉजी",
+      "badge_line": "CURRENT AFFAIRS"
     },
     {
       "slug": "raghav-prakash-hindi",
@@ -561,7 +704,20 @@
         "disha-20-20-rajasthan-gk"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/raghav-prakash-hindi.svg",
+      "reading_time": "20–28 days @ 1.5 hr/day",
+      "companion": "RBSE Naveen Hindi Vyakaran (9–12)",
+      "who_read": "Police SI (200-mark Hindi), High Court LDC, RSSB LDC, Patwar, CET & RAS Mains Paper-IV.",
+      "who_skip": "Exams with no or minimal Hindi grammar weightage.",
+      "daily_routine": "30 min rules + exceptions → 20 min write 20 tricky words (शुद्धि/विलोम) → 15 min quiz.",
+      "mistakes": [
+        "Only reading Shabd-Shuddhi visually without writing spellings by hand.",
+        "Studying chapters outside your specific exam syllabus.",
+        "Ignoring RBSE Hindi (9–12) official proof examples alongside this book."
+      ],
+      "hi_title": "सामान्य हिंदी",
+      "badge_line": "VYAVAHARIK HINDI"
     },
     {
       "slug": "rbse-hindi-vyakaran",
@@ -609,7 +765,20 @@
         "lucent-general-english"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/rbse-hindi-vyakaran.svg",
+      "reading_time": "7–10 days @ 1 hr/day",
+      "companion": "Raghav Prakash Hindi (for SI/HC LDC)",
+      "who_read": "Every Hindi-paper aspirant (REET, CET, LDC, Patwar, SI) + Answer Key Objection proof.",
+      "who_skip": "Nobody should skip this for Hindi grammar exams — it is short, free & official.",
+      "daily_routine": "30 min 1 grammar unit → 20 min highlight exceptions → 10 min practice PYQs.",
+      "mistakes": [
+        "Dismissing it as “just a school book” even though RPSC/RSSB directly pull its examples.",
+        "Not checking idioms (मुहावरे) and synonyms (पर्यायवाची) tables.",
+        "Skipping written practice of spellings."
+      ],
+      "hi_title": "नवीन व्याकरण",
+      "badge_line": "GOVT OFFICIAL REF."
     },
     {
       "slug": "lucent-general-english",
@@ -651,7 +820,20 @@
         "mathuria-rs-aggarwal-maths"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/lucent-general-english.svg",
+      "reading_time": "18–25 days @ 1 hr/day",
+      "companion": "DISHA PYQ Bilingual Topic Practice",
+      "who_read": "Hindi-medium aspirants preparing for High Court LDC (100 marks), RSSB LDC, CET & Patwar.",
+      "who_skip": "Buying all three books (Lucent + Rastogi + Plinth) at once — pick only ONE.",
+      "daily_routine": "25 min 1 grammar rule set → 20 min 20 vocab words (from PYQs) → 15 min timed exercises.",
+      "mistakes": [
+        "Memorizing random dictionary lists instead of PYQ-repeated synonyms/antonyms/one-word.",
+        "Skipping Active–Passive & Narration (highest guaranteed accuracy topics).",
+        "Jumping across 3 English books without finishing one."
+      ],
+      "hi_title": "General English",
+      "badge_line": "BILINGUAL GRAMMAR"
     },
     {
       "slug": "m-laxmikanth-polity",
@@ -690,7 +872,20 @@
         "rajasthan-economic-review"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/m-laxmikanth-polity.svg",
+      "reading_time": "25–35 days @ 1.5 hr/day",
+      "companion": "Rajasthan Polity Notes (DISHA PYQ Topics)",
+      "who_read": "RAS (Pre & Mains), Police SI, EO/RO, 1st/2nd Grade & Asst. Professor aspirants.",
+      "who_skip": "CET 12th, Police Constable, Animal Attendant & 4th Grade (use concise RBSE/NCERT polity).",
+      "daily_routine": "40 min 1 constitutional chapter → 20 min revise Articles & Amendments → 15 min MCQs.",
+      "mistakes": [
+        "Assuming Laxmikanth covers Rajasthan-specific Governors/CMs/Commissions history.",
+        "Trying to read every appendix in a single sprint.",
+        "Buying a very old edition missing recent Constitutional Amendments."
+      ],
+      "hi_title": "भारत की राजव्यवस्था",
+      "badge_line": "INDIAN POLITY"
     },
     {
       "slug": "lucent-general-science",
@@ -735,7 +930,20 @@
         "computer-rscit-daksh"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/lucent-general-science.svg",
+      "reading_time": "12–16 days @ 1 hr/day",
+      "companion": "NCERT Science (Class 6–10)",
+      "who_read": "CET, Patwar, LDC, Police, RAS & Forest Guard aspirants revising core Science facts.",
+      "who_skip": "Lab Assistant & REET L2 Science specialists alone (must pair with NCERT Class 11–12).",
+      "daily_routine": "30 min Biology/Physics facts → 15 min formulas/diseases sheet → 15 min Science MCQs.",
+      "mistakes": [
+        "Ignoring Biology (Human Disease, Vitamins, Systems) which dominates Rajasthan Science.",
+        "Skipping Chemistry acids/bases/daily-life compounds.",
+        "Using only one-liners without understanding basic NCERT concepts."
+      ],
+      "hi_title": "सामान्य विज्ञान",
+      "badge_line": "PHYSICS · CHEM · BIO"
     },
     {
       "slug": "mathuria-rs-aggarwal-maths",
@@ -781,7 +989,20 @@
         "disha-20-20-rajasthan-gk"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/mathuria-rs-aggarwal-maths.svg",
+      "reading_time": "25–40 days @ 1.5 hr/day",
+      "companion": "Timed Mock Tests (DISHA PYQ Live Tests)",
+      "who_read": "Patwar, VDO, CET, LDC, Police Constable, REET & BSTC/PTET aspirants.",
+      "who_skip": "RAS/EO-RO heavy focus (only selective basic arithmetic & reasoning needed there).",
+      "daily_routine": "15 min tables/squares/formulas → 45 min 25 timed questions → 15 min redo wrong ones.",
+      "mistakes": [
+        "Solving Maths comfortably with zero stopwatch — exam speed drops.",
+        "Spending weeks on Advance Maths when your exam asks only basic Arithmetic.",
+        "Buying both Mathuria & R.S. Aggarwal instead of repeating one book twice."
+      ],
+      "hi_title": "गणित व रीजनिंग",
+      "badge_line": "ARITHMETIC & LOGIC"
     },
     {
       "slug": "shiksha-manovigyan-psychology",
@@ -819,7 +1040,20 @@
         "disha-20-20-rajasthan-gk"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/shiksha-manovigyan-psychology.svg",
+      "reading_time": "15–22 days @ 1.5 hr/day",
+      "companion": "NCERT Psychology (Class 11–12) + REET PYQs",
+      "who_read": "REET Level 1 & 2, REET Mains (3rd Grade) and RPSC 1st/2nd Grade aspirants.",
+      "who_skip": "Non-teaching exams (CET, Patwar, Police, LDC, RAS).",
+      "daily_routine": "35 min 1 learning/development theory + English terms → 20 min Pedagogy PYQs → 10 min chart.",
+      "mistakes": [
+        "Ignoring English psychological terms (causes confusion in Hindi translations).",
+        "Skipping RTE Act 2009, CCE & NEP 2020 practical questions.",
+        "Relying only on memorization instead of classroom-application scenarios."
+      ],
+      "hi_title": "शिक्षा मनोविज्ञान",
+      "badge_line": "REET · 1ST/2ND GRADE"
     },
     {
       "slug": "computer-rscit-daksh",
@@ -861,7 +1095,20 @@
         "disha-20-20-rajasthan-gk"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/computer-rscit-daksh.svg",
+      "reading_time": "10–14 days @ 1 hr/day",
+      "companion": "DISHA PYQ Computer Complete Guide (Shortcuts)",
+      "who_read": "Police Constable, Patwar, VDO, CET, LDC, RS-CIT & Junior Accountant aspirants.",
+      "who_skip": "Computer Instructor / IA Paper-II alone (requires dedicated CS degree texts for DBMS/OS/DSA).",
+      "daily_routine": "25 min fundamentals/MS Office → 15 min Shortcuts & Full Forms → 20 min Computer PYQs.",
+      "mistakes": [
+        "Ignoring Excel formulas, file extensions & Ctrl A–Z shortcut keys.",
+        "Forgetting Rajasthan e-Governance initiatives (SSO, e-Mitra, Jan Aadhaar).",
+        "Confusing RS-CIT basics with Paper-II technical CS depth."
+      ],
+      "hi_title": "कंप्यूटर व RS-CIT",
+      "badge_line": "IT & MS OFFICE"
     },
     {
       "slug": "rajasthan-municipal-act-2009",
@@ -893,7 +1140,20 @@
         "disha-20-20-rajasthan-gk"
       ],
       "faqs_count": 5,
-      "updated": "2026-12-28"
+      "updated": "2026-12-28",
+      "cover": "/images/books/rajasthan-municipal-act-2009.svg",
+      "reading_time": "15–20 days @ 1.5 hr/day",
+      "companion": "M. Laxmikanth Polity + Raj. Economic Review",
+      "who_read": "RPSC EO/RO aspirants (Part-B carries 40/120 marks = ~33% weightage!).",
+      "who_skip": "Non-EO/RO aspirants (not asked in CET, Patwar, REET, Police or LDC).",
+      "daily_routine": "35 min 1 chapter Bare Act sections → 15 min section-number chart → 15 min Part-B MCQs.",
+      "mistakes": [
+        "Reading an outdated unamended Act instead of the amended edition.",
+        "Trying to cram all 344 sections equally instead of syllabus-listed chapters first.",
+        "Neglecting Part-A (80 marks: Rajasthan GK + Polity) while obsessing over Part-B."
+      ],
+      "hi_title": "नगरपालिका अधिनियम",
+      "badge_line": "EO / RO SPECIAL · 2009"
     }
   ]
 }
