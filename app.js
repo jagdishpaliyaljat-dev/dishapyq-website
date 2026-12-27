@@ -579,10 +579,11 @@
     } catch {}
   }
 
-  // Exam Atlas Directory (/exams/) — Multi-filter + Search + Recently Viewed
+  // Exam Atlas Directory (/exams/) — Multi-filter + Quick Rail + Card/Table Toggle + Recently Viewed
   function initAtlasDirectory() {
     const tbody = document.getElementById('atlasTbody');
-    if (!tbody) return;
+    const cardGrid = document.getElementById('examCardGrid');
+    if (!tbody && !cardGrid) return;
 
     const search = document.getElementById('atlasSearch');
     const boardSel = document.getElementById('atlasBoard');
@@ -592,8 +593,11 @@
     const emptyEl = document.getElementById('atlasEmpty');
     const resetBtn = document.getElementById('atlasReset');
     const recentWrap = document.getElementById('atlasRecent');
+    const tableWrap = document.getElementById('examTableWrap');
+    const viewBtns = Array.from(document.querySelectorAll('[data-exam-view]'));
+    const qChips = Array.from(document.querySelectorAll('[data-exam-quick]'));
+    let activeQuick = 'all';
 
-    // Render Recently Viewed strip from localStorage
     try {
       const recent = JSON.parse(localStorage.getItem('dishapyq-recent-exams') || '[]');
       if (recent.length && recentWrap) {
@@ -602,29 +606,95 @@
       }
     } catch {}
 
-    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const rows = tbody ? Array.from(tbody.querySelectorAll('tr')) : [];
+    const cards = cardGrid ? Array.from(cardGrid.querySelectorAll('.book-card')) : [];
+
+    function matchesQuick(el) {
+      if (activeQuick === 'all') return true;
+      const b = el.dataset.board || '';
+      const q = (el.dataset.qual || '').toLowerCase();
+      const s = (el.dataset.search || '').toLowerCase();
+      const c = el.dataset.cet || '';
+      if (activeQuick === 'rpsc') return b === 'RPSC';
+      if (activeQuick === 'rssb') return b === 'RSSB';
+      if (activeQuick === 'teach') return b === 'BSER' || /reet|grade teacher|bstc|ptet|assistant professor/.test(s);
+      if (activeQuick === 'police') return b === 'Police' || /police|forest|forester/.test(s);
+      if (activeQuick === 'cet') return c.startsWith('CET') || c === 'Is CET';
+      if (activeQuick === '10-12') return q.includes('10th') || q.includes('12th');
+      if (activeQuick === 'grad') return q.includes('grad') || q.includes('pg');
+      return true;
+    }
+
+    function matches(el, q, b, ql, c) {
+      if (!matchesQuick(el)) return false;
+      const hay = (el.dataset.search || '').toLowerCase();
+      const okQ = !q || hay.includes(q);
+      const okB = b === 'all' || el.dataset.board === b;
+      const okQl = ql === 'all' || (el.dataset.qual || '').toLowerCase().includes(ql);
+      const okC = c === 'all' || (c === 'yes' ? el.dataset.cet.startsWith('CET') || el.dataset.cet === 'Is CET' : !el.dataset.cet.startsWith('CET') && el.dataset.cet !== 'Is CET');
+      return okQ && okB && okQl && okC;
+    }
+
+    function syncQuick() {
+      qChips.forEach((ch) => {
+        const on = ch.dataset.examQuick === activeQuick;
+        ch.classList.toggle('is-active', on);
+        ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
     function apply() {
       const q = (search ? search.value : '').trim().toLowerCase();
       const b = boardSel ? boardSel.value : 'all';
       const ql = qualSel ? qualSel.value : 'all';
       const c = cetSel ? cetSel.value : 'all';
       let shown = 0;
+      const total = cards.length || rows.length;
       rows.forEach((tr) => {
-        const hay = (tr.dataset.search || '').toLowerCase();
-        const okQ = !q || hay.includes(q);
-        const okB = b === 'all' || tr.dataset.board === b;
-        const okQl = ql === 'all' || (tr.dataset.qual || '').toLowerCase().includes(ql);
-        const okC = c === 'all' || (c === 'yes' ? tr.dataset.cet.startsWith('CET') : !tr.dataset.cet.startsWith('CET'));
-        const show = okQ && okB && okQl && okC;
+        const show = matches(tr, q, b, ql, c);
         tr.style.display = show ? '' : 'none';
+        if (!cards.length && show) shown += 1;
+      });
+      cards.forEach((card) => {
+        const show = matches(card, q, b, ql, c);
+        card.style.display = show ? '' : 'none';
         if (show) shown += 1;
       });
-      if (countEl) countEl.textContent = `Showing ${shown} of ${rows.length} exams`;
+      if (countEl) countEl.textContent = `Showing ${shown} of ${total} exams`;
       if (emptyEl) emptyEl.classList.toggle('is-visible', shown === 0);
     }
 
+    qChips.forEach((ch) => {
+      ch.addEventListener('click', () => {
+        activeQuick = ch.dataset.examQuick || 'all';
+        if (activeQuick !== 'all' && boardSel) boardSel.value = 'all';
+        syncQuick();
+        apply();
+      });
+    });
+
+    if (viewBtns.length && cardGrid && tableWrap) {
+      const setView = (v) => {
+        viewBtns.forEach((btn) => {
+          const on = btn.dataset.examView === v;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        cardGrid.classList.toggle('is-hidden', v === 'table');
+        tableWrap.classList.toggle('is-hidden', v === 'grid');
+      };
+      viewBtns.forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.examView)));
+      setView('grid');
+    }
+
     [search, boardSel, qualSel, cetSel].forEach((el) => {
-      if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', apply);
+      if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', () => {
+        if (el === boardSel && el.value !== 'all') {
+          activeQuick = 'all';
+          syncQuick();
+        }
+        apply();
+      });
     });
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
@@ -632,9 +702,12 @@
         if (boardSel) boardSel.value = 'all';
         if (qualSel) qualSel.value = 'all';
         if (cetSel) cetSel.value = 'all';
+        activeQuick = 'all';
+        syncQuick();
         apply();
       });
     }
+    syncQuick();
     apply();
   }
 

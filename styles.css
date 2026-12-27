@@ -3443,6 +3443,9 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
+.ba-filter-grid.is-3col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .ba-filter-grid .atlas-select {
   width: 100%;
   min-width: 0;
@@ -3537,6 +3540,9 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   gap: 10px;
   align-items: end;
   padding-top: 12px;
+}
+.ba-finder-form.is-elig {
+  grid-template-columns: 1fr 0.7fr 1fr auto;
 }
 
 /* View Toggle Bar */
@@ -3850,7 +3856,10 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 @media (max-width: 960px) {
   .book-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ba-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ba-finder-form { grid-template-columns: 1fr 1fr; }
+  .ba-filter-grid.is-3col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ba-filter-grid.is-3col .atlas-select:last-child { grid-column: 1 / -1; }
+  .ba-finder-form,
+  .ba-finder-form.is-elig { grid-template-columns: 1fr 1fr; }
   .ba-finder-form .btn { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
@@ -3863,7 +3872,8 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
     gap: 10px;
   }
   .book-card { padding: 13px 14px; gap: 8px; }
-  .ba-finder-form { grid-template-columns: 1fr; }
+  .ba-finder-form,
+  .ba-finder-form.is-elig { grid-template-columns: 1fr; }
   .ba-pros-grid { grid-template-columns: 1fr; }
   .book-quick-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
