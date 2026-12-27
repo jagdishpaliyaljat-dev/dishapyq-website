@@ -855,6 +855,8 @@
     const recentWrap = document.getElementById('bookRecent');
     const tableWrap = document.getElementById('bookTableWrap');
     const viewBtns = Array.from(document.querySelectorAll('[data-book-view]'));
+    const qChips = Array.from(document.querySelectorAll('[data-book-quick]'));
+    let activeQuick = 'all';
 
     try {
       const recent = JSON.parse(localStorage.getItem('dishapyq-recent-books') || '[]');
@@ -867,7 +869,20 @@
     const rows = tbody ? Array.from(tbody.querySelectorAll('tr')) : [];
     const cards = shelf ? Array.from(shelf.querySelectorAll('.book-card')) : [];
 
+    function matchesQuick(el) {
+      if (activeQuick === 'all') return true;
+      if (activeQuick === 'govt') return el.dataset.free === '1';
+      if (activeQuick === 'pyq') return el.dataset.type === 'PYQ Bank';
+      if (activeQuick === 'curr') return el.dataset.subject === 'Economy & Current Affairs';
+      if (activeQuick === 'rajgk') return el.dataset.subject === 'Rajasthan GK';
+      if (activeQuick === 'lang') return el.dataset.subject === 'Hindi Grammar' || el.dataset.subject === 'English Grammar';
+      if (activeQuick === 'core') return ['Core GS', 'Polity & Governance', 'General Science', 'Maths & Reasoning'].includes(el.dataset.subject);
+      if (activeQuick === 'spec') return ['Teaching & Pedagogy', 'Computer & IT', 'Special Acts & Law'].includes(el.dataset.subject);
+      return true;
+    }
+
     function matches(el, q, s, t, ex, md) {
+      if (!matchesQuick(el)) return false;
       const hay = (el.dataset.search || '').toLowerCase();
       const exams = (el.dataset.exams || '').split(',');
       const okQ = !q || hay.includes(q);
@@ -876,6 +891,14 @@
       const okE = ex === 'all' || exams.includes(ex);
       const okM = md === 'all' || (el.dataset.medium || '').toLowerCase().includes(md.toLowerCase());
       return okQ && okS && okT && okE && okM;
+    }
+
+    function syncQuick() {
+      qChips.forEach((ch) => {
+        const on = ch.dataset.bookQuick === activeQuick;
+        ch.classList.toggle('is-active', on);
+        ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     }
 
     function apply() {
@@ -900,6 +923,16 @@
       if (emptyEl) emptyEl.classList.toggle('is-visible', shown === 0);
     }
 
+    qChips.forEach((ch) => {
+      ch.addEventListener('click', () => {
+        activeQuick = ch.dataset.bookQuick || 'all';
+        if (activeQuick !== 'all' && subjectSel) subjectSel.value = 'all';
+        if (activeQuick !== 'all' && typeSel) typeSel.value = 'all';
+        syncQuick();
+        apply();
+      });
+    });
+
     if (viewBtns.length && shelf && tableWrap) {
       const setView = (v) => {
         viewBtns.forEach((btn) => {
@@ -915,7 +948,13 @@
     }
 
     [search, subjectSel, typeSel, examSel, mediumSel].forEach((el) => {
-      if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', apply);
+      if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', () => {
+        if ((el === subjectSel || el === typeSel) && el.value !== 'all') {
+          activeQuick = 'all';
+          syncQuick();
+        }
+        apply();
+      });
     });
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
@@ -924,9 +963,12 @@
         if (typeSel) typeSel.value = 'all';
         if (examSel) examSel.value = 'all';
         if (mediumSel) mediumSel.value = 'all';
+        activeQuick = 'all';
+        syncQuick();
         apply();
       });
     }
+    syncQuick();
     apply();
   }
 
