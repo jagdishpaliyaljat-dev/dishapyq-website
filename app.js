@@ -1,6 +1,33 @@
 (() => {
   const root = document.documentElement;
 
+  // Silently remove legacy PWA Service Worker & Workbox precaches left over from before the app.dishapyq.online split
+  (function cleanupLegacyPwaCaches() {
+    try {
+      let hadController = Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          if (!regs.length) return;
+          Promise.all(regs.map((r) => r.unregister())).then(() => {
+            if (hadController && !sessionStorage.getItem('dishapyq-sw-cleaned')) {
+              sessionStorage.setItem('dishapyq-sw-cleaned', '1');
+              window.location.reload();
+            }
+          });
+        }).catch(() => {});
+      }
+      if ('caches' in window) {
+        caches.keys().then((keys) => {
+          keys.forEach((k) => {
+            if (/workbox|precache|dishapyq|vite-pwa|runtime/i.test(k)) {
+              caches.delete(k).catch(() => {});
+            }
+          });
+        }).catch(() => {});
+      }
+    } catch {}
+  })();
+
   function enforceLightTheme() {
     root.setAttribute('data-theme', 'light');
     root.style.colorScheme = 'light only';
