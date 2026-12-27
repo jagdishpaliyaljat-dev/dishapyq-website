@@ -9,21 +9,45 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#FAF9F7" />
+    <meta name="theme-color" content="#F8F7FC" />
     <meta name="color-scheme" content="light" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0;1,9..144,300..600,0..100,0&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0;1,9..144,300..600,0..100,0&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
     <script src="/app.js" defer></script>
     <script defer src="/ga-init.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <main id="main" class="aura-surface not-found-main">
-      <p class="not-found-code">404</p>
-      <h1 class="display-small" style="margin-bottom:10px;">पेज नहीं मिला</h1>
-      <p style="color:var(--muted);max-width:46ch;margin:0 auto 28px;">यह पेज अब मेन वेबसाइट पर उपलब्ध नहीं है। प्रैक्टिस, PYQ या मॉक टेस्ट के लिए Web App खोलें या नीचे दिए लिंक देखें।</p>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/"><img src="/assets/brand-logo.webp" alt="DISHA PYQ logo" width="30" height="30" /><span>DISHA <span class="accent">PYQ</span></span></a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="/#exams"><span class="hi">परीक्षाएँ</span><span class="en">Exams</span></a>
+          <a href="/#subjects"><span class="hi">विषय</span><span class="en">Topics</span></a>
+          <a href="/news/"><span class="hi">गाइड्स</span><span class="en">Guides</span></a>
+          <a href="/pricing"><span class="hi">फ़्री व VIP</span><span class="en">Pricing</span></a>
+          <a href="/compare/"><span class="hi">तुलना</span><span class="en">Compare</span></a>
+          <a href="/about"><span class="hi">परिचय</span><span class="en">About</span></a>
+          <a href="https://app.dishapyq.online" class="btn btn-primary btn-sm"><span class="hi">Web App खोलें</span><span class="en">Open App</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </nav>
+        <div class="nav-controls">
+          <div class="segmented" role="group" aria-label="Language switch">
+            <button type="button" data-set-lang="hi" class="is-active" aria-pressed="true">हि</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="mobile-toggle" id="mobileMenu" type="button" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="not-found-main">
+      <p class="not-found-code tabular">404</p>
+      <h1 class="display-small" style="margin-bottom:10px;"><span class="hi">पेज नहीं मिला</span><span class="en">Page not found</span></h1>
+      <p style="color:var(--muted);max-width:46ch;margin:0 auto 24px;">
+        <span class="hi">यह पेज अब मेन वेबसाइट पर उपलब्ध नहीं है। प्रैक्टिस, PYQ या मॉक टेस्ट के लिए Web App खोलें या नीचे दिए लिंक देखें।</span>
+        <span class="en">This page isn't available on the main website. Launch the Web App for PYQs and mocks, or pick a popular hub below.</span>
+      </p>
       <div class="cta-row" style="justify-content:center;margin-bottom:0;">
         <a class="btn btn-primary" href="https://app.dishapyq.online">Open Web App ↗</a>
         <a class="btn btn-secondary" href="/">Back to Home</a>

@@ -1,13 +1,12 @@
 (() => {
   const root = document.documentElement;
 
-  // Enforce Alabaster Studio forced light mode globally (ignore system dark mode & legacy themes)
   function enforceLightTheme() {
     root.setAttribute('data-theme', 'light');
     root.style.colorScheme = 'light only';
     try { localStorage.setItem('dishapyq-theme', 'light'); } catch {}
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', '#FAF9F7');
+    if (metaTheme) metaTheme.setAttribute('content', '#F8F7FC');
   }
 
   function applyLang(l) {
@@ -15,11 +14,10 @@
     root.setAttribute('data-lang', valid);
     root.setAttribute('lang', valid);
     try { localStorage.setItem('dishapyq-lang', valid); } catch {}
-    const btn = document.getElementById('langToggle');
-    if (btn) btn.textContent = valid === 'hi' ? 'EN' : 'हि';
     document.querySelectorAll('[data-set-lang]').forEach((el) => {
-      el.classList.toggle('is-active', el.getAttribute('data-set-lang') === valid);
-      el.setAttribute('aria-pressed', el.getAttribute('data-set-lang') === valid ? 'true' : 'false');
+      const active = el.getAttribute('data-set-lang') === valid;
+      el.classList.toggle('is-active', active);
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     if (typeof window.__omrRefreshLang === 'function') {
       window.__omrRefreshLang(valid);
@@ -46,28 +44,28 @@
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>',
       },
       {
-        key: 'guides',
-        href: '/news/',
-        label: 'Guides',
-        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg>',
-      },
-      {
         key: 'exams',
         href: '/#exams',
         label: 'Exams',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>',
       },
       {
+        key: 'guides',
+        href: '/news/',
+        label: 'Guides',
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg>',
+      },
+      {
         key: 'pricing',
         href: '/pricing',
-        label: 'Free & VIP',
+        label: 'Pricing',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.3l-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/></svg>',
       },
       {
-        key: 'compare',
-        href: '/compare/',
-        label: 'Compare',
-        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19V10M12 19V5M18 19v-7"/></svg>',
+        key: 'app',
+        href: 'https://app.dishapyq.online',
+        label: 'App',
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
       },
     ];
 
@@ -76,17 +74,15 @@
     nav.setAttribute('aria-label', 'Quick navigation');
     nav.innerHTML = items.map((item) => {
       const isCurrent = item.key === active;
-      return `<a class="pill-dock-item${isCurrent ? ' is-active' : ''}" href="${item.href}"${isCurrent ? ' aria-current="page"' : ''} aria-label="${item.label}" title="${item.label}">${item.icon}<span class="dock-label">${item.label}</span></a>`;
+      return `<a class="pill-dock-item${isCurrent ? ' is-active' : ''}" href="${item.href}"${isCurrent ? ' aria-current="page"' : ''} aria-label="${item.label}">${item.icon}<span class="dock-label">${item.label}</span></a>`;
     }).join('');
     document.body.appendChild(nav);
   }
 
-  // Reading progress indicator & auto Table of Contents for long-form articles
   function enhanceArticlePage() {
     const prose = document.querySelector('.article-prose');
     if (!prose) return;
 
-    // 1. Thin scroll reading progress bar
     if (!document.querySelector('.reading-progress')) {
       const bar = document.createElement('div');
       bar.className = 'reading-progress';
@@ -95,14 +91,13 @@
       const updateBar = () => {
         const rect = prose.getBoundingClientRect();
         const total = Math.max(1, prose.offsetHeight - window.innerHeight * 0.5);
-        const passed = Math.min(total, Math.max(0, -rect.top + 100));
+        const passed = Math.min(total, Math.max(0, -rect.top + 96));
         bar.style.width = `${(passed / total) * 100}%`;
       };
       window.addEventListener('scroll', updateBar, { passive: true });
       updateBar();
     }
 
-    // 2. Estimated reading time & Auto TOC only on long-form news guides
     const path = window.location.pathname || '';
     if (!path.startsWith('/news/') || path === '/news/' || path === '/news/index.html') return;
 
@@ -112,7 +107,7 @@
     if (headerBadge && !document.querySelector('.read-meta')) {
       const meta = document.createElement('span');
       meta.className = 'read-meta';
-      meta.textContent = `${mins} min read`;
+      meta.textContent = `· ${mins} min read`;
       headerBadge.after(meta);
     }
 
@@ -133,44 +128,9 @@
     }
   }
 
-  // Interactive 3-Question Bilingual 5th-Option (E) OMR Simulator on Homepage
   function initOmrSimulator() {
     const card = document.getElementById('omrSimulator');
-    if (!card) {
-      // Fallback for legacy single-question markup
-      const opts = document.querySelectorAll('.omr-opt');
-      const feedback = document.getElementById('omrFeedback');
-      if (opts.length && feedback) {
-        opts.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            opts.forEach((b) => b.classList.remove('is-correct', 'is-wrong', 'is-skip'));
-            const status = btn.dataset.status;
-            const lang = root.getAttribute('data-lang') || 'hi';
-            feedback.classList.remove('is-correct', 'is-wrong', 'is-skip');
-            if (status === 'correct') {
-              btn.classList.add('is-correct');
-              feedback.classList.add('is-correct');
-              feedback.textContent = lang === 'hi'
-                ? 'सही उत्तर (+1)! जैसलमेर क्षेत्रफल की दृष्टि से राजस्थान का सबसे बड़ा ज़िला है।'
-                : 'Correct (+1)! Jaisalmer is the largest district of Rajasthan by area.';
-            } else if (status === 'skip') {
-              btn.classList.add('is-skip');
-              feedback.classList.add('is-skip');
-              feedback.textContent = lang === 'hi'
-                ? 'Option (E) चुना गया — कोई नेगेटिव मार्किंग नहीं (0 अंक)। RPSC/RSSB नियम सुरक्षित!'
-                : 'Option (E) selected — zero negative marking (0 marks). Safe under RPSC/RSSB rules!';
-            } else {
-              btn.classList.add('is-wrong');
-              feedback.classList.add('is-wrong');
-              feedback.textContent = lang === 'hi'
-                ? 'गलत उत्तर (−1/3)। सही उत्तर (B) जैसलमेर है — अनिश्चित होने पर Option (E) चुनें।'
-                : 'Wrong (−1/3). Correct answer is (B) Jaisalmer — pick Option (E) when unsure.';
-            }
-          });
-        });
-      }
-      return;
-    }
+    if (!card) return;
 
     const questions = [
       {
@@ -184,20 +144,20 @@
           { letter: 'B', hi: 'जैसलमेर', en: 'Jaisalmer', status: 'correct' },
           { letter: 'C', hi: 'बीकानेर', en: 'Bikaner', status: 'wrong' },
           { letter: 'D', hi: 'जोधपुर', en: 'Jodhpur', status: 'wrong' },
-          { letter: 'E', hi: 'अनुत्तरित प्रश्न (Skip — 0 अंक)', en: 'Question not attempted (0 marks)', status: 'skip' },
+          { letter: 'E', hi: 'अनुत्तरित प्रश्न (Skip — 0 अंक)', en: 'Not attempted (Skip — 0 marks)', status: 'skip' },
         ],
         explain: {
           correct: {
-            hi: 'सही उत्तर (+1)! जैसलमेर क्षेत्रफल की दृष्टि से राजस्थान का सबसे बड़ा ज़िला (38,401 वर्ग किमी) है।',
+            hi: 'सही (+1)! जैसलमेर क्षेत्रफल के अनुसार राजस्थान का सबसे बड़ा ज़िला (38,401 वर्ग किमी) है।',
             en: 'Correct (+1)! Jaisalmer is the largest district of Rajasthan by area (38,401 sq km).',
           },
           wrong: {
-            hi: 'गलत उत्तर (−1/3)। सही उत्तर (B) जैसलमेर है — अनिश्चित होने पर Option (E) चुनें।',
+            hi: 'गलत (−1/3)। सही उत्तर (B) जैसलमेर है — अनिश्चित हों तो Option (E) भरें।',
             en: 'Wrong (−1/3). Correct answer is (B) Jaisalmer — pick Option (E) when unsure.',
           },
           skip: {
-            hi: 'Option (E) चुना गया — कोई नेगेटिव मार्किंग नहीं (0 अंक)। RPSC/RSSB नियम सुरक्षित!',
-            en: 'Option (E) selected — zero negative marking (0 marks). Safe under RPSC/RSSB rules!',
+            hi: 'Option (E) चुना — 0 अंक कटौती। RPSC/RSSB नियम के तहत सुरक्षित!',
+            en: 'Option (E) filled — 0 marks penalty. Safe under RPSC/RSSB rules!',
           },
         },
       },
@@ -212,55 +172,55 @@
           { letter: 'B', hi: '1568 ई.', en: '1568 CE', status: 'wrong' },
           { letter: 'C', hi: '1576 ई.', en: '1576 CE', status: 'correct' },
           { letter: 'D', hi: '1582 ई.', en: '1582 CE', status: 'wrong' },
-          { letter: 'E', hi: 'अनुत्तरित प्रश्न (Skip — 0 अंक)', en: 'Question not attempted (0 marks)', status: 'skip' },
+          { letter: 'E', hi: 'अनुत्तरित प्रश्न (Skip — 0 अंक)', en: 'Not attempted (Skip — 0 marks)', status: 'skip' },
         ],
         explain: {
           correct: {
-            hi: 'सही उत्तर (+1)! हल्दीघाटी का युद्ध 18 जून 1576 को महाराणा प्रताप और अकबर की सेना के बीच हुआ।',
+            hi: 'सही (+1)! हल्दीघाटी का युद्ध 18 जून 1576 को महाराणा प्रताप व मुग़ल सेना के बीच हुआ।',
             en: 'Correct (+1)! The Battle of Haldighati took place in June 1576 between Maharana Pratap and Mughal forces.',
           },
           wrong: {
-            hi: 'गलत उत्तर (−1/3)। सही उत्तर (C) 1576 ई. है — (1527 खानवा, 1582 दिवेर)।',
+            hi: 'गलत (−1/3)। सही उत्तर (C) 1576 ई. है (1527 खानवा, 1582 दिवेर)।',
             en: 'Wrong (−1/3). Correct answer is (C) 1576 CE (1527 Khanwa, 1582 Dewair).',
           },
           skip: {
-            hi: 'Option (E) चुना गया — 0 अंक कटौती। 10% खाली प्रश्न नियम से बचाव!',
-            en: 'Option (E) selected — 0 marks penalty. Protected from the 10% blank-question rule!',
+            hi: 'Option (E) चुना — 0 अंक कटौती और 10% खाली नियम से बचाव!',
+            en: 'Option (E) filled — 0 penalty and protected from the 10% blank-question rule!',
           },
         },
       },
       {
         tag: { hi: 'OMR नियम · RPSC/RSSB', en: 'OMR Rule · RPSC/RSSB' },
         q: {
-          hi: 'कितने प्रतिशत से अधिक प्रश्न खाली छोड़ने पर अभ्यर्थी अयोग्य (Disqualify) हो सकता है?',
-          en: 'Leaving more than what percentage of questions blank can disqualify a candidate?',
+          hi: 'कितने प्रतिशत से अधिक प्रश्न खाली छोड़ने पर अभ्यर्थी अयोग्य हो सकता है?',
+          en: 'Leaving more than what percentage of questions blank risks disqualification?',
         },
         opts: [
           { letter: 'A', hi: '5% से अधिक', en: 'More than 5%', status: 'wrong' },
           { letter: 'B', hi: '10% से अधिक', en: 'More than 10%', status: 'correct' },
           { letter: 'C', hi: '15% से अधिक', en: 'More than 15%', status: 'wrong' },
           { letter: 'D', hi: '20% से अधिक', en: 'More than 20%', status: 'wrong' },
-          { letter: 'E', hi: 'अनुत्तरित प्रश्न (Skip — 0 अंक)', en: 'Question not attempted (0 marks)', status: 'skip' },
+          { letter: 'E', hi: 'अनुत्तरित प्रश्न (Skip — 0 अंक)', en: 'Not attempted (Skip — 0 marks)', status: 'skip' },
         ],
         explain: {
           correct: {
-            hi: 'सही उत्तर (+1)! 10% से अधिक प्रश्नों पर कोई गोला न भरने पर RPSC/RSSB में अयोग्यता हो सकती है।',
-            en: 'Correct (+1)! Leaving over 10% of questions completely unmarked risks disqualification under RPSC/RSSB rules.',
+            hi: 'सही (+1)! 10% से अधिक प्रश्नों पर कोई गोला न भरने पर अयोग्यता हो सकती है।',
+            en: 'Correct (+1)! Leaving over 10% of questions completely blank risks disqualification.',
           },
           wrong: {
-            hi: 'गलत उत्तर (−1/3)। सही नियम (B) 10% से अधिक है — हमेशा 5वाँ गोला (E) भरें।',
+            hi: 'गलत (−1/3)। सही नियम (B) 10% से अधिक है — छोड़ते समय Option (E) भरें।',
             en: 'Wrong (−1/3). Correct answer is (B) more than 10% — always fill Option (E) when skipping.',
           },
           skip: {
-            hi: 'Option (E) चुना गया — सुरक्षित विकल्प (0 अंक)।',
-            en: 'Option (E) selected — safe choice (0 marks).',
+            hi: 'Option (E) चुना — सुरक्षित विकल्प (0 अंक)।',
+            en: 'Option (E) filled — safe choice (0 marks).',
           },
         },
       },
     ];
 
     let idx = 0;
-    const answers = {}; // idx -> status
+    const answers = {};
     const qEl = document.getElementById('omrQuestion');
     const optsWrap = document.getElementById('omrOptions');
     const feedback = document.getElementById('omrFeedback');
@@ -271,10 +231,10 @@
 
     function calcScore() {
       let s = 0;
-      Object.values(answers).forEach((st) => {
-        if (st === 'correct') s += 1;
-        else if (st === 'wrong') s -= 1 / 3;
-      });
+      for (let i = 0; i < questions.length; i += 1) {
+        if (answers[i] === 'correct') s += 1;
+        else if (answers[i] === 'wrong') s -= 1 / 3;
+      }
       return s;
     }
 
@@ -295,9 +255,14 @@
       });
       if (optsWrap) {
         optsWrap.innerHTML = item.opts.map((opt) => {
-          const isPicked = chosen && ((chosen === 'skip' && opt.status === 'skip') || (chosen === 'correct' && opt.status === 'correct') || (chosen === 'wrong' && opt.status === 'wrong' && answers[`${idx}-letter`] === opt.letter));
-          const cls = isPicked ? ` is-${opt.status}` : '';
-          return `<button type="button" class="omr-opt${cls}" data-status="${opt.status}" data-letter="${opt.letter}"><span class="bubble">${opt.letter}</span><span>${opt[lang]}</span></button>`;
+          const isPicked = chosen && (
+            (chosen === 'skip' && opt.status === 'skip') ||
+            (chosen === 'correct' && opt.status === 'correct') ||
+            (chosen === 'wrong' && opt.status === 'wrong' && answers[`${idx}-letter`] === opt.letter)
+          );
+          const skipCls = opt.status === 'skip' ? ' is-skip-row' : '';
+          const stateCls = isPicked ? ` is-${opt.status}` : '';
+          return `<button type="button" class="omr-opt${skipCls}${stateCls}" data-status="${opt.status}" data-letter="${opt.letter}"><span class="bubble">${opt.letter}</span><span>${opt[lang]}</span></button>`;
         }).join('');
         optsWrap.querySelectorAll('.omr-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -314,14 +279,14 @@
           feedback.textContent = item.explain[chosen][lang];
         } else {
           feedback.textContent = lang === 'hi'
-            ? 'किसी भी ऑप्शन पर क्लिक करके 5th-Option OMR नियम आज़माएँ।'
-            : 'Tap any option to test the 5th-Option OMR marking rule.';
+            ? 'कोई विकल्प चुनकर 5th-Option (E) नियम लाइव आज़माएँ।'
+            : 'Tap any bubble to test the 5th-Option (E) marking rule.';
         }
       }
       if (nextBtn) {
         nextBtn.textContent = idx < questions.length - 1
-          ? (lang === 'hi' ? 'अगला प्रश्न →' : 'Next Question →')
-          : (lang === 'hi' ? 'पहला प्रश्न ↺' : 'Restart Q1 ↺');
+          ? (lang === 'hi' ? 'अगला प्रश्न →' : 'Next →')
+          : (lang === 'hi' ? 'दोबारा शुरू ↺' : 'Restart ↺');
       }
     }
 
@@ -331,12 +296,30 @@
     render();
   }
 
-  // News Guides Filter Pills + Live Search + Count
+  function initExamFilters() {
+    const grid = document.getElementById('examGrid');
+    const pills = Array.from(document.querySelectorAll('[data-exam-filter]'));
+    if (!grid || !pills.length) return;
+    const cards = Array.from(grid.querySelectorAll('.exam-card'));
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const filter = pill.getAttribute('data-exam-filter');
+        pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+        cards.forEach((c) => {
+          const cat = c.getAttribute('data-cat') || 'all';
+          c.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+        });
+      });
+    });
+  }
+
   function initGuideFilters() {
     const grid = document.getElementById('guideGrid');
     const input = document.getElementById('guideSearch');
-    const pills = Array.from(document.querySelectorAll('.filter-pill'));
+    const pills = Array.from(document.querySelectorAll('.filter-pill[data-filter]'));
     const countEl = document.getElementById('guideCount');
+    const emptyEl = document.getElementById('guideEmpty');
+    const resetBtn = document.getElementById('guideReset');
     if (!grid) return;
 
     const cards = Array.from(grid.querySelectorAll('.guide-card'));
@@ -354,6 +337,7 @@
         if (show) visible += 1;
       });
       if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} guides`;
+      if (emptyEl) emptyEl.classList.toggle('is-visible', visible === 0);
     }
 
     if (input) input.addEventListener('input', applyFilter);
@@ -365,26 +349,24 @@
         applyFilter();
       });
     });
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (input) input.value = '';
+        activeCat = 'all';
+        pills.forEach((p) => p.classList.toggle('is-active', p.dataset.filter === 'all'));
+        applyFilter();
+      });
+    }
     if (pills.length || countEl) applyFilter();
   }
 
   enforceLightTheme();
   const savedLang = (() => { try { return localStorage.getItem('dishapyq-lang'); } catch { return null; } })();
-  applyLang(savedLang || 'hi');
+  const initialLang = root.getAttribute('data-default-lang') || savedLang || 'hi';
+  applyLang(savedLang || initialLang);
 
   document.addEventListener('DOMContentLoaded', () => {
     enforceLightTheme();
-
-    const legacyThemeBtn = document.getElementById('themeToggle');
-    if (legacyThemeBtn) legacyThemeBtn.remove();
-
-    const langBtn = document.getElementById('langToggle');
-    if (langBtn) {
-      langBtn.addEventListener('click', () => {
-        const cur = root.getAttribute('data-lang') || 'hi';
-        applyLang(cur === 'hi' ? 'en' : 'hi');
-      });
-    }
 
     document.querySelectorAll('[data-set-lang]').forEach((el) => {
       el.addEventListener('click', () => applyLang(el.getAttribute('data-set-lang')));
@@ -393,15 +375,31 @@
     const mobileBtn = document.getElementById('mobileMenu');
     const navLinks = document.getElementById('navLinks');
     if (mobileBtn && navLinks) {
-      mobileBtn.addEventListener('click', () => {
-        const open = navLinks.classList.toggle('open');
+      const setOpen = (open) => {
+        navLinks.classList.toggle('open', open);
         mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!navLinks.classList.contains('open'));
+      });
+      navLinks.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => setOpen(false));
+      });
+      document.addEventListener('click', (e) => {
+        if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && e.target !== mobileBtn) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
       });
     }
 
     mountPillDock();
     enhanceArticlePage();
     initOmrSimulator();
+    initExamFilters();
     initGuideFilters();
   });
 })();
