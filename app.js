@@ -33,7 +33,7 @@
     root.style.colorScheme = 'light only';
     try { localStorage.setItem('dishapyq-theme', 'light'); } catch {}
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', '#F8F7FC');
+    if (metaTheme) metaTheme.setAttribute('content', '#FAF8F4');
   }
 
   function applyLang(l) {
@@ -274,6 +274,38 @@
       return s;
     }
 
+    const feedbackIcons = {
+      correct: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+      wrong: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+      skip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.4 7.8 8 8 4.6-.2 8-3 8-8V7l-8-4z"/><path d="m9 12 2 2 4-4"/></svg>',
+    };
+
+    function bumpScore() {
+      if (!scoreEl) return;
+      scoreEl.classList.remove('is-bump');
+      void scoreEl.offsetWidth;
+      scoreEl.classList.add('is-bump');
+      window.setTimeout(() => scoreEl.classList.remove('is-bump'), 420);
+    }
+
+    function switchQuestion(nextIdx) {
+      if (nextIdx === idx) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !qEl || !optsWrap) {
+        idx = nextIdx;
+        render();
+        return;
+      }
+      qEl.classList.add('is-switching');
+      optsWrap.classList.add('is-switching');
+      window.setTimeout(() => {
+        idx = nextIdx;
+        render();
+        qEl.classList.remove('is-switching');
+        optsWrap.classList.remove('is-switching');
+      }, 150);
+    }
+
     function render() {
       const lang = root.getAttribute('data-lang') || 'hi';
       const item = questions[idx];
@@ -305,6 +337,7 @@
             answers[idx] = btn.dataset.status;
             answers[`${idx}-letter`] = btn.dataset.letter;
             render();
+            bumpScore();
           });
         });
       }
@@ -312,11 +345,11 @@
         feedback.classList.remove('is-correct', 'is-wrong', 'is-skip');
         if (chosen) {
           feedback.classList.add(`is-${chosen}`);
-          feedback.textContent = item.explain[chosen][lang];
+          feedback.innerHTML = `${feedbackIcons[chosen] || ''}<span>${item.explain[chosen][lang]}</span>`;
         } else {
-          feedback.textContent = lang === 'hi'
+          feedback.innerHTML = `<span>${lang === 'hi'
             ? 'कोई विकल्प चुनकर 5th-Option (E) नियम लाइव आज़माएँ।'
-            : 'Tap any bubble to test the 5th-Option (E) marking rule.';
+            : 'Tap any bubble to test the 5th-Option (E) marking rule.'}</span>`;
         }
       }
       if (nextBtn) {
@@ -326,8 +359,8 @@
       }
     }
 
-    tabs.forEach((t, i) => t.addEventListener('click', () => { idx = i; render(); }));
-    if (nextBtn) nextBtn.addEventListener('click', () => { idx = (idx + 1) % questions.length; render(); });
+    tabs.forEach((t, i) => t.addEventListener('click', () => switchQuestion(i)));
+    if (nextBtn) nextBtn.addEventListener('click', () => switchQuestion((idx + 1) % questions.length));
     window.__omrRefreshLang = render;
     render();
   }
@@ -432,7 +465,13 @@
       });
     }
 
-    mountPillDock();
+    // Sticky header elevation state (keeps mobile hero completely unobstructed — no overlapping pill-dock)
+    const siteHeader = document.querySelector('.site-header');
+    if (siteHeader) {
+      const onScrollHeader = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+      window.addEventListener('scroll', onScrollHeader, { passive: true });
+      onScrollHeader();
+    }
     enhanceArticlePage();
     initOmrSimulator();
     initExamFilters();
