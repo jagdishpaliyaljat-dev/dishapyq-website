@@ -62,7 +62,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/rbse-rajasthan-adhyayan.svg",
       "reading_time": "10–14 days @ 1.5 hr/day",
       "companion": "Disha 20-20 or Moomal PYQ Bank",
       "who_read": "Every Rajasthan aspirant (Class 6–12 official base) & anyone needing Answer Key Objection proof.",
@@ -76,9 +75,7 @@
       "hi_title": "हमारा राजस्थान",
       "badge_line": "CLASS 6–12 · GOVT FREE",
       "amazon_url": "https://www.amazon.in/s?k=RBSE+Hamara+Rajasthan+book+class+6+to+12",
-      "flipkart_url": "https://www.flipkart.com/search?q=RBSE+Hamara+Rajasthan+book+class+6+to+12",
-      "fallback_cover": "/images/books/rbse-rajasthan-adhyayan.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=RBSE+Hamara+Rajasthan+book+class+6+to+12"
     },
     {
       "slug": "ncert-foundation",
@@ -124,7 +121,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/ncert-foundation.svg",
       "reading_time": "20–30 days @ 1.5 hr/day",
       "companion": "RBSE Raj. Adhyayan + Lucent Science",
       "who_read": "RAS, REET L2, Lab Assistant, 1st/2nd Grade & CET Graduate aspirants needing clear concepts.",
@@ -138,9 +134,7 @@
       "hi_title": "NCERT आधार",
       "badge_line": "CLASS 6–12 · BILINGUAL",
       "amazon_url": "https://www.amazon.in/s?k=NCERT+Class+6+to+12+Science+Geography+Polity",
-      "flipkart_url": "https://www.flipkart.com/search?q=NCERT+Class+6+to+12+Science+Geography+Polity",
-      "fallback_cover": "/images/books/ncert-foundation.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=NCERT+Class+6+to+12+Science+Geography+Polity"
     },
     {
       "slug": "rajasthan-economic-review",
@@ -183,7 +177,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/rajasthan-economic-review.svg",
       "reading_time": "7–10 days @ 1.5 hr/day",
       "companion": "Moomal or Chronology Current Affairs",
       "who_read": "RAS (Pre & Mains), EO/RO, Assistant Professor (Paper-III), 1st/2nd Grade & CET Graduate.",
@@ -197,9 +190,7 @@
       "hi_title": "आर्थिक समीक्षा",
       "badge_line": "GOVT OF RAJASTHAN",
       "amazon_url": "https://www.amazon.in/s?k=Rajasthan+Economic+Review+book+latest+edition",
-      "flipkart_url": "https://www.flipkart.com/search?q=Rajasthan+Economic+Review+book+latest+edition",
-      "fallback_cover": "/images/books/rajasthan-economic-review.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Rajasthan+Economic+Review+book+latest+edition"
     },
     {
       "slug": "hindi-granth-akademi-rajasthan",
@@ -236,7 +227,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/hindi-granth-akademi-rajasthan.svg",
       "reading_time": "25–35 days @ 1.5 hr/day",
       "companion": "RBSE Raj. Adhyayan + PYQ Bank",
       "who_read": "RAS Mains, Assistant Professor, RPSC 1st Grade & serious History/Geography specialists.",
@@ -250,9 +240,7 @@
       "hi_title": "हिंदी ग्रंथ अकादमी",
       "badge_line": "STATE AKADEMI REF.",
       "amazon_url": "https://www.amazon.in/s?k=Rajasthan+Hindi+Granth+Akademi+Rajasthan+ka+Bhugol+Itihas",
-      "flipkart_url": "https://www.flipkart.com/search?q=Rajasthan+Hindi+Granth+Akademi+Rajasthan+ka+Bhugol+Itihas",
-      "fallback_cover": "/images/books/hindi-granth-akademi-rajasthan.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Rajasthan+Hindi+Granth+Akademi+Rajasthan+ka+Bhugol+Itihas"
     },
     {
       "slug": "disha-20-20-rajasthan-gk",
@@ -312,7 +300,6 @@
       ],
       "faqs_count": 6,
       "updated": "2026-12-28",
-      "cover": "/images/books/disha-20-20-rajasthan-gk.svg",
       "reading_time": "25–30 days (3-Pass Plan)",
       "companion": "RBSE Raj. Adhyayan + DISHA PYQ App",
       "who_read": "RAS, CET (12th/Grad), Patwar, VDO, LDC, Police, REET & Teachers for topic-wise PYQs.",
@@ -326,9 +313,7 @@
       "hi_title": "दिशा 20-20",
       "badge_line": "1992–2026 TOPIC-WISE",
       "amazon_url": "https://www.amazon.in/s?k=Disha+20-20+Rajasthan+GK+latest+edition",
-      "flipkart_url": "https://www.flipkart.com/search?q=Disha+20-20+Rajasthan+GK+latest+edition",
-      "fallback_cover": "/images/books/disha-20-20-rajasthan-gk.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Disha+20-20+Rajasthan+GK+latest+edition"
     },
     {
       "slug": "moomal-exam-review",
@@ -387,7 +372,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/moomal-exam-review.svg",
       "reading_time": "15–20 days @ 1.5 hr/day",
       "companion": "Lakshya/RBSE (for base) + DISHA PYQ App",
       "who_read": "Repeaters & final-month aspirants targeting CET, Patwar, VDO, LDC & Police.",
@@ -401,9 +385,7 @@
       "hi_title": "मूमल रिव्यू",
       "badge_line": "RAJASTHAN GK · PYQ",
       "amazon_url": "https://www.amazon.in/s?k=Moomal+Rajasthan+GK+Exam+Review+latest+edition",
-      "flipkart_url": "https://www.flipkart.com/search?q=Moomal+Rajasthan+GK+Exam+Review+latest+edition",
-      "fallback_cover": "/images/books/moomal-exam-review.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Moomal+Rajasthan+GK+Exam+Review+latest+edition"
     },
     {
       "slug": "nath-publication-rajasthan-gk",
@@ -444,7 +426,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/nath-publication-rajasthan-gk.svg",
       "reading_time": "25–35 days @ 1.5 hr/day",
       "companion": "Rajasthan Economic Review + Current Affairs",
       "who_read": "RPSC 1st/2nd Grade, REET Mains, EO/RO & RAS Pre/Mains serious candidates.",
@@ -458,9 +439,7 @@
       "hi_title": "नाथ पब्लिकेशन",
       "badge_line": "DETAILED EXPLANATION",
       "amazon_url": "https://www.amazon.in/s?k=Nath+Publication+Rajasthan+GK+book",
-      "flipkart_url": "https://www.flipkart.com/search?q=Nath+Publication+Rajasthan+GK+book",
-      "fallback_cover": "/images/books/nath-publication-rajasthan-gk.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Nath+Publication+Rajasthan+GK+book"
     },
     {
       "slug": "lakshya-rajasthan-gk",
@@ -505,7 +484,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/lakshya-rajasthan-gk.svg",
       "reading_time": "35–45 days @ 2 hr/day",
       "companion": "Disha 20-20 PYQ + DISHA PYQ App",
       "who_read": "Beginners who prefer one thick self-study theory guide covering complete Rajasthan GK.",
@@ -519,9 +497,7 @@
       "hi_title": "लक्ष्य राजस्थान",
       "badge_line": "COMPLETE THEORY",
       "amazon_url": "https://www.amazon.in/s?k=Lakshya+Rajasthan+GK+book+latest+edition",
-      "flipkart_url": "https://www.flipkart.com/search?q=Lakshya+Rajasthan+GK+book+latest+edition",
-      "fallback_cover": "/images/books/lakshya-rajasthan-gk.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Lakshya+Rajasthan+GK+book+latest+edition"
     },
     {
       "slug": "dharohar-rajasthan-gk",
@@ -564,7 +540,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/dharohar-rajasthan-gk.svg",
       "reading_time": "30–40 days @ 2 hr/day",
       "companion": "Moomal PYQ or Disha 20-20",
       "who_read": "Self-study aspirants preferring clean comparison tables (Patwar, VDO, SI, RAS, Teachers).",
@@ -578,9 +553,7 @@
       "hi_title": "धरोहर · पैनोरमा",
       "badge_line": "STRUCTURED THEORY",
       "amazon_url": "https://www.amazon.in/s?k=Dharohar+Rajasthan+GK+Kunwar+Kanak+Singh",
-      "flipkart_url": "https://www.flipkart.com/search?q=Dharohar+Rajasthan+GK+Kunwar+Kanak+Singh",
-      "fallback_cover": "/images/books/dharohar-rajasthan-gk.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Dharohar+Rajasthan+GK+Kunwar+Kanak+Singh"
     },
     {
       "slug": "moomal-current-affairs",
@@ -628,7 +601,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/moomal-current-affairs.svg",
       "reading_time": "4–5 days per issue / 10 days Varshikank",
       "companion": "Chronology (for RAS/SI) + DISHA PYQ CA",
       "who_read": "All Rajasthan exam aspirants covering last 8–12 months of state awards, schemes & sports.",
@@ -642,9 +614,7 @@
       "hi_title": "मूमल करंट",
       "badge_line": "RAJASTHAN & INDIA",
       "amazon_url": "https://www.amazon.in/s?k=Moomal+Current+Affairs+Rajasthan+Varshikank",
-      "flipkart_url": "https://www.flipkart.com/search?q=Moomal+Current+Affairs+Rajasthan+Varshikank",
-      "fallback_cover": "/images/books/moomal-current-affairs.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Moomal+Current+Affairs+Rajasthan+Varshikank"
     },
     {
       "slug": "chronology-current-affairs",
@@ -684,7 +654,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/chronology-current-affairs.svg",
       "reading_time": "3–4 days per monthly issue",
       "companion": "Moomal Varshikank before exams",
       "who_read": "RAS Pre/Mains, Police SI, EO/RO & Asst. Professor aspirants building monthly discipline.",
@@ -698,9 +667,7 @@
       "hi_title": "क्रोनोलॉजी",
       "badge_line": "CURRENT AFFAIRS",
       "amazon_url": "https://www.amazon.in/s?k=Chronology+Rajasthan+Current+Affairs+monthly",
-      "flipkart_url": "https://www.flipkart.com/search?q=Chronology+Rajasthan+Current+Affairs+monthly",
-      "fallback_cover": "/images/books/chronology-current-affairs.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Chronology+Rajasthan+Current+Affairs+monthly"
     },
     {
       "slug": "raghav-prakash-hindi",
@@ -749,7 +716,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/raghav-prakash-hindi.svg",
       "reading_time": "20–28 days @ 1.5 hr/day",
       "companion": "RBSE Naveen Hindi Vyakaran (9–12)",
       "who_read": "Police SI (200-mark Hindi), High Court LDC, RSSB LDC, Patwar, CET & RAS Mains Paper-IV.",
@@ -763,9 +729,7 @@
       "hi_title": "सामान्य हिंदी",
       "badge_line": "VYAVAHARIK HINDI",
       "amazon_url": "https://www.amazon.in/s?k=Raghav+Prakash+Vyavaharik+Samanya+Hindi",
-      "flipkart_url": "https://www.flipkart.com/search?q=Raghav+Prakash+Vyavaharik+Samanya+Hindi",
-      "fallback_cover": "/images/books/raghav-prakash-hindi.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Raghav+Prakash+Vyavaharik+Samanya+Hindi"
     },
     {
       "slug": "rbse-hindi-vyakaran",
@@ -814,7 +778,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/rbse-hindi-vyakaran.svg",
       "reading_time": "7–10 days @ 1 hr/day",
       "companion": "Raghav Prakash Hindi (for SI/HC LDC)",
       "who_read": "Every Hindi-paper aspirant (REET, CET, LDC, Patwar, SI) + Answer Key Objection proof.",
@@ -828,9 +791,7 @@
       "hi_title": "नवीन व्याकरण",
       "badge_line": "GOVT OFFICIAL REF.",
       "amazon_url": "https://www.amazon.in/s?k=RBSE+Naveen+Hindi+Vyakaran+class+9+12",
-      "flipkart_url": "https://www.flipkart.com/search?q=RBSE+Naveen+Hindi+Vyakaran+class+9+12",
-      "fallback_cover": "/images/books/rbse-hindi-vyakaran.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=RBSE+Naveen+Hindi+Vyakaran+class+9+12"
     },
     {
       "slug": "lucent-general-english",
@@ -873,7 +834,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/lucent-general-english.svg",
       "reading_time": "18–25 days @ 1 hr/day",
       "companion": "DISHA PYQ Bilingual Topic Practice",
       "who_read": "Hindi-medium aspirants preparing for High Court LDC (100 marks), RSSB LDC, CET & Patwar.",
@@ -887,9 +847,7 @@
       "hi_title": "General English",
       "badge_line": "BILINGUAL GRAMMAR",
       "amazon_url": "https://www.amazon.in/s?k=Lucent+General+English+book",
-      "flipkart_url": "https://www.flipkart.com/search?q=Lucent+General+English+book",
-      "fallback_cover": "/images/books/lucent-general-english.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Lucent+General+English+book"
     },
     {
       "slug": "m-laxmikanth-polity",
@@ -929,7 +887,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "https://covers.openlibrary.org/b/id/14433425-L.jpg",
       "reading_time": "25–35 days @ 1.5 hr/day",
       "companion": "Rajasthan Polity Notes (DISHA PYQ Topics)",
       "who_read": "RAS (Pre & Mains), Police SI, EO/RO, 1st/2nd Grade & Asst. Professor aspirants.",
@@ -943,9 +900,7 @@
       "hi_title": "भारत की राजव्यवस्था",
       "badge_line": "INDIAN POLITY",
       "amazon_url": "https://www.amazon.in/s?k=M+Laxmikanth+Indian+Polity+Hindi+latest+edition",
-      "flipkart_url": "https://www.flipkart.com/search?q=M+Laxmikanth+Indian+Polity+Hindi+latest+edition",
-      "fallback_cover": "/images/books/m-laxmikanth-polity.svg",
-      "cover_source": "Open Library Catalog"
+      "flipkart_url": "https://www.flipkart.com/search?q=M+Laxmikanth+Indian+Polity+Hindi+latest+edition"
     },
     {
       "slug": "lucent-general-science",
@@ -991,7 +946,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/lucent-general-science.svg",
       "reading_time": "12–16 days @ 1 hr/day",
       "companion": "NCERT Science (Class 6–10)",
       "who_read": "CET, Patwar, LDC, Police, RAS & Forest Guard aspirants revising core Science facts.",
@@ -1005,9 +959,7 @@
       "hi_title": "सामान्य विज्ञान",
       "badge_line": "PHYSICS · CHEM · BIO",
       "amazon_url": "https://www.amazon.in/s?k=Lucent+General+Science+Hindi+book",
-      "flipkart_url": "https://www.flipkart.com/search?q=Lucent+General+Science+Hindi+book",
-      "fallback_cover": "/images/books/lucent-general-science.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Lucent+General+Science+Hindi+book"
     },
     {
       "slug": "mathuria-rs-aggarwal-maths",
@@ -1054,7 +1006,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "https://covers.openlibrary.org/b/id/10281709-L.jpg",
       "reading_time": "25–40 days @ 1.5 hr/day",
       "companion": "Timed Mock Tests (DISHA PYQ Live Tests)",
       "who_read": "Patwar, VDO, CET, LDC, Police Constable, REET & BSTC/PTET aspirants.",
@@ -1068,9 +1019,7 @@
       "hi_title": "गणित व रीजनिंग",
       "badge_line": "ARITHMETIC & LOGIC",
       "amazon_url": "https://www.amazon.in/s?k=RS+Aggarwal+Quantitative+Aptitude+Ramnivas+Mathuria+Maths",
-      "flipkart_url": "https://www.flipkart.com/search?q=RS+Aggarwal+Quantitative+Aptitude+Ramnivas+Mathuria+Maths",
-      "fallback_cover": "/images/books/mathuria-rs-aggarwal-maths.svg",
-      "cover_source": "Open Library Catalog"
+      "flipkart_url": "https://www.flipkart.com/search?q=RS+Aggarwal+Quantitative+Aptitude+Ramnivas+Mathuria+Maths"
     },
     {
       "slug": "shiksha-manovigyan-psychology",
@@ -1109,7 +1058,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/shiksha-manovigyan-psychology.svg",
       "reading_time": "15–22 days @ 1.5 hr/day",
       "companion": "NCERT Psychology (Class 11–12) + REET PYQs",
       "who_read": "REET Level 1 & 2, REET Mains (3rd Grade) and RPSC 1st/2nd Grade aspirants.",
@@ -1123,9 +1071,7 @@
       "hi_title": "शिक्षा मनोविज्ञान",
       "badge_line": "REET · 1ST/2ND GRADE",
       "amazon_url": "https://www.amazon.in/s?k=Shiksha+Manovigyan+Vandana+Jadon+Dheer+Singh+Dhabhai",
-      "flipkart_url": "https://www.flipkart.com/search?q=Shiksha+Manovigyan+Vandana+Jadon+Dheer+Singh+Dhabhai",
-      "fallback_cover": "/images/books/shiksha-manovigyan-psychology.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Shiksha+Manovigyan+Vandana+Jadon+Dheer+Singh+Dhabhai"
     },
     {
       "slug": "computer-rscit-daksh",
@@ -1168,7 +1114,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/computer-rscit-daksh.svg",
       "reading_time": "10–14 days @ 1 hr/day",
       "companion": "DISHA PYQ Computer Complete Guide (Shortcuts)",
       "who_read": "Police Constable, Patwar, VDO, CET, LDC, RS-CIT & Junior Accountant aspirants.",
@@ -1182,9 +1127,7 @@
       "hi_title": "कंप्यूटर व RS-CIT",
       "badge_line": "IT & MS OFFICE",
       "amazon_url": "https://www.amazon.in/s?k=Daksh+Rajasthan+Computer+RSCIT+book",
-      "flipkart_url": "https://www.flipkart.com/search?q=Daksh+Rajasthan+Computer+RSCIT+book",
-      "fallback_cover": "/images/books/computer-rscit-daksh.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Daksh+Rajasthan+Computer+RSCIT+book"
     },
     {
       "slug": "rajasthan-municipal-act-2009",
@@ -1217,7 +1160,6 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/rajasthan-municipal-act-2009.svg",
       "reading_time": "15–20 days @ 1.5 hr/day",
       "companion": "M. Laxmikanth Polity + Raj. Economic Review",
       "who_read": "RPSC EO/RO aspirants (Part-B carries 40/120 marks = ~33% weightage!).",
@@ -1231,9 +1173,7 @@
       "hi_title": "नगरपालिका अधिनियम",
       "badge_line": "EO / RO SPECIAL · 2009",
       "amazon_url": "https://www.amazon.in/s?k=Rajasthan+Municipal+Act+2009+EO+RO+book",
-      "flipkart_url": "https://www.flipkart.com/search?q=Rajasthan+Municipal+Act+2009+EO+RO+book",
-      "fallback_cover": "/images/books/rajasthan-municipal-act-2009.svg",
-      "cover_source": "Editorial Reference Cover"
+      "flipkart_url": "https://www.flipkart.com/search?q=Rajasthan+Municipal+Act+2009+EO+RO+book"
     }
   ]
 }

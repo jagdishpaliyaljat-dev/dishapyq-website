@@ -1064,7 +1064,7 @@
 
           const overlapHtml = `<div class="overlap-card"><div class="overlap-head"><span>Exam Coverage Overlap</span><span class="overlap-pct">~${ov}%</span></div><div class="overlap-track"><div class="overlap-fill" style="width:${ov}%"></div></div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);">Based on shared Rajasthan exams covered by both books (${inter} common of ${union} total).</p></div>`;
 
-          const stickyHead = `<div class="cmp-sticky-head"><div class="cmp-col-head has-cover is-a"><img class="cmp-col-cover" src="${a.cover || a.img}" alt="" loading="lazy" /><div><strong>${a.short_name || a.name}</strong><span>${a.type}</span></div></div><div class="cmp-col-head has-cover"><img class="cmp-col-cover" src="${b.cover || b.img}" alt="" loading="lazy" /><div><strong>${b.short_name || b.name}</strong><span>${b.type}</span></div></div></div>`;
+          const stickyHead = `<div class="cmp-sticky-head"><div class="cmp-col-head is-a"><strong>${a.short_name || a.name}</strong><span>${a.type}</span></div><div class="cmp-col-head"><strong>${b.short_name || b.name}</strong><span>${b.type}</span></div></div>`;
 
           const cardsHtml = visibleRows.map((r) => {
             const isDiff = r.rawA !== r.rawB;
