@@ -403,5 +403,167 @@
     initOmrSimulator();
     initExamFilters();
     initGuideFilters();
+    initAtlasTabs();
+    trackRecentlyViewedExam();
+    initAtlasDirectory();
+    initExamCompare();
   });
+
+  // Sticky Dossier Tabs + Scrollspy (Exam Atlas)
+  function initAtlasTabs() {
+    const bar = document.querySelector('.atlas-tabs');
+    if (!bar) return;
+    const links = Array.from(bar.querySelectorAll('.atlas-tab[href^="#"]'));
+    const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if (!targets.length) return;
+    const setActive = (id) => {
+      links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
+    };
+    links.forEach((a) => {
+      a.addEventListener('click', () => {
+        const id = a.getAttribute('href').slice(1);
+        setActive(id);
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setActive(visible[0].target.id);
+      }, { rootMargin: '-120px 0px -65% 0px', threshold: 0 });
+      targets.forEach((t) => io.observe(t));
+    }
+  }
+
+  // Recently Viewed Exams (localStorage — zero login needed)
+  function trackRecentlyViewedExam() {
+    const path = window.location.pathname || '';
+    const m = path.match(/^\/exam\/([a-z0-9-]+)\/?$/);
+    if (!m) return;
+    const slug = m[1];
+    if (['cet', 'reet', 'rajasthan-police'].includes(slug)) return;
+    const h1 = document.querySelector('h1');
+    const name = (h1 ? h1.textContent.replace(/—.*/, '').trim() : slug);
+    try {
+      const key = 'dishapyq-recent-exams';
+      const arr = JSON.parse(localStorage.getItem(key) || '[]').filter((x) => x.slug !== slug);
+      arr.unshift({ slug, name: name.slice(0, 32), url: `/exam/${slug}` });
+      localStorage.setItem(key, JSON.stringify(arr.slice(0, 5)));
+    } catch {}
+  }
+
+  // Exam Atlas Directory (/exams/) — Multi-filter + Search + Recently Viewed
+  function initAtlasDirectory() {
+    const tbody = document.getElementById('atlasTbody');
+    if (!tbody) return;
+
+    const search = document.getElementById('atlasSearch');
+    const boardSel = document.getElementById('atlasBoard');
+    const qualSel = document.getElementById('atlasQual');
+    const cetSel = document.getElementById('atlasCet');
+    const countEl = document.getElementById('atlasCount');
+    const emptyEl = document.getElementById('atlasEmpty');
+    const resetBtn = document.getElementById('atlasReset');
+    const recentWrap = document.getElementById('atlasRecent');
+
+    // Render Recently Viewed strip from localStorage
+    try {
+      const recent = JSON.parse(localStorage.getItem('dishapyq-recent-exams') || '[]');
+      if (recent.length && recentWrap) {
+        recentWrap.innerHTML = '<strong>Recently viewed:</strong>' + recent.map((r) => `<a class="chip-btn" href="${r.url}">${r.name}</a>`).join('');
+        recentWrap.classList.add('is-visible');
+      }
+    } catch {}
+
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    function apply() {
+      const q = (search ? search.value : '').trim().toLowerCase();
+      const b = boardSel ? boardSel.value : 'all';
+      const ql = qualSel ? qualSel.value : 'all';
+      const c = cetSel ? cetSel.value : 'all';
+      let shown = 0;
+      rows.forEach((tr) => {
+        const hay = (tr.dataset.search || '').toLowerCase();
+        const okQ = !q || hay.includes(q);
+        const okB = b === 'all' || tr.dataset.board === b;
+        const okQl = ql === 'all' || (tr.dataset.qual || '').toLowerCase().includes(ql);
+        const okC = c === 'all' || (c === 'yes' ? tr.dataset.cet.startsWith('CET') : !tr.dataset.cet.startsWith('CET'));
+        const show = okQ && okB && okQl && okC;
+        tr.style.display = show ? '' : 'none';
+        if (show) shown += 1;
+      });
+      if (countEl) countEl.textContent = `Showing ${shown} of ${rows.length} exams`;
+      if (emptyEl) emptyEl.classList.toggle('is-visible', shown === 0);
+    }
+
+    [search, boardSel, qualSel, cetSel].forEach((el) => {
+      if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', apply);
+    });
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (search) search.value = '';
+        if (boardSel) boardSel.value = 'all';
+        if (qualSel) qualSel.value = 'all';
+        if (cetSel) cetSel.value = 'all';
+        apply();
+      });
+    }
+    apply();
+  }
+
+  // Interactive Side-by-Side Exam Compare Tool (/exams/compare)
+  function initExamCompare() {
+    const rootEl = document.getElementById('examCompareApp');
+    if (!rootEl) return;
+    const selA = document.getElementById('compareA');
+    const selB = document.getElementById('compareB');
+    const out = document.getElementById('compareOutput');
+    if (!selA || !selB || !out) return;
+
+    fetch('/data/exams.json?v=20261227r5')
+      .then((r) => r.json())
+      .then((data) => {
+        const list = data.exams || [];
+        const bySlug = Object.fromEntries(list.map((e) => [e.slug, e]));
+        const opts = list.map((e) => `<option value="${e.slug}">${e.name} (${e.board})</option>`).join('');
+        selA.innerHTML = opts;
+        selB.innerHTML = opts;
+
+        const params = new URLSearchParams(window.location.search);
+        selA.value = bySlug[params.get('a')] ? params.get('a') : 'cet-12th';
+        selB.value = bySlug[params.get('b')] ? params.get('b') : 'cet-graduate';
+
+        function render() {
+          const a = bySlug[selA.value] || list[0];
+          const b = bySlug[selB.value] || list[1];
+          const rows = [
+            ['Conducting Body', a.board_full, b.board_full],
+            ['Qualification', a.qual, b.qual],
+            ['Age Limit (General)', a.age, b.age],
+            ['CET / Prerequisite', a.cet, b.cet],
+            ['Exam Pattern', a.pattern, b.pattern],
+            ['Negative Marking / OMR', a.negative, b.negative],
+            ['Physical / Typing Test', a.typing_or_pet, b.typing_or_pet],
+            ['Pay Matrix / Salary', a.pay, b.pay],
+            ['Score Validity', a.valid, b.valid],
+            ['Selection Stages', a.stages.join(' → '), b.stages.join(' → ')],
+            ['Official PYQ PDFs', `${a.papers_count} Drive Links`, `${b.papers_count} Drive Links`],
+            ['FAQs Available', `${a.faqs_count} FAQs`, `${b.faqs_count} FAQs`],
+            ['Official Portal', `<a href="${a.portal_url}" target="_blank" rel="noopener">${a.portal_name} ↗</a>`, `<a href="${b.portal_url}" target="_blank" rel="noopener">${b.portal_name} ↗</a>`],
+            ['Full A–Z Page', `<a class="btn btn-primary btn-sm" href="${a.url}">Open ${a.name} →</a>`, `<a class="btn btn-soft btn-sm" href="${b.url}">Open ${b.name} →</a>`],
+          ];
+          out.innerHTML = `<div class="compare-card"><table class="compare-mini"><thead><tr><th>Criterion</th><th class="col-disha">${a.name}</th><th>${b.name}</th></tr></thead><tbody>${rows.map(([k, va, vb]) => `<tr><th scope="row">${k}</th><td class="col-disha">${va}</td><td>${vb}</td></tr>`).join('')}</tbody></table></div>`;
+          const u = new URL(window.location.href);
+          u.searchParams.set('a', a.slug);
+          u.searchParams.set('b', b.slug);
+          window.history.replaceState({}, '', u.toString());
+        }
+
+        selA.addEventListener('change', render);
+        selB.addEventListener('change', render);
+        render();
+      })
+      .catch(() => {
+        out.innerHTML = '<p style="color:var(--muted);">Unable to load exam data right now. Please refresh.</p>';
+      });
+  }
 })();

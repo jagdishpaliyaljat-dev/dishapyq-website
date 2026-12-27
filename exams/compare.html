@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="hi" data-theme="light" data-lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compare Rajasthan Exams Side by Side — Exam Atlas | DISHA PYQ</title>
+    <meta name="description" content="Compare any 2 Rajasthan or national exams side by side: CET 12th vs Graduate, RSSB LDC vs High Court LDC, Police Constable vs SI, REET L1 vs L2 vs Mains — eligibility, pattern, pay matrix &amp; syllabus." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://dishapyq.online/exams/compare" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F8F7FC" />
+    <meta name="color-scheme" content="light" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0;1,9..144,300..600,0..100,0&amp;family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=20261227r5" />
+    <script src="/app.js?v=20261227r5" defer></script>
+    <script defer src="/ga-init.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/">
+          <img src="/assets/brand-logo.webp" alt="DISHA PYQ logo" width="30" height="30" />
+          <span>DISHA <span class="accent">PYQ</span></span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="/exams/"><span class="hi">Exam Atlas</span><span class="en">Exam Atlas</span></a>
+          <a href="/#subjects"><span class="hi">विषय</span><span class="en">Topics</span></a>
+          <a href="/news/"><span class="hi">गाइड्स</span><span class="en">Guides</span></a>
+          <a href="/pricing"><span class="hi">फ़्री व VIP</span><span class="en">Pricing</span></a>
+          <a href="/exams/compare" aria-current="page"><span class="hi">तुलना</span><span class="en">Compare</span></a>
+          <a href="/about"><span class="hi">परिचय</span><span class="en">About</span></a>
+          <a href="https://app.dishapyq.online" class="btn btn-primary btn-sm"><span class="hi">Web App खोलें</span><span class="en">Open App</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </nav>
+        <div class="nav-controls">
+          <div class="segmented" role="group" aria-label="Language switch">
+            <button type="button" data-set-lang="hi" class="is-active" aria-pressed="true">हि</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="mobile-toggle" id="mobileMenu" type="button" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/exams/">Exam Atlas</a> <span>/</span> <span aria-current="page">Compare Exams</span></nav>
+        <div class="badge"><span class="dot"></span><span>Interactive Side-by-Side Comparison</span></div>
+        <h1>Compare Any Two Exams</h1>
+        <p><span class="hi">किसी भी 2 परीक्षाओं की पात्रता, आयु सीमा, CET नियम, पैटर्न, नेगेटिव मार्किंग, वेतनमान और PYQs की सीधी तुलना करें।</span><span class="en">Pick any two exams below to compare eligibility, age limit, CET rules, pattern, negative marking, pay matrix, and resources instantly.</span></p>
+        <div class="hub-chips" style="margin-top:14px;">
+          <a class="chip-btn" href="/exams/compare?a=cet-12th&amp;b=cet-graduate">CET 12th vs Grad</a>
+          <a class="chip-btn" href="/exams/compare?a=rssb-ldc&amp;b=high-court-ldc">RSSB vs HC LDC</a>
+          <a class="chip-btn" href="/exams/compare?a=police-constable&amp;b=police-si">Constable vs SI</a>
+          <a class="chip-btn" href="/exams/compare?a=reet-level-1&amp;b=reet-mains">REET vs Mains</a>
+          <a class="chip-btn" href="/exams/compare?a=patwar&amp;b=vdo">Patwari vs VDO</a>
+          <a class="chip-btn" href="/exams/compare?a=1st-grade-teacher&amp;b=2nd-grade-teacher">1st vs 2nd Grade</a>
+        </div>
+      </div>
+    </section>
+    <main id="main" class="container section no-border" style="padding-top:28px;">
+      <div id="examCompareApp">
+        <div class="compare-picker">
+          <select id="compareA" class="atlas-select" style="width:100%;" aria-label="First exam"></select>
+          <span class="compare-vs">vs</span>
+          <select id="compareB" class="atlas-select" style="width:100%;" aria-label="Second exam"></select>
+        </div>
+        <div id="compareOutput"><p style="color:var(--muted);">Loading exam comparison…</p></div>
+      </div>
+      <div class="correction-bar">
+        <span>Looking for platform comparisons (DishaPYQ vs Tayari24 / Testline)?</span>
+        <a href="/compare/">Open Platform Comparisons →</a>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="/">
+              <img src="/assets/brand-logo.webp" alt="DISHA PYQ" width="30" height="30" />
+              <span>DISHA <span class="accent">PYQ</span></span>
+            </a>
+            <p class="footer-brand-desc">
+              <span class="hi">स्वतंत्र द्विभाषी प्रतियोगी परीक्षा अभ्यास प्लेटफ़ॉर्म। किसी सरकारी बोर्ड या Disha Publication से संबद्ध नहीं।</span>
+              <span class="en">Independent bilingual competitive-exam preparation platform. Not affiliated with any government board or Disha Publication.</span>
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4><span class="hi">प्लेटफ़ॉर्म</span><span class="en">Platform</span></h4>
+            <ul>
+              <li><a href="https://app.dishapyq.online">Web App (app.dishapyq.online)</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">Android App (Google Play)</a></li>
+              <li><a href="https://app.dishapyq.online/pyq-vault">Official PYQ Vault</a></li>
+              <li><a href="https://app.dishapyq.online/live-tests">5th-Option Mock Tests</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4><span class="hi">जानकारी</span><span class="en">Resources</span></h4>
+            <ul>
+              <li><a href="/exams/">Exam Atlas (18 Exams)</a></li>
+              <li><a href="/exams/compare">Compare Any 2 Exams</a></li>
+              <li><a href="/news/">Study Guides &amp; Tips</a></li>
+              <li><a href="/pricing">Free &amp; VIP Pass</a></li>
+              <li><a href="/about">About Us</a></li>
+              <li><a href="/contact">Contact Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4><span class="hi">नीतियाँ</span><span class="en">Legal</span></h4>
+            <ul>
+              <li><a href="/privacy-policy">Privacy Policy</a></li>
+              <li><a href="/terms-of-service">Terms of Service</a></li>
+              <li><a href="/disclaimer">Disclaimer</a></li>
+              <li><a href="mailto:support@dishapyq.online">support@dishapyq.online</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 DISHA PYQ (dishapyq.online). All rights reserved.</span>
+          <span>Package: <code>com.rajexam.prep</code></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
