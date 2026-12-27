@@ -17,6 +17,12 @@
 /exams/*
   Cache-Control: no-cache, no-store, must-revalidate
 
+/book/*
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/books/*
+  Cache-Control: no-cache, no-store, must-revalidate
+
 /news/*
   Cache-Control: no-cache, no-store, must-revalidate
 
@@ -57,6 +63,9 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /data/exams.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/books.json
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/*

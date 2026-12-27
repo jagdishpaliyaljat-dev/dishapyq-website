@@ -443,6 +443,10 @@
     initEligibilityChecker();
     initCountdowns();
     initExamCompare();
+    trackRecentlyViewedBook();
+    initBookAtlasDirectory();
+    initBookFinder();
+    initBookCompare();
   });
 
   // Live Exam Countdown Pills (only on real declared/tentative dates)
@@ -815,6 +819,282 @@
       })
       .catch(() => {
         out.innerHTML = '<div class="cmp-same-warn">Unable to load exam comparison data right now. Please refresh the page.</div>';
+      });
+  }
+
+  // Recently Viewed Books (localStorage — zero login needed)
+  function trackRecentlyViewedBook() {
+    const path = window.location.pathname || '';
+    const m = path.match(/^\/book\/([a-z0-9-]+)\/?$/);
+    if (!m) return;
+    const slug = m[1];
+    const h1 = document.querySelector('h1');
+    const name = (h1 ? h1.textContent.replace(/—.*/, '').trim() : slug);
+    try {
+      const key = 'dishapyq-recent-books';
+      const arr = JSON.parse(localStorage.getItem(key) || '[]').filter((x) => x.slug !== slug);
+      arr.unshift({ slug, name: name.slice(0, 32), url: `/book/${slug}` });
+      localStorage.setItem(key, JSON.stringify(arr.slice(0, 5)));
+    } catch {}
+  }
+
+  // Book Atlas Directory (/books/) — Multi-filter + Search + Recently Viewed
+  function initBookAtlasDirectory() {
+    const tbody = document.getElementById('bookAtlasTbody');
+    if (!tbody) return;
+
+    const search = document.getElementById('bookSearch');
+    const subjectSel = document.getElementById('bookSubject');
+    const typeSel = document.getElementById('bookType');
+    const examSel = document.getElementById('bookExam');
+    const mediumSel = document.getElementById('bookMedium');
+    const countEl = document.getElementById('bookCount');
+    const emptyEl = document.getElementById('bookEmpty');
+    const resetBtn = document.getElementById('bookReset');
+    const recentWrap = document.getElementById('bookRecent');
+
+    try {
+      const recent = JSON.parse(localStorage.getItem('dishapyq-recent-books') || '[]');
+      if (recent.length && recentWrap) {
+        recentWrap.innerHTML = '<strong>Recently viewed:</strong>' + recent.map((r) => `<a class="chip-btn" href="${r.url}">${r.name}</a>`).join('');
+        recentWrap.classList.add('is-visible');
+      }
+    } catch {}
+
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    function apply() {
+      const q = (search ? search.value : '').trim().toLowerCase();
+      const s = subjectSel ? subjectSel.value : 'all';
+      const t = typeSel ? typeSel.value : 'all';
+      const ex = examSel ? examSel.value : 'all';
+      const md = mediumSel ? mediumSel.value : 'all';
+      let shown = 0;
+      rows.forEach((tr) => {
+        const hay = (tr.dataset.search || '').toLowerCase();
+        const exams = (tr.dataset.exams || '').split(',');
+        const okQ = !q || hay.includes(q);
+        const okS = s === 'all' || tr.dataset.subject === s;
+        const okT = t === 'all' || tr.dataset.type === t;
+        const okE = ex === 'all' || exams.includes(ex);
+        const okM = md === 'all' || (tr.dataset.medium || '').toLowerCase().includes(md.toLowerCase());
+        const show = okQ && okS && okT && okE && okM;
+        tr.style.display = show ? '' : 'none';
+        if (show) shown += 1;
+      });
+      if (countEl) countEl.textContent = `Showing ${shown} of ${rows.length} books`;
+      if (emptyEl) emptyEl.classList.toggle('is-visible', shown === 0);
+    }
+
+    [search, subjectSel, typeSel, examSel, mediumSel].forEach((el) => {
+      if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', apply);
+    });
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (search) search.value = '';
+        if (subjectSel) subjectSel.value = 'all';
+        if (typeSel) typeSel.value = 'all';
+        if (examSel) examSel.value = 'all';
+        if (mediumSel) mediumSel.value = 'all';
+        apply();
+      });
+    }
+    apply();
+  }
+
+  // Interactive Book Stack Finder ("मेरी परीक्षा के लिए कौन-सी किताबें बेस्ट हैं?") on /books/
+  function initBookFinder() {
+    const form = document.getElementById('bookFinder');
+    const out = document.getElementById('bookFinderResult');
+    if (!form || !out) return;
+    const examSel = document.getElementById('bfExam');
+    const stageSel = document.getElementById('bfStage');
+    let books = [];
+
+    function renderStack() {
+      if (!books.length) return;
+      const ex = examSel ? examSel.value : 'ras';
+      const st = stageSel ? stageSel.value : 'beginner';
+      const stageMatch = (b) => {
+        const best = (b.best_stage || '').toLowerCase();
+        if (st === 'beginner') return best.includes('beginner') || best.includes('all') || b.type === 'Official Free Textbook';
+        if (st === 'intermediate') return best.includes('practice') || best.includes('intermediate') || best.includes('all') || b.type === 'PYQ Bank';
+        return best.includes('revision') || best.includes('all') || b.type === 'Current Affairs' || b.type === 'PYQ Bank';
+      };
+      const matched = books.filter((b) => (b.exams || []).includes(ex));
+      const prioritized = matched.filter(stageMatch).concat(matched.filter((b) => !stageMatch(b)));
+      const top = prioritized.slice(0, 6);
+      if (!top.length) {
+        out.innerHTML = '<p class="elig-result-title">इस परीक्षा के लिए सीधा मिलान नहीं मिला — नीचे पूरी डायरेक्टरी देखें।</p>';
+        return;
+      }
+      const exLabel = examSel.options[examSel.selectedIndex]?.textContent || ex;
+      const stLabel = stageSel.options[stageSel.selectedIndex]?.textContent || st;
+      out.innerHTML = `<p class="elig-result-title">${exLabel} (${stLabel}) के लिए अनुशंसित <strong>${top.length} किताबों का स्टैक</strong>:</p><div class="elig-chips">${top.map((b) => `<a class="chip-btn" href="${b.url}">${b.short_name || b.name}</a>`).join('')}</div><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">Tip: किताब से पढ़कर <a href="/exam/${ex}" style="font-weight:600;">${exLabel} Exam Dossier</a> के आधिकारिक PYQs हल करें।</p>`;
+    }
+
+    fetch('/data/books.json?v=20261228r1')
+      .then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then((data) => {
+        books = data.books || [];
+        renderStack();
+      })
+      .catch(() => {
+        out.innerHTML = '<p class="elig-result-title">Book list लोड नहीं हो सकी — कृपया पेज रीफ़्रेश करें।</p>';
+      });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderStack();
+    });
+    if (examSel) examSel.addEventListener('change', renderStack);
+    if (stageSel) stageSel.addEventListener('change', renderStack);
+  }
+
+  // Interactive Side-by-Side Book Compare Tool (/books/compare)
+  function initBookCompare() {
+    const rootEl = document.getElementById('bookCompareApp');
+    if (!rootEl) return;
+    const selA = document.getElementById('bookCompareA');
+    const selB = document.getElementById('bookCompareB');
+    const swapBtn = document.getElementById('bookCompareSwap');
+    const diffBtn = document.getElementById('bookCompareDiffOnly');
+    const shareBtn = document.getElementById('bookCompareShare');
+    const sumEl = document.getElementById('bookCompareSummary');
+    const out = document.getElementById('bookCompareOutput');
+    const chips = Array.from(document.querySelectorAll('#bookCompareQuickChips [data-pair]'));
+    if (!selA || !selB || !out) return;
+
+    let diffOnly = false;
+
+    fetch('/data/books.json?v=20261228r1')
+      .then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then((data) => {
+        const list = data.books || [];
+        const bySlug = Object.fromEntries(list.map((b) => [b.slug, b]));
+        const opts = list.map((b) => `<option value="${b.slug}">${b.name} (${b.subject})</option>`).join('');
+        selA.innerHTML = opts;
+        selB.innerHTML = opts;
+
+        const params = new URLSearchParams(window.location.search);
+        selA.value = bySlug[params.get('a')] ? params.get('a') : 'disha-20-20-rajasthan-gk';
+        selB.value = bySlug[params.get('b')] ? params.get('b') : 'lakshya-rajasthan-gk';
+
+        function syncChips() {
+          const cur = [selA.value, selB.value].sort().join('|');
+          chips.forEach((ch) => {
+            const pair = (ch.getAttribute('data-pair') || '').split('|').sort().join('|');
+            ch.classList.toggle('is-active', pair === cur);
+          });
+        }
+
+        function listHtml(arr) {
+          return `<ul>${(arr || []).map((s) => `<li>${s}</li>`).join('')}</ul>`;
+        }
+
+        function render() {
+          const a = bySlug[selA.value] || list[0];
+          const b = bySlug[selB.value] || list[1];
+          const sameBook = a.slug === b.slug;
+
+          const setA = new Set(a.exams || []);
+          const setB = new Set(b.exams || []);
+          const inter = [...setA].filter((x) => setB.has(x)).length;
+          const union = new Set([...setA, ...setB]).size || 1;
+          const ov = sameBook ? 100 : Math.round((inter / union) * 100);
+
+          const rows = [
+            { label: 'Publisher / Source', va: a.publisher, vb: b.publisher, rawA: a.publisher, rawB: b.publisher },
+            { label: 'Book Type', va: a.type, vb: b.type, rawA: a.type, rawB: b.type },
+            { label: 'Primary Subject', va: a.subject, vb: b.subject, rawA: a.subject, rawB: b.subject },
+            { label: 'Medium / Language', va: a.medium, vb: b.medium, rawA: a.medium, rawB: b.medium },
+            { label: 'Best Prep Stage', va: a.best_stage, vb: b.best_stage, rawA: a.best_stage, rawB: b.best_stage },
+            { label: 'Format & Official Availability', va: a.availability, vb: b.availability, rawA: a.availability, rawB: b.availability },
+            { label: 'Edition Note', va: a.edition_note, vb: b.edition_note, rawA: a.edition_note, rawB: b.edition_note },
+            { label: 'Best For (Key Strength)', va: a.best_for, vb: b.best_for, rawA: a.best_for, rawB: b.best_for },
+            { label: 'Limitations to Know', va: listHtml(a.cons), vb: listHtml(b.cons), rawA: (a.cons || []).join('|'), rawB: (b.cons || []).join('|') },
+            { label: 'Rajasthan Exams Covered', va: `${(a.exams || []).length} exams`, vb: `${(b.exams || []).length} exams`, rawA: String((a.exams || []).length), rawB: String((b.exams || []).length) },
+            { label: 'Verified FAQs', va: `${a.faqs_count} FAQs`, vb: `${b.faqs_count} FAQs`, rawA: String(a.faqs_count), rawB: String(b.faqs_count) },
+            { label: 'Full Book Dossier', va: `<a class="btn btn-primary btn-sm" href="${a.url}">Open ${a.short_name || a.name} →</a>`, vb: `<a class="btn btn-soft btn-sm" href="${b.url}">Open ${b.short_name || b.name} →</a>`, rawA: a.url, rawB: b.url, forceShow: true },
+          ];
+
+          const diffCount = rows.filter((r) => !r.forceShow && r.rawA !== r.rawB).length;
+          const visibleRows = diffOnly ? rows.filter((r) => r.forceShow || r.rawA !== r.rawB) : rows;
+          if (sumEl) sumEl.textContent = `${diffCount} differences · ${rows.length - 1 - diffCount} identical`;
+
+          const sameBanner = sameBook
+            ? '<div class="cmp-same-warn">You selected the same book on both sides — pick a different book to compare.</div>'
+            : '';
+
+          const overlapHtml = `<div class="overlap-card"><div class="overlap-head"><span>Exam Coverage Overlap</span><span class="overlap-pct">~${ov}%</span></div><div class="overlap-track"><div class="overlap-fill" style="width:${ov}%"></div></div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);">Based on shared Rajasthan exams covered by both books (${inter} common of ${union} total).</p></div>`;
+
+          const stickyHead = `<div class="cmp-sticky-head"><div class="cmp-col-head is-a"><strong>${a.short_name || a.name}</strong><span>${a.type}</span></div><div class="cmp-col-head"><strong>${b.short_name || b.name}</strong><span>${b.type}</span></div></div>`;
+
+          const cardsHtml = visibleRows.map((r) => {
+            const isDiff = r.rawA !== r.rawB;
+            const badge = r.forceShow ? '' : (isDiff ? '<span class="cmp-diff-badge">Differs</span>' : '<span class="cmp-same-badge">Same</span>');
+            return `<div class="cmp-row-card ${isDiff ? 'is-diff' : 'is-same'}"><div class="cmp-row-label"><span>${r.label}</span>${badge}</div><div class="cmp-pair"><div class="cmp-cell is-a">${r.va}</div><div class="cmp-cell">${r.vb}</div></div></div>`;
+          }).join('');
+
+          out.innerHTML = `${sameBanner}${overlapHtml}${stickyHead}<div class="cmp-rows-grid">${cardsHtml}</div>`;
+
+          const u = new URL(window.location.href);
+          u.searchParams.set('a', a.slug);
+          u.searchParams.set('b', b.slug);
+          window.history.replaceState({}, '', u.toString());
+          syncChips();
+        }
+
+        selA.addEventListener('change', render);
+        selB.addEventListener('change', render);
+        if (swapBtn) {
+          swapBtn.addEventListener('click', () => {
+            const tmp = selA.value;
+            selA.value = selB.value;
+            selB.value = tmp;
+            render();
+          });
+        }
+        if (diffBtn) {
+          diffBtn.addEventListener('click', () => {
+            diffOnly = !diffOnly;
+            diffBtn.classList.toggle('is-active', diffOnly);
+            diffBtn.setAttribute('aria-pressed', diffOnly ? 'true' : 'false');
+            diffBtn.textContent = diffOnly ? 'Showing Differences Only ✓' : 'Show Differences Only';
+            render();
+          });
+        }
+        if (shareBtn) {
+          shareBtn.addEventListener('click', () => {
+            const url = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(() => {
+                shareBtn.textContent = 'Link Copied ✓';
+                setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 1800);
+              }).catch(() => {});
+            }
+          });
+        }
+        chips.forEach((ch) => {
+          ch.addEventListener('click', () => {
+            const [pa, pb] = (ch.getAttribute('data-pair') || '').split('|');
+            if (bySlug[pa] && bySlug[pb]) {
+              selA.value = pa;
+              selB.value = pb;
+              render();
+            }
+          });
+        });
+
+        render();
+      })
+      .catch(() => {
+        out.innerHTML = '<div class="cmp-same-warn">Unable to load book comparison data right now. Please refresh the page.</div>';
       });
   }
 })();

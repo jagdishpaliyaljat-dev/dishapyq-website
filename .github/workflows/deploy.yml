@@ -40,10 +40,10 @@ jobs:
             privacy-policy.html terms-of-service.html disclaimer.html 404.html \
             _headers _redirects robots.txt sitemap.xml llms.txt llms-full.txt app-ads.txt \
             dishapyq-indexnow-2026.txt favicon.ico favicon.png favicon.svg \
-            apple-touch-icon.png assets compare news images og exam exams data topics _site/
+            apple-touch-icon.png assets compare news images og exam exams book books data topics _site/
           VER="${GITHUB_SHA::7}"
           find _site -name '*.html' -exec sed -i -E "s|(styles\.css\|app\.js\|ga-init\.js)\?v=[^\"']*|\1?v=${VER}|g" {} +
-          find _site -name 'app.js' -exec sed -i -E "s|(exams\.json)\?v=[^\"']*|\1?v=${VER}|g" {} +
+          find _site -name 'app.js' -exec sed -i -E "s|(exams\.json\|books\.json)\?v=[^\"']*|\1?v=${VER}|g" {} +
 
       - name: Deploy to Cloudflare Pages (dishapyq-website)
         uses: cloudflare/wrangler-action@v3

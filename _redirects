@@ -64,13 +64,13 @@
 /exam/reet/level-2 /exam/reet-level-2 301
 /news/1st-grade-teacher-previous-year-papers-hindi /exam/1st-grade-teacher 301
 /news/2nd-grade-teacher-previous-year-papers-hindi /exam/2nd-grade-teacher 301
-/news/about-disha-20-20 /news/disha-2020-book-new-edition-2026-pdf-app-practice-hindi 301
-/news/best-pyq-book-rajasthan-gk-disha-2020-vs-others /news/disha-2020-book-new-edition-2026-pdf-app-practice-hindi 301
+/news/about-disha-20-20 /book/disha-20-20-rajasthan-gk 301
+/news/best-pyq-book-rajasthan-gk-disha-2020-vs-others /book/disha-20-20-rajasthan-gk 301
 /news/cet-patwari-vdo-computer-mcq-pyq-hindi /news/computer-fundamentals-shortcut-keys-full-forms-hindi 301
-/news/disha-20-20-all-subjects-hindi-science-computer-reet /news/disha-2020-book-new-edition-2026-pdf-app-practice-hindi 301
-/news/disha-2020-rajasthan-gk-book-kaise-padhe-online-pyq-app-guide /news/disha-2020-book-new-edition-2026-pdf-app-practice-hindi 301
-/news/disha-2020-rajasthan-gk-new-edition-2026-review /news/disha-2020-book-new-edition-2026-pdf-app-practice-hindi 301
-/news/disha-2020-rajasthan-history-culture-geography-review /news/disha-2020-book-new-edition-2026-pdf-app-practice-hindi 301
+/news/disha-20-20-all-subjects-hindi-science-computer-reet /book/disha-20-20-rajasthan-gk 301
+/news/disha-2020-rajasthan-gk-book-kaise-padhe-online-pyq-app-guide /book/disha-20-20-rajasthan-gk 301
+/news/disha-2020-rajasthan-gk-new-edition-2026-review /book/disha-20-20-rajasthan-gk 301
+/news/disha-2020-rajasthan-history-culture-geography-review /book/disha-20-20-rajasthan-gk 301
 /news/high-court-ldc-previous-year-papers-hindi /exam/high-court-ldc 301
 /news/ms-office-networking-dbms-computer-mcq-hindi /news/computer-fundamentals-shortcut-keys-full-forms-hindi 301
 /news/patwar-previous-year-papers-answer-key-hindi /exam/patwar 301
@@ -103,3 +103,6 @@
 /exam/ssc-chsl /exams/ 301
 /exam/ssc-gd /exams/ 301
 /exam/upsc /exams/ 301
+
+# --- Merged Book Guide -> Book Atlas Dossier ---
+/news/disha-2020-book-new-edition-2026-pdf-app-practice-hindi /book/disha-20-20-rajasthan-gk 301
