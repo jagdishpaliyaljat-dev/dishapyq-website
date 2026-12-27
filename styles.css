@@ -1770,6 +1770,308 @@ details.faq p {
 }
 
 /* ──────────────────────────────────────────────
+   Exam Atlas Upgrades: Eligibility Checker, Countdown, Weightage Bar,
+   Timeline Log, Syllabus Overlap, Changelog & Print Checklist
+   ────────────────────────────────────────────── */
+.elig-card {
+  background: linear-gradient(135deg, #F6F2FF 0%, #FFFFFF 100%);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin: 0 0 22px;
+}
+
+.elig-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.elig-head h2 {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.elig-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  align-items: end;
+}
+
+.elig-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.elig-field label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.elig-input {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.elig-result {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.elig-result-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-deep);
+  margin: 0 0 10px;
+}
+
+.elig-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Live Countdown Pill */
+.countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--pill);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 14px 8px;
+}
+
+/* Pure-CSS Subject Weightage Stacked Bar */
+.weightage-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 14px 0 20px;
+}
+
+.weightage-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.weightage-bar {
+  display: flex;
+  height: 11px;
+  width: 100%;
+  border-radius: var(--pill);
+  overflow: hidden;
+  gap: 2px;
+  background: var(--canvas-alt);
+}
+
+.weightage-seg { height: 100%; border-radius: 2px; }
+
+.weightage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.weightage-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.weightage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Milestone Timeline Log */
+.timeline-list {
+  list-style: none;
+  margin: 14px 0 18px;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 15px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--canvas);
+}
+
+.timeline-item.is-done::before { background: var(--emerald); }
+.timeline-item.is-upcoming::before { background: var(--amber); }
+
+.timeline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timeline-row strong { font-size: 13.5px; color: var(--ink); }
+.timeline-date { font-size: 12px; font-weight: 600; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
+.timeline-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Syllabus Overlap Card */
+.overlap-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+
+.overlap-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.overlap-pct {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.overlap-track {
+  height: 9px;
+  width: 100%;
+  border-radius: var(--pill);
+  background: var(--canvas-alt);
+  overflow: hidden;
+}
+
+.overlap-fill {
+  height: 100%;
+  border-radius: var(--pill);
+  background: linear-gradient(90deg, var(--accent), var(--indigo));
+}
+
+/* Changelog Card */
+.changelog-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 24px;
+}
+
+.changelog-card h3 {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.changelog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.changelog-list strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Print / Save 1-Page Study Checklist */
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 720px) {
+  .elig-grid { grid-template-columns: 1fr 1fr; }
+  .countdown-pill { margin-left: 0; display: inline-flex; }
+}
+
+@media print {
+  .site-header, .site-footer, .pill-dock, .atlas-tabs-wrap, .article-cta-bar,
+  .hub-chips, .correction-bar, .print-btn, .reading-progress, .article-hero-img {
+    display: none !important;
+  }
+  body, html { background: #FFFFFF !important; color: #000000 !important; font-size: 12px !important; }
+  .container, .article-shell { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .az-snapshot, .atlas-kv-card, .weightage-card, .timeline-item {
+    break-inside: avoid;
+    border-color: #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+  a::after { content: ""; }
+  details.faq { break-inside: avoid; border-color: #CBD5E1 !important; }
+  details.faq > p { display: block !important; }
+}
+
+/* ──────────────────────────────────────────────
    Exam Atlas Directory, Sticky Dossier Tabs & Compare
    ────────────────────────────────────────────── */
 .atlas-tabs-wrap {

@@ -440,8 +440,85 @@
     initAtlasTabs();
     trackRecentlyViewedExam();
     initAtlasDirectory();
+    initEligibilityChecker();
+    initCountdowns();
     initExamCompare();
   });
+
+  // Live Exam Countdown Pills (only on real declared/tentative dates)
+  function initCountdowns() {
+    document.querySelectorAll('[data-countdown-date]').forEach((el) => {
+      const target = new Date(el.getAttribute('data-countdown-date'));
+      if (Number.isNaN(target.getTime())) return;
+      const diffDays = Math.ceil((target.getTime() - Date.now()) / 86400000);
+      const label = el.getAttribute('data-countdown-label') || 'Exam';
+      if (diffDays > 0) {
+        el.textContent = `⏳ ${diffDays} days left · ${label}`;
+      } else if (diffDays >= -2) {
+        el.textContent = `● Live Window · ${label}`;
+      } else {
+        el.textContent = `✓ Completed · ${label}`;
+      }
+    });
+  }
+
+  // Interactive Eligibility Checker ("मैं कौन-कौन से एग्जाम दे सकता हूँ?") on /exams/
+  function initEligibilityChecker() {
+    const form = document.getElementById('eligChecker');
+    const out = document.getElementById('eligResult');
+    if (!form || !out) return;
+    const qualSel = document.getElementById('eligQual');
+    const ageInput = document.getElementById('eligAge');
+    const cetSel = document.getElementById('eligCet');
+
+    const RULES = [
+      { slug: 'rscit', name: 'RSCIT (VMOU)', minQ: 10, minAge: 14, maxAge: 99, req: 'none' },
+      { slug: 'ssc', name: 'SSC (GD / CHSL / CGL)', minQ: 10, minAge: 18, maxAge: 32, req: 'none' },
+      { slug: 'cet-12th', name: 'CET 12th Level', minQ: 12, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'police-constable', name: 'Police Constable', minQ: 12, minAge: 18, maxAge: 28, req: 'cet12' },
+      { slug: 'rssb-ldc', name: 'RSSB LDC / Jr. Asst.', minQ: 12, minAge: 18, maxAge: 40, req: 'cet12' },
+      { slug: 'reet-level-1', name: 'REET Level 1 (D.El.Ed)', minQ: 12, minAge: 18, maxAge: 99, req: 'none' },
+      { slug: 'cet-graduate', name: 'CET Graduate Level', minQ: 15, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'ras', name: 'RPSC RAS', minQ: 15, minAge: 21, maxAge: 40, req: 'none' },
+      { slug: 'upsc', name: 'UPSC CSE Prelims', minQ: 15, minAge: 21, maxAge: 32, req: 'none' },
+      { slug: 'patwar', name: 'Rajasthan Patwari', minQ: 15, minAge: 18, maxAge: 40, req: 'cetgrad' },
+      { slug: 'vdo', name: 'RSSB VDO', minQ: 15, minAge: 18, maxAge: 40, req: 'cetgrad' },
+      { slug: 'high-court-ldc', name: 'High Court LDC', minQ: 15, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'police-si', name: 'Police SI (RPSC)', minQ: 15, minAge: 20, maxAge: 25, req: 'none' },
+      { slug: 'reet-level-2', name: 'REET Level 2 (B.Ed)', minQ: 15, minAge: 18, maxAge: 99, req: 'none' },
+      { slug: 'reet-mains', name: 'REET Mains (3rd Grade)', minQ: 15, minAge: 18, maxAge: 40, req: 'reet' },
+      { slug: '2nd-grade-teacher', name: '2nd Grade Teacher (B.Ed)', minQ: 15, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'computer-instructor', name: 'Computer Instructor (CS/IT)', minQ: 15, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: '1st-grade-teacher', name: '1st Grade Teacher (PG+B.Ed)', minQ: 17, minAge: 21, maxAge: 40, req: 'none' },
+    ];
+
+    function runCheck() {
+      const qVal = parseInt(qualSel.value, 10) || 12;
+      const age = parseInt(ageInput.value, 10) || 22;
+      const pass = cetSel.value;
+      const ok = RULES.filter((r) => {
+        if (qVal < r.minQ) return false;
+        if (age < r.minAge || age > r.maxAge) return false;
+        if (r.req === 'cet12' && pass !== 'cet12' && pass !== 'all') return false;
+        if (r.req === 'cetgrad' && pass !== 'cetgrad' && pass !== 'all') return false;
+        if (r.req === 'reet' && pass !== 'reet' && pass !== 'all') return false;
+        return true;
+      });
+      if (!ok.length) {
+        out.innerHTML = '<p class="elig-result-title">इस आयु/योग्यता में कोई सीधा मिलान नहीं — आरक्षित वर्ग आयु छूट हेतु आधिकारिक अधिसूचना देखें।</p>';
+        return;
+      }
+      out.innerHTML = `<p class="elig-result-title">आप <strong>${ok.length} परीक्षाओं</strong> के लिए संभावित रूप से पात्र हैं (सामान्य आयु मानदंड):</p>`
+        + '<div class="elig-chips">'
+        + ok.map((r) => `<a class="chip-btn" href="/exam/${r.slug}">${r.name} →</a>`).join('')
+        + '</div>';
+    }
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); runCheck(); });
+    [qualSel, ageInput, cetSel].forEach((el) => el.addEventListener('change', runCheck));
+    ageInput.addEventListener('input', runCheck);
+    runCheck();
+  }
 
   // Sticky Dossier Tabs + Scrollspy (Exam Atlas)
   function initAtlasTabs() {
@@ -566,9 +643,39 @@
         selA.value = bySlug[params.get('a')] ? params.get('a') : 'cet-12th';
         selB.value = bySlug[params.get('b')] ? params.get('b') : 'cet-graduate';
 
+        const OVERLAP_MAP = {
+          'cet-12th|cet-graduate': 82,
+          'cet-graduate|patwar': 75,
+          'cet-graduate|vdo': 72,
+          'patwar|vdo': 78,
+          'cet-12th|rssb-ldc': 80,
+          'high-court-ldc|rssb-ldc': 68,
+          'police-constable|police-si': 58,
+          'cet-12th|police-constable': 64,
+          'reet-level-1|reet-level-2': 65,
+          'reet-level-1|reet-mains': 55,
+          'reet-level-2|reet-mains': 58,
+          '1st-grade-teacher|2nd-grade-teacher': 62,
+          'ras|police-si': 66,
+          'ras|upsc': 52,
+          'computer-instructor|rscit': 45,
+          'ras|cet-graduate': 70,
+        };
+        function getOverlap(slugA, slugB) {
+          if (slugA === slugB) return 100;
+          const k1 = [slugA, slugB].sort().join('|');
+          if (OVERLAP_MAP[k1]) return OVERLAP_MAP[k1];
+          const a = bySlug[slugA], b = bySlug[slugB];
+          if (a.board === b.board && a.board !== 'SSC' && a.board !== 'UPSC') return 55;
+          if (['RPSC','RSSB','BSER','High Court','Police'].includes(a.board) && ['RPSC','RSSB','BSER','High Court','Police'].includes(b.board)) return 40;
+          return 28;
+        }
+
         function render() {
           const a = bySlug[selA.value] || list[0];
           const b = bySlug[selB.value] || list[1];
+          const ov = getOverlap(a.slug, b.slug);
+          const overlapHtml = `<div class="overlap-card"><div class="overlap-head"><span>Estimated Syllabus Overlap (“एक तैयारी, दोनों परीक्षाएँ”)</span><span class="overlap-pct">~${ov}%</span></div><div class="overlap-track"><div class="overlap-fill" style="width:${ov}%"></div></div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);">Estimated common core based on Rajasthan GK, Hindi/English, Reasoning &amp; GS syllabus patterns (approximate guide).</p></div>`;
           const rows = [
             ['Conducting Body', a.board_full, b.board_full],
             ['Qualification', a.qual, b.qual],
@@ -578,14 +685,14 @@
             ['Negative Marking / OMR', a.negative, b.negative],
             ['Physical / Typing Test', a.typing_or_pet, b.typing_or_pet],
             ['Pay Matrix / Salary', a.pay, b.pay],
-            ['Score Validity', a.valid, b.valid],
+            ['Score / Result Validity', a.valid, b.valid],
             ['Selection Stages', a.stages.join(' → '), b.stages.join(' → ')],
             ['Official PYQ PDFs', `${a.papers_count} Drive Links`, `${b.papers_count} Drive Links`],
             ['FAQs Available', `${a.faqs_count} FAQs`, `${b.faqs_count} FAQs`],
             ['Official Portal', `<a href="${a.portal_url}" target="_blank" rel="noopener">${a.portal_name} ↗</a>`, `<a href="${b.portal_url}" target="_blank" rel="noopener">${b.portal_name} ↗</a>`],
             ['Full A–Z Page', `<a class="btn btn-primary btn-sm" href="${a.url}">Open ${a.name} →</a>`, `<a class="btn btn-soft btn-sm" href="${b.url}">Open ${b.name} →</a>`],
           ];
-          out.innerHTML = `<div class="compare-card"><table class="compare-mini"><thead><tr><th>Criterion</th><th class="col-disha">${a.name}</th><th>${b.name}</th></tr></thead><tbody>${rows.map(([k, va, vb]) => `<tr><th scope="row">${k}</th><td class="col-disha">${va}</td><td>${vb}</td></tr>`).join('')}</tbody></table></div>`;
+          out.innerHTML = `${overlapHtml}<div class="compare-card"><table class="compare-mini"><thead><tr><th>Criterion</th><th class="col-disha">${a.name}</th><th>${b.name}</th></tr></thead><tbody>${rows.map(([k, va, vb]) => `<tr><th scope="row">${k}</th><td class="col-disha">${va}</td><td>${vb}</td></tr>`).join('')}</tbody></table></div>`;
           const u = new URL(window.location.href);
           u.searchParams.set('a', a.slug);
           u.searchParams.set('b', b.slug);
