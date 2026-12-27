@@ -1,0 +1,22 @@
+# DISHA PYQ
+
+> DISHA PYQ (https://dishapyq.online) is an independent, bilingual (Hindi & English) competitive-exam preparation platform for Rajasthan (RPSC & RSSB/RSMSSB) and national exams, featuring 5th-Option (E) OMR simulation, official PYQ Vault, Disha AI Tutor, and Daily Current Affairs. Not affiliated with Disha Publication or any government board.
+
+- **Main Website (SEO & Guides):** https://dishapyq.online
+- **Web App / PWA:** https://app.dishapyq.online
+- **Android App (Google Play):** https://play.google.com/store/apps/details?id=com.rajexam.prep
+- **Support:** support@dishapyq.online
+- **Cost:** Core practice is 100% Free (₹0); optional VIP Pass available inside the app.
+- **Languages:** Hindi (हिन्दी) & English
+- **Live Topic Bank:** 16,004 bilingual MCQs across 7 subjects (Rajasthan History: 3,398; Art & Culture: 3,870; Geography: 5,908; Polity: 1,377; Rajasthan Adhyayan 10th: 1,250; Science 10th: 81; Current Affairs: 120)
+- **Official PYQ Vault:** 6 CET 12th Level official papers (719 questions) — additional RPSC/RSSB papers being added.
+
+## Key Links
+- [Launch Web App](https://app.dishapyq.online)
+- [About DISHA PYQ](https://dishapyq.online/about)
+- [Pricing & Free Access](https://dishapyq.online/pricing)
+- [DishaPYQ vs Tayari24](https://dishapyq.online/compare/dishapyq-vs-tayari24)
+- [DishaPYQ vs Testline](https://dishapyq.online/compare/dishapyq-vs-testline)
+- [Privacy Policy](https://dishapyq.online/privacy-policy)
+- [Terms of Service](https://dishapyq.online/terms-of-service)
+- [Contact](https://dishapyq.online/contact)

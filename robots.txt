@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /compare/
+Allow: /llms.txt
+Disallow: /404.html
+
+Sitemap: https://dishapyq.online/sitemap.xml

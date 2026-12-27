@@ -1,0 +1,58 @@
+# DISHA PYQ — Website (dishapyq.online) _redirects
+# All app routes cleanly redirect (301) to the dedicated Web App: https://app.dishapyq.online
+# IMPORTANT: Before switching live dishapyq.online DNS to this website project,
+# migrate the existing /news/* HTML articles from Disha-Android-App so Search Console URLs stay 200 OK.
+
+# Clean root URLs
+/index.html / 301
+/home / 301
+/about-us /about 301
+/contact-us /contact 301
+/privacy /privacy-policy 301
+/terms /terms-of-service 301
+
+# Static SEO/Legal pages are served automatically via Cloudflare Pages Pretty URLs
+# (Do NOT add `/about /about.html 200` rewrites here — Pages pretty-URL 308 creates a loop.)
+
+# --- App Routes -> https://app.dishapyq.online ---
+/pyq-vault https://app.dishapyq.online/pyq-vault 301
+/pyq-vault/* https://app.dishapyq.online/pyq-vault/:splat 301
+/pyq https://app.dishapyq.online/pyq-vault 301
+/pyqs https://app.dishapyq.online/pyq-vault 301
+/pyq_vault https://app.dishapyq.online/pyq-vault 301
+/live-tests https://app.dishapyq.online/live-tests 301
+/live-tests/* https://app.dishapyq.online/live-tests/:splat 301
+/live-test/* https://app.dishapyq.online/live-test/:splat 301
+/mock-tests https://app.dishapyq.online/live-tests 301
+/mock-tests/* https://app.dishapyq.online/mock-tests/:splat 301
+/live https://app.dishapyq.online/live-tests 301
+/tests https://app.dishapyq.online/live-tests 301
+/test-series https://app.dishapyq.online/test-series 301
+/test-series/* https://app.dishapyq.online/test-series/:splat 301
+/test_series https://app.dishapyq.online/test-series 301
+/topics https://app.dishapyq.online/topics 301
+/topics/* https://app.dishapyq.online/topics/:splat 301
+/exam/* https://app.dishapyq.online/exam/:splat 301
+/question https://app.dishapyq.online/question 301
+/question/* https://app.dishapyq.online/question/:splat 301
+/ai-notes https://app.dishapyq.online/ai-notes 301
+/ai-notes/* https://app.dishapyq.online/ai-notes/:splat 301
+/video-notes https://app.dishapyq.online/video-notes 301
+/wrong https://app.dishapyq.online/wrong 301
+/revision https://app.dishapyq.online/revision 301
+/bookmarks https://app.dishapyq.online/bookmarks 301
+/profile https://app.dishapyq.online/profile 301
+/account https://app.dishapyq.online/account 301
+/me https://app.dishapyq.online/me 301
+/admin https://app.dishapyq.online/admin 301
+/admin/* https://app.dishapyq.online/admin/:splat 301
+/notifications https://app.dishapyq.online/notifications 301
+/analytics https://app.dishapyq.online/analytics 301
+/analyzer https://app.dishapyq.online/analyzer 301
+/paper-scan https://app.dishapyq.online/paper-scan 301
+/scan https://app.dishapyq.online/scan 301
+/login https://app.dishapyq.online/ 301
+/checkout https://app.dishapyq.online/checkout 301
+/auth-callback https://app.dishapyq.online/auth-callback 301
+/payment-return https://app.dishapyq.online/payment-return 301
+/delete-account https://app.dishapyq.online/delete-account 301
