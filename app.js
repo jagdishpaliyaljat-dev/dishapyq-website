@@ -489,6 +489,20 @@
       { slug: 'reet-mains', name: 'REET Mains (3rd Grade)', minQ: 15, minAge: 18, maxAge: 40, req: 'reet' },
       { slug: '2nd-grade-teacher', name: '2nd Grade Teacher (B.Ed)', minQ: 15, minAge: 18, maxAge: 40, req: 'none' },
       { slug: 'computer-instructor', name: 'Computer Instructor (CS/IT)', minQ: 15, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'animal-attendant', name: 'Animal Attendant (पशु परिचर)', minQ: 10, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'rajasthan-4th-grade', name: 'Rajasthan 4th Grade (Group-D)', minQ: 10, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'forest-guard', name: 'Forest Guard / Forester', minQ: 10, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'bstc', name: 'BSTC / Pre D.El.Ed', minQ: 12, minAge: 16, maxAge: 28, req: 'none' },
+      { slug: 'ptet', name: 'PTET (B.Ed Entrance)', minQ: 12, minAge: 16, maxAge: 99, req: 'none' },
+      { slug: 'lab-assistant', name: 'Lab Assistant', minQ: 12, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'stenographer', name: 'RSSB Stenographer / PA', minQ: 12, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'agriculture-supervisor', name: 'Agriculture Supervisor', minQ: 12, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'hostel-superintendent', name: 'Hostel Superintendent', minQ: 12, minAge: 18, maxAge: 40, req: 'cet12' },
+      { slug: 'junior-accountant', name: 'Junior Accountant & TRA', minQ: 15, minAge: 21, maxAge: 40, req: 'cetgrad' },
+      { slug: 'women-supervisor', name: 'Women Supervisor', minQ: 15, minAge: 18, maxAge: 40, req: 'cetgrad' },
+      { slug: 'informatics-assistant', name: 'Informatics Assistant (IA)', minQ: 15, minAge: 21, maxAge: 40, req: 'none' },
+      { slug: 'eo-ro', name: 'RPSC EO / RO', minQ: 15, minAge: 18, maxAge: 40, req: 'none' },
+      { slug: 'rpsc-assistant-professor', name: 'RPSC Assistant Professor (PG+NET)', minQ: 17, minAge: 21, maxAge: 40, req: 'none' },
       { slug: '1st-grade-teacher', name: '1st Grade Teacher (PG+B.Ed)', minQ: 17, minAge: 21, maxAge: 40, req: 'none' },
     ];
 
@@ -652,6 +666,17 @@
       ['ras', 'upsc', 52],
       ['computer-instructor', 'rscit', 45],
       ['ras', 'cet-graduate', 70],
+      ['animal-attendant', 'rajasthan-4th-grade', 72],
+      ['animal-attendant', 'forest-guard', 68],
+      ['cet-graduate', 'junior-accountant', 62],
+      ['cet-graduate', 'women-supervisor', 74],
+      ['computer-instructor', 'informatics-assistant', 80],
+      ['bstc', 'ptet', 78],
+      ['bstc', 'reet-level-1', 60],
+      ['ptet', 'reet-level-2', 58],
+      ['eo-ro', 'ras', 65],
+      ['1st-grade-teacher', 'rpsc-assistant-professor', 64],
+
     ];
     const OVERLAP_MAP = Object.fromEntries(
       RAW_OVERLAP.map(([x, y, pct]) => [[x, y].sort().join('|'), pct])
