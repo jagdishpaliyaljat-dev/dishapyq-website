@@ -99,7 +99,9 @@
     }
 
     const path = window.location.pathname || '';
-    if (!path.startsWith('/news/') || path === '/news/' || path === '/news/index.html') return;
+    const isLongGuide = (path.startsWith('/news/') && path !== '/news/' && path !== '/news/index.html')
+      || (path.startsWith('/exam/') && path !== '/exam/' && path !== '/exam/index.html');
+    if (!isLongGuide) return;
 
     const words = (prose.textContent || '').trim().split(/\s+/).filter(Boolean).length;
     const mins = Math.max(2, Math.round(words / 210));

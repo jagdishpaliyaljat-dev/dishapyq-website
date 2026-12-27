@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0;1,9..144,300..600,0..100,0&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=20261227r1" />
+    <link rel="stylesheet" href="/styles.css?v=20261227r2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -110,7 +110,7 @@
         ]
       }
     </script>
-    <script src="/app.js?v=20261227r1" defer></script>
+    <script src="/app.js?v=20261227r2" defer></script>
     <script defer src="/ga-init.js"></script>
   </head>
   <body>
@@ -243,8 +243,8 @@
               <div class="stat-label"><span class="hi">CET 12th शिफ्ट PYQs</span><span class="en">CET 12th Shift PYQs</span></div>
             </div>
             <div class="metric-cell">
-              <div class="metric-num">41</div>
-              <div class="stat-label"><span class="hi">सत्यापित परीक्षा गाइड्स</span><span class="en">Verified Exam Guides</span></div>
+              <div class="metric-num">13</div>
+              <div class="stat-label"><span class="hi">संपूर्ण परीक्षा गाइड्स</span><span class="en">Complete Exam Guides</span></div>
             </div>
             <div class="metric-cell">
               <div class="metric-num">₹0</div>
@@ -259,14 +259,14 @@
         <div class="container">
           <div class="section-head-row">
             <div class="section-head">
-              <span class="eyebrow"><span class="hi">लक्षित परीक्षाएँ</span><span class="en">15 Exam Hubs</span></span>
-              <h2><span class="hi">अपनी परीक्षा चुनें और तुरंत शुरू करें</span><span class="en">Pick Your Target Exam in One Tap</span></h2>
-              <p><span class="hi">हर परीक्षा के लिए समर्पित सिलेबस, पिछले प्रश्नपत्र और फ्री OMR प्रैक्टिस लिंक।</span><span class="en">Dedicated hubs with official patterns, solved PYQ archives, and direct practice links.</span></p>
+              <span class="eyebrow"><span class="hi">लक्षित परीक्षाएँ</span><span class="en">13 Complete Exam Guides</span></span>
+              <h2><span class="hi">हर परीक्षा का एक संपूर्ण पेज</span><span class="en">One Complete Page Per Exam</span></h2>
+              <p><span class="hi">बिना किसी डुप्लीकेट आर्टिकल के — सिलेबस, पैटर्न, वेतन, Previous Year Papers PDF और रणनीति एक ही जगह।</span><span class="en">Zero duplicate articles — syllabus, pattern, salary, solved PYQ PDFs, and strategy consolidated per exam.</span></p>
             </div>
           </div>
 
           <div class="filter-pills" role="group" aria-label="Filter exams">
-            <button type="button" class="filter-pill is-active" data-exam-filter="all"><span class="hi">सभी (15)</span><span class="en">All (15)</span></button>
+            <button type="button" class="filter-pill is-active" data-exam-filter="all"><span class="hi">सभी (13)</span><span class="en">All (13)</span></button>
             <button type="button" class="filter-pill" data-exam-filter="rajasthan">Rajasthan State</button>
             <button type="button" class="filter-pill" data-exam-filter="teaching">Teaching (REET / Grade)</button>
             <button type="button" class="filter-pill" data-exam-filter="police">Police &amp; Judiciary</button>
@@ -274,21 +274,19 @@
           </div>
 
           <div class="exam-grid" id="examGrid">
-            <a class="exam-card" data-cat="rajasthan" href="/exam/ras"><span class="exam-card-tag">RPSC</span><div class="title">RAS</div><div class="sub">Pre &amp; Mains PYQs</div></a>
-            <a class="exam-card" data-cat="rajasthan" href="/exam/cet"><span class="exam-card-tag">RSSB</span><div class="title">CET Hub</div><div class="sub">12th &amp; Graduate</div></a>
-            <a class="exam-card" data-cat="rajasthan" href="/exam/cet/12th"><span class="exam-card-tag">RSSB</span><div class="title">CET 12th Level</div><div class="sub">719+ Shift PYQs</div></a>
-            <a class="exam-card" data-cat="rajasthan" href="/exam/cet/graduate"><span class="exam-card-tag">RSSB</span><div class="title">CET Graduate</div><div class="sub">150-Q Pattern</div></a>
-            <a class="exam-card" data-cat="rajasthan" href="/exam/patwar"><span class="exam-card-tag">RSSB</span><div class="title">Patwari</div><div class="sub">Revenue Officer</div></a>
-            <a class="exam-card" data-cat="rajasthan" href="/exam/vdo"><span class="exam-card-tag">RSSB</span><div class="title">VDO</div><div class="sub">Gram Vikas Adhikari</div></a>
-            <a class="exam-card" data-cat="teaching" href="/exam/reet"><span class="exam-card-tag">REET</span><div class="title">REET Hub</div><div class="sub">L1, L2 &amp; Mains</div></a>
-            <a class="exam-card" data-cat="teaching" href="/exam/reet/level-1"><span class="exam-card-tag">REET</span><div class="title">REET Level 1</div><div class="sub">Primary Teacher</div></a>
-            <a class="exam-card" data-cat="teaching" href="/exam/reet/level-2"><span class="exam-card-tag">REET</span><div class="title">REET Level 2</div><div class="sub">Upper Primary</div></a>
-            <a class="exam-card" data-cat="teaching" href="/exam/1st-grade-teacher"><span class="exam-card-tag">RPSC</span><div class="title">1st Grade</div><div class="sub">School Lecturer</div></a>
-            <a class="exam-card" data-cat="teaching" href="/exam/2nd-grade-teacher"><span class="exam-card-tag">RPSC</span><div class="title">2nd Grade</div><div class="sub">Senior Teacher</div></a>
-            <a class="exam-card" data-cat="police" href="/exam/rajasthan-police"><span class="exam-card-tag">Police</span><div class="title">Constable &amp; SI</div><div class="sub">Rajasthan Police</div></a>
-            <a class="exam-card" data-cat="police" href="/exam/high-court-ldc"><span class="exam-card-tag">Court</span><div class="title">High Court LDC</div><div class="sub">Clerk Grade-II</div></a>
-            <a class="exam-card" data-cat="national" href="/exam/ssc"><span class="exam-card-tag">SSC</span><div class="title">SSC Exams</div><div class="sub">CGL, CHSL, GD, MTS</div></a>
-            <a class="exam-card" data-cat="national" href="/exam/upsc"><span class="exam-card-tag">UPSC</span><div class="title">UPSC CSE</div><div class="sub">Prelims GS &amp; CSAT</div></a>
+            <a class="exam-card" data-cat="rajasthan" href="/exam/cet"><span class="exam-card-tag">RSSB</span><div class="title">Rajasthan CET</div><div class="sub">12th &amp; Graduate Complete Guide</div></a>
+            <a class="exam-card" data-cat="teaching" href="/exam/reet"><span class="exam-card-tag">REET</span><div class="title">REET (L1, L2 &amp; Mains)</div><div class="sub">Pattern, Solved Papers &amp; Plan</div></a>
+            <a class="exam-card" data-cat="rajasthan" href="/exam/ras"><span class="exam-card-tag">RPSC</span><div class="title">RPSC RAS</div><div class="sub">Pre, Mains, Weightage &amp; Cut-Off</div></a>
+            <a class="exam-card" data-cat="rajasthan" href="/exam/patwar"><span class="exam-card-tag">RSSB</span><div class="title">Patwari</div><div class="sub">Syllabus, Solved PDFs &amp; Keys</div></a>
+            <a class="exam-card" data-cat="rajasthan" href="/exam/vdo"><span class="exam-card-tag">RSSB</span><div class="title">RSSB VDO</div><div class="sub">160-Q Pattern, Papers &amp; Plan</div></a>
+            <a class="exam-card" data-cat="police" href="/exam/high-court-ldc"><span class="exam-card-tag">RSSB / HC</span><div class="title">LDC (HC &amp; RSSB)</div><div class="sub">Syllabus, Typing Test &amp; PYQs</div></a>
+            <a class="exam-card" data-cat="police" href="/exam/rajasthan-police"><span class="exam-card-tag">Police</span><div class="title">Rajasthan Police</div><div class="sub">Constable &amp; SI Complete Guide</div></a>
+            <a class="exam-card" data-cat="teaching" href="/exam/1st-grade-teacher"><span class="exam-card-tag">RPSC</span><div class="title">1st Grade Teacher</div><div class="sub">School Lecturer (450 Marks)</div></a>
+            <a class="exam-card" data-cat="teaching" href="/exam/2nd-grade-teacher"><span class="exam-card-tag">RPSC</span><div class="title">2nd Grade Teacher</div><div class="sub">Senior Teacher (500 Marks)</div></a>
+            <a class="exam-card" data-cat="teaching" href="/exam/computer-instructor"><span class="exam-card-tag">RSSB</span><div class="title">Computer Instructor</div><div class="sub">Basic &amp; Senior Anudeshak</div></a>
+            <a class="exam-card" data-cat="rajasthan" href="/exam/rscit"><span class="exam-card-tag">VMOU</span><div class="title">RSCIT (VMOU)</div><div class="sub">35 Qs, Model Paper &amp; Quiz</div></a>
+            <a class="exam-card" data-cat="national" href="/exam/ssc"><span class="exam-card-tag">SSC</span><div class="title">SSC Exams</div><div class="sub">CGL, CHSL &amp; GD Complete Guide</div></a>
+            <a class="exam-card" data-cat="national" href="/exam/upsc"><span class="exam-card-tag">UPSC</span><div class="title">UPSC CSE</div><div class="sub">Prelims GS, CSAT &amp; Booklist</div></a>
           </div>
         </div>
       </section>
@@ -462,51 +460,35 @@
               <p><span class="hi">पैटर्न, सिलेबस, कट-ऑफ़, वेतन और पिछले प्रश्नपत्र PDF एक ही जगह।</span><span class="en">Verified Hindi guides covering exam patterns, syllabi, solved PDFs, and plans.</span></p>
             </div>
             <a class="btn btn-secondary btn-sm" href="/news/">
-              <span class="hi">सभी 41 गाइड्स देखें</span>
-              <span class="en">All 41 Guides</span>
+              <span class="hi">सभी 7 गाइड्स देखें</span>
+              <span class="en">All 7 Study Guides</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
           </div>
 
           <div class="guide-grid">
-            <a class="guide-card" href="/news/rajasthan-cet-12th-level-complete-exam-guide-hindi">
-              <div class="guide-thumb"><img src="/images/news/41-cet-12th-level-guide.jpg" alt="Rajasthan CET 12th Level Complete Guide Hindi" loading="lazy" decoding="async" /></div>
+            <a class="guide-card" href="/news/disha-2020-book-new-edition-2026-pdf-app-practice-hindi">
+              <div class="guide-thumb"><img src="/images/news/36-disha-2020-book-pdf-app.jpg" alt="Disha 20-20 Rajasthan GK Complete Guide" loading="lazy" decoding="async" /></div>
               <div class="guide-body">
-                <div class="guide-date">2026-12-27 · CET</div>
-                <h3>Rajasthan CET 12th Level Complete Guide Hindi</h3>
-                <p>Eligibility, 150-question pattern, 300-mark syllabus, rules, and free PYQs.</p>
+                <div class="guide-date">2026-12-27 · Book Guide</div>
+                <h3>Disha 20-20 Rajasthan GK Complete Guide (2026)</h3>
+                <p>Merged 2026 review, subject books, comparisons, and 3-pass study strategy.</p>
               </div>
             </a>
-            <a class="guide-card" href="/news/rssb-ldc-complete-exam-guide-syllabus-pyq-hindi">
-              <div class="guide-thumb"><img src="/images/news/40-rssb-ldc-complete-guide.jpg" alt="RSSB LDC Complete Guide Hindi" loading="lazy" decoding="async" /></div>
+            <a class="guide-card" href="/news/computer-fundamentals-shortcut-keys-full-forms-hindi">
+              <div class="guide-thumb"><img src="/images/news/banner_15_computer_shortcuts.jpg" alt="Computer Complete Guide Hindi" loading="lazy" decoding="async" /></div>
               <div class="guide-body">
-                <div class="guide-date">2026-12-27 · LDC</div>
-                <h3>RSSB LDC Complete Guide: Syllabus, Typing &amp; PYQs</h3>
-                <p>CET eligibility, Paper 1 &amp; 2 pattern, typing test, Pay Matrix L-5, and PYQs.</p>
+                <div class="guide-date">2026-12-27 · Computer</div>
+                <h3>Computer Complete Guide: Shortcuts, MS Office &amp; PYQs</h3>
+                <p>Ctrl A–Z shortcuts, full forms, networking, DBMS, and CET/Patwar/VDO PYQs.</p>
               </div>
             </a>
-            <a class="guide-card" href="/news/rajasthan-police-si-complete-exam-guide-hindi">
-              <div class="guide-thumb"><img src="/images/news/39-rajasthan-police-si-guide.jpg" alt="Rajasthan Police SI Complete Guide Hindi" loading="lazy" decoding="async" /></div>
+            <a class="guide-card" href="/news/rajasthan-gk-500-one-liner-questions-hindi">
+              <div class="guide-thumb"><img src="/images/news/19-rajasthan-gk-one-liner.jpg" alt="Rajasthan GK 500 One Liners" loading="lazy" decoding="async" /></div>
               <div class="guide-body">
-                <div class="guide-date">2026-12-27 · Police SI</div>
-                <h3>Rajasthan Police SI Complete Guide &amp; Physical PET</h3>
-                <p>Hindi &amp; GK paper breakdown, 5th Option (E) rule, PET/PST standards, and salary.</p>
-              </div>
-            </a>
-            <a class="guide-card" href="/news/upsc-prelims-complete-exam-guide-syllabus-pyq-hindi">
-              <div class="guide-thumb"><img src="/images/news/38-upsc-prelims-complete-guide.jpg" alt="UPSC Prelims Complete Guide Hindi" loading="lazy" decoding="async" /></div>
-              <div class="guide-body">
-                <div class="guide-date">2026-12-27 · UPSC</div>
-                <h3>UPSC Prelims Complete Guide: GS, CSAT &amp; PYQs</h3>
-                <p>Age limit, GS Paper 1 &amp; CSAT structure, negative marking, and standard booklist.</p>
-              </div>
-            </a>
-            <a class="guide-card" href="/news/ssc-cgl-chsl-gd-complete-exam-guide-hindi">
-              <div class="guide-thumb"><img src="/images/news/37-ssc-complete-guide.jpg" alt="SSC CGL CHSL GD Complete Guide Hindi" loading="lazy" decoding="async" /></div>
-              <div class="guide-body">
-                <div class="guide-date">2026-12-27 · SSC</div>
-                <h3>SSC CGL, CHSL &amp; GD Complete Guide Hindi</h3>
-                <p>Tier 1/2 exam pattern, syllabus overview, pay matrix salary guide, and study plan.</p>
+                <div class="guide-date">2026-12-27 · GK Revision</div>
+                <h3>Rajasthan GK: 500 One-Liners &amp; Repeated PYQs</h3>
+                <p>Combined quick revision with Census 2011, UNESCO sites &amp; 10-yr repeated facts.</p>
               </div>
             </a>
             <a class="guide-card" href="/news/rpsc-5th-option-e-omr-mock-test-guide">
@@ -515,6 +497,22 @@
                 <div class="guide-date">2026-12-26 · OMR Rule</div>
                 <h3>5th Option (E) OMR Guide: RAS, REET, CET &amp; VDO</h3>
                 <p>When to mark Option E, blank deductions, 10% rule, and mock test practice.</p>
+              </div>
+            </a>
+            <a class="guide-card" href="/news/rajasthan-exams-2026-pyq-strategy-cet-reet-ras-patwari">
+              <div class="guide-thumb"><img src="/images/news/03-cet-reet-ras-pyq-strategy.jpg" alt="Rajasthan Exams PYQ Strategy" loading="lazy" decoding="async" /></div>
+              <div class="guide-body">
+                <div class="guide-date">2026-12-26 · Strategy</div>
+                <h3>30-Day PYQ Strategy: CET, REET, RAS, Patwari &amp; VDO</h3>
+                <p>Cross-exam weightage analysis and structured 30-day practice roadmap.</p>
+              </div>
+            </a>
+            <a class="guide-card" href="/news/how-to-study-efficiently-for-10-hours-daily">
+              <div class="guide-thumb"><img src="/images/news/26-ten-hours-study-plan.jpg" alt="How to Study 10 Hours Daily" loading="lazy" decoding="async" /></div>
+              <div class="guide-body">
+                <div class="guide-date">2026-12-26 · Routine</div>
+                <h3>How to Study 10 Hours Daily Without Burnout</h3>
+                <p>50/10 focus method, sample daily timetable, and 30-day ramp-up plan.</p>
               </div>
             </a>
           </div>

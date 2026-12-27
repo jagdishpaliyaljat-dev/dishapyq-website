@@ -1767,6 +1767,23 @@ details.faq p {
   color: var(--ink-soft);
 }
 
+/* Styled Part Divider inside Consolidated Master Exam / Guide Pages */
+.merged-part-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--pill);
+  padding: 5px 12px;
+  margin: 22px 0 8px;
+}
+
 /* Styled Callout Card (replaces leaked JSX ProductCallout) */
 .callout-card {
   display: flex;
