@@ -1429,7 +1429,9 @@ h1, h2, h3, .font-serif {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
 }
 
 .compare-mini {
@@ -2041,7 +2043,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 /* Mobile-First Atlas Directory Cards (ZERO horizontal table scroll on phone!) */
 @media (max-width: 720px) {
   .atlas-table-wrap { background: transparent; border: 0; border-radius: 0; overflow: visible; }
-  .atlas-table { min-width: 0; display: block; }
+  .atlas-table { min-width: 0 !important; width: 100% !important; display: block; }
   .atlas-table thead { display: none; }
   .atlas-table tbody { display: grid; gap: 10px; }
   .atlas-table tbody tr {
@@ -2419,6 +2421,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 
 .article-prose table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   margin: 20px 0;
   background: var(--surface);
@@ -2426,6 +2429,8 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   border-radius: var(--radius-sm);
   display: block;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
 }
 
 .article-prose caption {
@@ -2438,12 +2443,14 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 
 .article-prose th,
 .article-prose td {
-  padding: 11px 14px;
+  padding: 11px 13px;
   border-bottom: 1px solid var(--line-soft);
   text-align: left;
   font-size: 13.5px;
   line-height: 1.48;
   vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .article-prose thead th,
@@ -2451,7 +2458,31 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   background: var(--canvas-alt);
   font-weight: 600;
   color: var(--ink);
-  white-space: nowrap;
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .article-prose table {
+    border-radius: var(--radius-xs);
+    font-size: 12.5px;
+  }
+  .article-prose th,
+  .article-prose td {
+    padding: 9px 10px;
+    font-size: 12.5px;
+    line-height: 1.42;
+    min-width: 96px;
+  }
+  .article-prose table tr > *:first-child {
+    min-width: 112px;
+  }
+  .compare-mini th,
+  .compare-mini td {
+    padding: 10px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
 }
 
 .article-prose tbody th {
