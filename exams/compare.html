@@ -51,22 +51,36 @@
         <div class="badge"><span class="dot"></span><span>Interactive Side-by-Side Comparison</span></div>
         <h1>Compare Any Two Exams</h1>
         <p><span class="hi">किसी भी 2 परीक्षाओं की पात्रता, आयु सीमा, CET नियम, पैटर्न, नेगेटिव मार्किंग, वेतनमान और PYQs की सीधी तुलना करें।</span><span class="en">Pick any two exams below to compare eligibility, age limit, CET rules, pattern, negative marking, pay matrix, and resources instantly.</span></p>
-        <div class="hub-chips" style="margin-top:14px;">
-          <a class="chip-btn" href="/exams/compare?a=cet-12th&amp;b=cet-graduate">CET 12th vs Grad</a>
-          <a class="chip-btn" href="/exams/compare?a=rssb-ldc&amp;b=high-court-ldc">RSSB vs HC LDC</a>
-          <a class="chip-btn" href="/exams/compare?a=police-constable&amp;b=police-si">Constable vs SI</a>
-          <a class="chip-btn" href="/exams/compare?a=reet-level-1&amp;b=reet-mains">REET vs Mains</a>
-          <a class="chip-btn" href="/exams/compare?a=patwar&amp;b=vdo">Patwari vs VDO</a>
-          <a class="chip-btn" href="/exams/compare?a=1st-grade-teacher&amp;b=2nd-grade-teacher">1st vs 2nd Grade</a>
+        <div class="hub-chips is-rail" id="compareQuickChips" style="margin-top:14px;">
+          <button type="button" class="chip-btn" data-pair="cet-12th|cet-graduate">CET 12th vs Grad</button>
+          <button type="button" class="chip-btn" data-pair="rssb-ldc|high-court-ldc">RSSB vs HC LDC</button>
+          <button type="button" class="chip-btn" data-pair="police-constable|police-si">Constable vs SI</button>
+          <button type="button" class="chip-btn" data-pair="reet-level-1|reet-mains">REET L1 vs Mains</button>
+          <button type="button" class="chip-btn" data-pair="patwar|vdo">Patwari vs VDO</button>
+          <button type="button" class="chip-btn" data-pair="1st-grade-teacher|2nd-grade-teacher">1st vs 2nd Grade</button>
+          <button type="button" class="chip-btn" data-pair="ras|police-si">RAS vs Police SI</button>
         </div>
       </div>
     </section>
-    <main id="main" class="container section no-border" style="padding-top:28px;">
+    <main id="main" class="container section no-border" style="padding-top:24px;">
       <div id="examCompareApp">
         <div class="compare-picker">
-          <select id="compareA" class="atlas-select" style="width:100%;" aria-label="First exam"></select>
-          <span class="compare-vs">vs</span>
-          <select id="compareB" class="atlas-select" style="width:100%;" aria-label="Second exam"></select>
+          <div class="compare-field">
+            <label for="compareA">Exam 1</label>
+            <select id="compareA" class="atlas-select" style="width:100%;" aria-label="First exam"></select>
+          </div>
+          <button type="button" id="compareSwap" class="compare-swap-btn" aria-label="Swap exams" title="Swap exams">⇄</button>
+          <div class="compare-field">
+            <label for="compareB">Exam 2</label>
+            <select id="compareB" class="atlas-select" style="width:100%;" aria-label="Second exam"></select>
+          </div>
+        </div>
+        <div class="compare-toolbar">
+          <div class="compare-actions">
+            <button type="button" id="compareDiffOnly" class="cmp-diff-toggle" aria-pressed="false">Show Differences Only</button>
+            <button type="button" id="compareShare" class="chip-btn">Copy Share Link</button>
+          </div>
+          <span id="compareSummary" class="result-count"></span>
         </div>
         <div id="compareOutput"><p style="color:var(--muted);">Loading exam comparison…</p></div>
       </div>

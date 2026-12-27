@@ -627,11 +627,43 @@
     if (!rootEl) return;
     const selA = document.getElementById('compareA');
     const selB = document.getElementById('compareB');
+    const swapBtn = document.getElementById('compareSwap');
+    const diffBtn = document.getElementById('compareDiffOnly');
+    const shareBtn = document.getElementById('compareShare');
+    const sumEl = document.getElementById('compareSummary');
     const out = document.getElementById('compareOutput');
+    const chips = Array.from(document.querySelectorAll('#compareQuickChips [data-pair]'));
     if (!selA || !selB || !out) return;
 
-    fetch('/data/exams.json?v=20261227r5')
-      .then((r) => r.json())
+    const RAW_OVERLAP = [
+      ['cet-12th', 'cet-graduate', 82],
+      ['cet-graduate', 'patwar', 75],
+      ['cet-graduate', 'vdo', 72],
+      ['patwar', 'vdo', 78],
+      ['cet-12th', 'rssb-ldc', 80],
+      ['high-court-ldc', 'rssb-ldc', 68],
+      ['police-constable', 'police-si', 58],
+      ['cet-12th', 'police-constable', 64],
+      ['reet-level-1', 'reet-level-2', 65],
+      ['reet-level-1', 'reet-mains', 55],
+      ['reet-level-2', 'reet-mains', 58],
+      ['1st-grade-teacher', '2nd-grade-teacher', 62],
+      ['ras', 'police-si', 66],
+      ['ras', 'upsc', 52],
+      ['computer-instructor', 'rscit', 45],
+      ['ras', 'cet-graduate', 70],
+    ];
+    const OVERLAP_MAP = Object.fromEntries(
+      RAW_OVERLAP.map(([x, y, pct]) => [[x, y].sort().join('|'), pct])
+    );
+
+    let diffOnly = false;
+
+    fetch('/data/exams.json?v=20261227r8')
+      .then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
       .then((data) => {
         const list = data.exams || [];
         const bySlug = Object.fromEntries(list.map((e) => [e.slug, e]));
@@ -643,68 +675,124 @@
         selA.value = bySlug[params.get('a')] ? params.get('a') : 'cet-12th';
         selB.value = bySlug[params.get('b')] ? params.get('b') : 'cet-graduate';
 
-        const OVERLAP_MAP = {
-          'cet-12th|cet-graduate': 82,
-          'cet-graduate|patwar': 75,
-          'cet-graduate|vdo': 72,
-          'patwar|vdo': 78,
-          'cet-12th|rssb-ldc': 80,
-          'high-court-ldc|rssb-ldc': 68,
-          'police-constable|police-si': 58,
-          'cet-12th|police-constable': 64,
-          'reet-level-1|reet-level-2': 65,
-          'reet-level-1|reet-mains': 55,
-          'reet-level-2|reet-mains': 58,
-          '1st-grade-teacher|2nd-grade-teacher': 62,
-          'ras|police-si': 66,
-          'ras|upsc': 52,
-          'computer-instructor|rscit': 45,
-          'ras|cet-graduate': 70,
-        };
         function getOverlap(slugA, slugB) {
           if (slugA === slugB) return 100;
-          const k1 = [slugA, slugB].sort().join('|');
-          if (OVERLAP_MAP[k1]) return OVERLAP_MAP[k1];
+          const key = [slugA, slugB].sort().join('|');
+          if (OVERLAP_MAP[key]) return OVERLAP_MAP[key];
           const a = bySlug[slugA], b = bySlug[slugB];
           if (a.board === b.board && a.board !== 'SSC' && a.board !== 'UPSC') return 55;
-          if (['RPSC','RSSB','BSER','High Court','Police'].includes(a.board) && ['RPSC','RSSB','BSER','High Court','Police'].includes(b.board)) return 40;
+          const raj = ['RPSC', 'RSSB', 'BSER', 'High Court', 'Police'];
+          if (raj.includes(a.board) && raj.includes(b.board)) return 40;
           return 28;
+        }
+
+        function stagesHtml(arr) {
+          return `<ul>${(arr || []).map((s) => `<li>${s}</li>`).join('')}</ul>`;
+        }
+
+        function syncChips() {
+          const cur = [selA.value, selB.value].sort().join('|');
+          chips.forEach((ch) => {
+            const pair = (ch.getAttribute('data-pair') || '').split('|').sort().join('|');
+            ch.classList.toggle('is-active', pair === cur);
+          });
         }
 
         function render() {
           const a = bySlug[selA.value] || list[0];
           const b = bySlug[selB.value] || list[1];
+          const sameExam = a.slug === b.slug;
           const ov = getOverlap(a.slug, b.slug);
-          const overlapHtml = `<div class="overlap-card"><div class="overlap-head"><span>Estimated Syllabus Overlap (“एक तैयारी, दोनों परीक्षाएँ”)</span><span class="overlap-pct">~${ov}%</span></div><div class="overlap-track"><div class="overlap-fill" style="width:${ov}%"></div></div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);">Estimated common core based on Rajasthan GK, Hindi/English, Reasoning &amp; GS syllabus patterns (approximate guide).</p></div>`;
+
           const rows = [
-            ['Conducting Body', a.board_full, b.board_full],
-            ['Qualification', a.qual, b.qual],
-            ['Age Limit (General)', a.age, b.age],
-            ['CET / Prerequisite', a.cet, b.cet],
-            ['Exam Pattern', a.pattern, b.pattern],
-            ['Negative Marking / OMR', a.negative, b.negative],
-            ['Physical / Typing Test', a.typing_or_pet, b.typing_or_pet],
-            ['Pay Matrix / Salary', a.pay, b.pay],
-            ['Score / Result Validity', a.valid, b.valid],
-            ['Selection Stages', a.stages.join(' → '), b.stages.join(' → ')],
-            ['Official PYQ PDFs', `${a.papers_count} Drive Links`, `${b.papers_count} Drive Links`],
-            ['FAQs Available', `${a.faqs_count} FAQs`, `${b.faqs_count} FAQs`],
-            ['Official Portal', `<a href="${a.portal_url}" target="_blank" rel="noopener">${a.portal_name} ↗</a>`, `<a href="${b.portal_url}" target="_blank" rel="noopener">${b.portal_name} ↗</a>`],
-            ['Full A–Z Page', `<a class="btn btn-primary btn-sm" href="${a.url}">Open ${a.name} →</a>`, `<a class="btn btn-soft btn-sm" href="${b.url}">Open ${b.name} →</a>`],
+            { label: 'Conducting Body', va: a.board_full, vb: b.board_full, rawA: a.board_full, rawB: b.board_full },
+            { label: 'Qualification', va: a.qual, vb: b.qual, rawA: a.qual, rawB: b.qual },
+            { label: 'Age Limit (General)', va: a.age, vb: b.age, rawA: a.age, rawB: b.age },
+            { label: 'CET / Prerequisite', va: a.cet, vb: b.cet, rawA: a.cet, rawB: b.cet },
+            { label: 'Exam Pattern', va: a.pattern, vb: b.pattern, rawA: a.pattern, rawB: b.pattern },
+            { label: 'Negative Marking & OMR', va: a.negative, vb: b.negative, rawA: a.negative, rawB: b.negative },
+            { label: 'Physical / Typing Test', va: a.typing_or_pet, vb: b.typing_or_pet, rawA: a.typing_or_pet, rawB: b.typing_or_pet },
+            { label: 'Pay Matrix / Salary', va: a.pay, vb: b.pay, rawA: a.pay, rawB: b.pay },
+            { label: 'Score / Result Validity', va: a.valid, vb: b.valid, rawA: a.valid, rawB: b.valid },
+            { label: 'Selection Stages', va: stagesHtml(a.stages), vb: stagesHtml(b.stages), rawA: a.stages.join('|'), rawB: b.stages.join('|') },
+            { label: 'Previous Year PDFs', va: `${a.papers_count} PDFs`, vb: `${b.papers_count} PDFs`, rawA: String(a.papers_count), rawB: String(b.papers_count) },
+            { label: 'Search FAQs', va: `${a.faqs_count} FAQs`, vb: `${b.faqs_count} FAQs`, rawA: String(a.faqs_count), rawB: String(b.faqs_count) },
+            { label: 'Official Portal', va: `<a href="${a.portal_url}" target="_blank" rel="noopener">${a.portal_name} ↗</a>`, vb: `<a href="${b.portal_url}" target="_blank" rel="noopener">${b.portal_name} ↗</a>`, rawA: a.portal_name, rawB: b.portal_name },
+            { label: 'Full A–Z Dossier', va: `<a class="btn btn-primary btn-sm" href="${a.url}">Open ${a.name} →</a>`, vb: `<a class="btn btn-soft btn-sm" href="${b.url}">Open ${b.name} →</a>`, rawA: a.url, rawB: b.url, forceShow: true },
           ];
-          out.innerHTML = `${overlapHtml}<div class="compare-card"><table class="compare-mini"><thead><tr><th>Criterion</th><th class="col-disha">${a.name}</th><th>${b.name}</th></tr></thead><tbody>${rows.map(([k, va, vb]) => `<tr><th scope="row">${k}</th><td class="col-disha">${va}</td><td>${vb}</td></tr>`).join('')}</tbody></table></div>`;
+
+          const diffCount = rows.filter((r) => !r.forceShow && r.rawA !== r.rawB).length;
+          const visibleRows = diffOnly ? rows.filter((r) => r.forceShow || r.rawA !== r.rawB) : rows;
+          if (sumEl) sumEl.textContent = `${diffCount} differences · ${rows.length - 1 - diffCount} identical`;
+
+          const sameBanner = sameExam
+            ? '<div class="cmp-same-warn">You selected the same exam on both sides — pick a different exam to compare.</div>'
+            : '';
+
+          const overlapHtml = `<div class="overlap-card"><div class="overlap-head"><span>Estimated Syllabus Overlap (“एक तैयारी, दोनों परीक्षाएँ”)</span><span class="overlap-pct">~${ov}%</span></div><div class="overlap-track"><div class="overlap-fill" style="width:${ov}%"></div></div><p style="margin:8px 0 0;font-size:12px;color:var(--muted);">Approximate common core across Rajasthan GK, Hindi/English, Reasoning &amp; GS syllabus patterns.</p></div>`;
+
+          const stickyHead = `<div class="cmp-sticky-head"><div class="cmp-col-head is-a"><strong>${a.name}</strong><span>${a.board}</span></div><div class="cmp-col-head"><strong>${b.name}</strong><span>${b.board}</span></div></div>`;
+
+          const cardsHtml = visibleRows.map((r) => {
+            const isDiff = r.rawA !== r.rawB;
+            const badge = r.forceShow ? '' : (isDiff ? '<span class="cmp-diff-badge">Differs</span>' : '<span class="cmp-same-badge">Same</span>');
+            return `<div class="cmp-row-card ${isDiff ? 'is-diff' : 'is-same'}"><div class="cmp-row-label"><span>${r.label}</span>${badge}</div><div class="cmp-pair"><div class="cmp-cell is-a">${r.va}</div><div class="cmp-cell">${r.vb}</div></div></div>`;
+          }).join('');
+
+          out.innerHTML = `${sameBanner}${overlapHtml}${stickyHead}<div class="cmp-rows-grid">${cardsHtml}</div>`;
+
           const u = new URL(window.location.href);
           u.searchParams.set('a', a.slug);
           u.searchParams.set('b', b.slug);
           window.history.replaceState({}, '', u.toString());
+          syncChips();
         }
 
         selA.addEventListener('change', render);
         selB.addEventListener('change', render);
+        if (swapBtn) {
+          swapBtn.addEventListener('click', () => {
+            const tmp = selA.value;
+            selA.value = selB.value;
+            selB.value = tmp;
+            render();
+          });
+        }
+        if (diffBtn) {
+          diffBtn.addEventListener('click', () => {
+            diffOnly = !diffOnly;
+            diffBtn.classList.toggle('is-active', diffOnly);
+            diffBtn.setAttribute('aria-pressed', diffOnly ? 'true' : 'false');
+            diffBtn.textContent = diffOnly ? 'Showing Differences Only ✓' : 'Show Differences Only';
+            render();
+          });
+        }
+        if (shareBtn) {
+          shareBtn.addEventListener('click', () => {
+            const url = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(() => {
+                shareBtn.textContent = 'Link Copied ✓';
+                setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 1800);
+              }).catch(() => {});
+            }
+          });
+        }
+        chips.forEach((ch) => {
+          ch.addEventListener('click', () => {
+            const [pa, pb] = (ch.getAttribute('data-pair') || '').split('|');
+            if (bySlug[pa] && bySlug[pb]) {
+              selA.value = pa;
+              selB.value = pb;
+              render();
+            }
+          });
+        });
+
         render();
       })
       .catch(() => {
-        out.innerHTML = '<p style="color:var(--muted);">Unable to load exam data right now. Please refresh.</p>';
+        out.innerHTML = '<div class="cmp-same-warn">Unable to load exam comparison data right now. Please refresh the page.</div>';
       });
   }
 })();
