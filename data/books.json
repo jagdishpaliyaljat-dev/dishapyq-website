@@ -74,7 +74,11 @@
         "Memorizing passively without solving MCQs right after each chapter."
       ],
       "hi_title": "हमारा राजस्थान",
-      "badge_line": "CLASS 6–12 · GOVT FREE"
+      "badge_line": "CLASS 6–12 · GOVT FREE",
+      "amazon_url": "https://www.amazon.in/s?k=RBSE+Hamara+Rajasthan+book+class+6+to+12",
+      "flipkart_url": "https://www.flipkart.com/search?q=RBSE+Hamara+Rajasthan+book+class+6+to+12",
+      "fallback_cover": "/images/books/rbse-rajasthan-adhyayan.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "ncert-foundation",
@@ -132,7 +136,11 @@
         "Assuming NCERT covers Rajasthan-specific GK (pair it with RBSE)."
       ],
       "hi_title": "NCERT आधार",
-      "badge_line": "CLASS 6–12 · BILINGUAL"
+      "badge_line": "CLASS 6–12 · BILINGUAL",
+      "amazon_url": "https://www.amazon.in/s?k=NCERT+Class+6+to+12+Science+Geography+Polity",
+      "flipkart_url": "https://www.flipkart.com/search?q=NCERT+Class+6+to+12+Science+Geography+Polity",
+      "fallback_cover": "/images/books/ncert-foundation.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "rajasthan-economic-review",
@@ -187,7 +195,11 @@
         "Skipping the official Rajasthan Budget highlights alongside the Review."
       ],
       "hi_title": "आर्थिक समीक्षा",
-      "badge_line": "GOVT OF RAJASTHAN"
+      "badge_line": "GOVT OF RAJASTHAN",
+      "amazon_url": "https://www.amazon.in/s?k=Rajasthan+Economic+Review+book+latest+edition",
+      "flipkart_url": "https://www.flipkart.com/search?q=Rajasthan+Economic+Review+book+latest+edition",
+      "fallback_cover": "/images/books/rajasthan-economic-review.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "hindi-granth-akademi-rajasthan",
@@ -236,7 +248,11 @@
         "Treating academic prose as light reading without highlighting objection-worthy facts."
       ],
       "hi_title": "हिंदी ग्रंथ अकादमी",
-      "badge_line": "STATE AKADEMI REF."
+      "badge_line": "STATE AKADEMI REF.",
+      "amazon_url": "https://www.amazon.in/s?k=Rajasthan+Hindi+Granth+Akademi+Rajasthan+ka+Bhugol+Itihas",
+      "flipkart_url": "https://www.flipkart.com/search?q=Rajasthan+Hindi+Granth+Akademi+Rajasthan+ka+Bhugol+Itihas",
+      "fallback_cover": "/images/books/hindi-granth-akademi-rajasthan.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "disha-20-20-rajasthan-gk",
@@ -308,7 +324,11 @@
         "Highlighting every single line instead of starring only wrong/tricky facts for Pass 3."
       ],
       "hi_title": "दिशा 20-20",
-      "badge_line": "1992–2026 TOPIC-WISE"
+      "badge_line": "1992–2026 TOPIC-WISE",
+      "amazon_url": "https://www.amazon.in/s?k=Disha+20-20+Rajasthan+GK+latest+edition",
+      "flipkart_url": "https://www.flipkart.com/search?q=Disha+20-20+Rajasthan+GK+latest+edition",
+      "fallback_cover": "/images/books/disha-20-20-rajasthan-gk.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "moomal-exam-review",
@@ -379,7 +399,11 @@
         "Ignoring negative marking discipline while reading straight Q&A lines."
       ],
       "hi_title": "मूमल रिव्यू",
-      "badge_line": "RAJASTHAN GK · PYQ"
+      "badge_line": "RAJASTHAN GK · PYQ",
+      "amazon_url": "https://www.amazon.in/s?k=Moomal+Rajasthan+GK+Exam+Review+latest+edition",
+      "flipkart_url": "https://www.flipkart.com/search?q=Moomal+Rajasthan+GK+Exam+Review+latest+edition",
+      "fallback_cover": "/images/books/moomal-exam-review.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "nath-publication-rajasthan-gk",
@@ -432,7 +456,11 @@
         "Forgetting to pair static deep theory with timed 5th-Option (E) mock tests."
       ],
       "hi_title": "नाथ पब्लिकेशन",
-      "badge_line": "DETAILED EXPLANATION"
+      "badge_line": "DETAILED EXPLANATION",
+      "amazon_url": "https://www.amazon.in/s?k=Nath+Publication+Rajasthan+GK+book",
+      "flipkart_url": "https://www.flipkart.com/search?q=Nath+Publication+Rajasthan+GK+book",
+      "fallback_cover": "/images/books/nath-publication-rajasthan-gk.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "lakshya-rajasthan-gk",
@@ -489,7 +517,11 @@
         "Ignoring latest edition updates for current economic & administrative data."
       ],
       "hi_title": "लक्ष्य राजस्थान",
-      "badge_line": "COMPLETE THEORY"
+      "badge_line": "COMPLETE THEORY",
+      "amazon_url": "https://www.amazon.in/s?k=Lakshya+Rajasthan+GK+book+latest+edition",
+      "flipkart_url": "https://www.flipkart.com/search?q=Lakshya+Rajasthan+GK+book+latest+edition",
+      "fallback_cover": "/images/books/lakshya-rajasthan-gk.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "dharohar-rajasthan-gk",
@@ -544,7 +576,11 @@
         "Mixing old and new administrative facts from unverified notes."
       ],
       "hi_title": "धरोहर · पैनोरमा",
-      "badge_line": "STRUCTURED THEORY"
+      "badge_line": "STRUCTURED THEORY",
+      "amazon_url": "https://www.amazon.in/s?k=Dharohar+Rajasthan+GK+Kunwar+Kanak+Singh",
+      "flipkart_url": "https://www.flipkart.com/search?q=Dharohar+Rajasthan+GK+Kunwar+Kanak+Singh",
+      "fallback_cover": "/images/books/dharohar-rajasthan-gk.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "moomal-current-affairs",
@@ -604,7 +640,11 @@
         "Not verifying breaking exam-week government announcements via official press notes."
       ],
       "hi_title": "मूमल करंट",
-      "badge_line": "RAJASTHAN & INDIA"
+      "badge_line": "RAJASTHAN & INDIA",
+      "amazon_url": "https://www.amazon.in/s?k=Moomal+Current+Affairs+Rajasthan+Varshikank",
+      "flipkart_url": "https://www.flipkart.com/search?q=Moomal+Current+Affairs+Rajasthan+Varshikank",
+      "fallback_cover": "/images/books/moomal-current-affairs.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "chronology-current-affairs",
@@ -656,7 +696,11 @@
         "Skipping the Science & Defence / Indices pages."
       ],
       "hi_title": "क्रोनोलॉजी",
-      "badge_line": "CURRENT AFFAIRS"
+      "badge_line": "CURRENT AFFAIRS",
+      "amazon_url": "https://www.amazon.in/s?k=Chronology+Rajasthan+Current+Affairs+monthly",
+      "flipkart_url": "https://www.flipkart.com/search?q=Chronology+Rajasthan+Current+Affairs+monthly",
+      "fallback_cover": "/images/books/chronology-current-affairs.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "raghav-prakash-hindi",
@@ -717,7 +761,11 @@
         "Ignoring RBSE Hindi (9–12) official proof examples alongside this book."
       ],
       "hi_title": "सामान्य हिंदी",
-      "badge_line": "VYAVAHARIK HINDI"
+      "badge_line": "VYAVAHARIK HINDI",
+      "amazon_url": "https://www.amazon.in/s?k=Raghav+Prakash+Vyavaharik+Samanya+Hindi",
+      "flipkart_url": "https://www.flipkart.com/search?q=Raghav+Prakash+Vyavaharik+Samanya+Hindi",
+      "fallback_cover": "/images/books/raghav-prakash-hindi.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "rbse-hindi-vyakaran",
@@ -778,7 +826,11 @@
         "Skipping written practice of spellings."
       ],
       "hi_title": "नवीन व्याकरण",
-      "badge_line": "GOVT OFFICIAL REF."
+      "badge_line": "GOVT OFFICIAL REF.",
+      "amazon_url": "https://www.amazon.in/s?k=RBSE+Naveen+Hindi+Vyakaran+class+9+12",
+      "flipkart_url": "https://www.flipkart.com/search?q=RBSE+Naveen+Hindi+Vyakaran+class+9+12",
+      "fallback_cover": "/images/books/rbse-hindi-vyakaran.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "lucent-general-english",
@@ -833,7 +885,11 @@
         "Jumping across 3 English books without finishing one."
       ],
       "hi_title": "General English",
-      "badge_line": "BILINGUAL GRAMMAR"
+      "badge_line": "BILINGUAL GRAMMAR",
+      "amazon_url": "https://www.amazon.in/s?k=Lucent+General+English+book",
+      "flipkart_url": "https://www.flipkart.com/search?q=Lucent+General+English+book",
+      "fallback_cover": "/images/books/lucent-general-english.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "m-laxmikanth-polity",
@@ -873,7 +929,7 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/m-laxmikanth-polity.svg",
+      "cover": "https://covers.openlibrary.org/b/id/14433425-L.jpg",
       "reading_time": "25–35 days @ 1.5 hr/day",
       "companion": "Rajasthan Polity Notes (DISHA PYQ Topics)",
       "who_read": "RAS (Pre & Mains), Police SI, EO/RO, 1st/2nd Grade & Asst. Professor aspirants.",
@@ -885,7 +941,11 @@
         "Buying a very old edition missing recent Constitutional Amendments."
       ],
       "hi_title": "भारत की राजव्यवस्था",
-      "badge_line": "INDIAN POLITY"
+      "badge_line": "INDIAN POLITY",
+      "amazon_url": "https://www.amazon.in/s?k=M+Laxmikanth+Indian+Polity+Hindi+latest+edition",
+      "flipkart_url": "https://www.flipkart.com/search?q=M+Laxmikanth+Indian+Polity+Hindi+latest+edition",
+      "fallback_cover": "/images/books/m-laxmikanth-polity.svg",
+      "cover_source": "Open Library Catalog"
     },
     {
       "slug": "lucent-general-science",
@@ -943,7 +1003,11 @@
         "Using only one-liners without understanding basic NCERT concepts."
       ],
       "hi_title": "सामान्य विज्ञान",
-      "badge_line": "PHYSICS · CHEM · BIO"
+      "badge_line": "PHYSICS · CHEM · BIO",
+      "amazon_url": "https://www.amazon.in/s?k=Lucent+General+Science+Hindi+book",
+      "flipkart_url": "https://www.flipkart.com/search?q=Lucent+General+Science+Hindi+book",
+      "fallback_cover": "/images/books/lucent-general-science.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "mathuria-rs-aggarwal-maths",
@@ -990,7 +1054,7 @@
       ],
       "faqs_count": 5,
       "updated": "2026-12-28",
-      "cover": "/images/books/mathuria-rs-aggarwal-maths.svg",
+      "cover": "https://covers.openlibrary.org/b/id/10281709-L.jpg",
       "reading_time": "25–40 days @ 1.5 hr/day",
       "companion": "Timed Mock Tests (DISHA PYQ Live Tests)",
       "who_read": "Patwar, VDO, CET, LDC, Police Constable, REET & BSTC/PTET aspirants.",
@@ -1002,7 +1066,11 @@
         "Buying both Mathuria & R.S. Aggarwal instead of repeating one book twice."
       ],
       "hi_title": "गणित व रीजनिंग",
-      "badge_line": "ARITHMETIC & LOGIC"
+      "badge_line": "ARITHMETIC & LOGIC",
+      "amazon_url": "https://www.amazon.in/s?k=RS+Aggarwal+Quantitative+Aptitude+Ramnivas+Mathuria+Maths",
+      "flipkart_url": "https://www.flipkart.com/search?q=RS+Aggarwal+Quantitative+Aptitude+Ramnivas+Mathuria+Maths",
+      "fallback_cover": "/images/books/mathuria-rs-aggarwal-maths.svg",
+      "cover_source": "Open Library Catalog"
     },
     {
       "slug": "shiksha-manovigyan-psychology",
@@ -1053,7 +1121,11 @@
         "Relying only on memorization instead of classroom-application scenarios."
       ],
       "hi_title": "शिक्षा मनोविज्ञान",
-      "badge_line": "REET · 1ST/2ND GRADE"
+      "badge_line": "REET · 1ST/2ND GRADE",
+      "amazon_url": "https://www.amazon.in/s?k=Shiksha+Manovigyan+Vandana+Jadon+Dheer+Singh+Dhabhai",
+      "flipkart_url": "https://www.flipkart.com/search?q=Shiksha+Manovigyan+Vandana+Jadon+Dheer+Singh+Dhabhai",
+      "fallback_cover": "/images/books/shiksha-manovigyan-psychology.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "computer-rscit-daksh",
@@ -1108,7 +1180,11 @@
         "Confusing RS-CIT basics with Paper-II technical CS depth."
       ],
       "hi_title": "कंप्यूटर व RS-CIT",
-      "badge_line": "IT & MS OFFICE"
+      "badge_line": "IT & MS OFFICE",
+      "amazon_url": "https://www.amazon.in/s?k=Daksh+Rajasthan+Computer+RSCIT+book",
+      "flipkart_url": "https://www.flipkart.com/search?q=Daksh+Rajasthan+Computer+RSCIT+book",
+      "fallback_cover": "/images/books/computer-rscit-daksh.svg",
+      "cover_source": "Editorial Reference Cover"
     },
     {
       "slug": "rajasthan-municipal-act-2009",
@@ -1153,7 +1229,11 @@
         "Neglecting Part-A (80 marks: Rajasthan GK + Polity) while obsessing over Part-B."
       ],
       "hi_title": "नगरपालिका अधिनियम",
-      "badge_line": "EO / RO SPECIAL · 2009"
+      "badge_line": "EO / RO SPECIAL · 2009",
+      "amazon_url": "https://www.amazon.in/s?k=Rajasthan+Municipal+Act+2009+EO+RO+book",
+      "flipkart_url": "https://www.flipkart.com/search?q=Rajasthan+Municipal+Act+2009+EO+RO+book",
+      "fallback_cover": "/images/books/rajasthan-municipal-act-2009.svg",
+      "cover_source": "Editorial Reference Cover"
     }
   ]
 }
