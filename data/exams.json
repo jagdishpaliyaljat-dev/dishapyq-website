@@ -1,6 +1,6 @@
 {
   "version": "2026-12-28",
-  "total": 32,
+  "total": 35,
   "exams": [
     {
       "slug": "ras",
@@ -557,41 +557,6 @@
       "updated": "2026-12-27"
     },
     {
-      "slug": "ssc",
-      "url": "/exam/ssc",
-      "name": "SSC (CGL/CHSL/GD)",
-      "board": "SSC",
-      "board_full": "SSC (ssc.gov.in)",
-      "pattern": "Tier-I + Tier-II CBT",
-      "negative": "0.50 / 1/3rd (Post-wise)",
-      "portal_name": "ssc.gov.in",
-      "portal_url": "https://ssc.gov.in",
-      "app_url": "https://app.dishapyq.online/exam/ssc",
-      "img": "/og/ssc.jpg",
-      "desc": "SSC CGL, CHSL और GD की A–Z हिंदी जानकारी: Notification, Admit Card (ssc.gov.in), Eligibility, Tier 1/2 Pattern, Syllabus, 7th CPC Salary Pay Matrix और 60-दिन की तैयारी रणनीति।",
-      "qual": "10th / 12th / Grad",
-      "age": "18–32",
-      "cet": "No",
-      "pay": "L-2 to L-8",
-      "valid": "Single Cycle",
-      "stages": [
-        "One-Time Registration (OTR)",
-        "Tier-I CBT",
-        "Tier-II CBT / Typing / PET",
-        "Final Merit & DV"
-      ],
-      "papers_count": 0,
-      "faqs_count": 7,
-      "similar": [
-        "upsc",
-        "ras",
-        "high-court-ldc"
-      ],
-      "trending": false,
-      "typing_or_pet": "None / Written Only",
-      "updated": "2026-12-27"
-    },
-    {
       "slug": "upsc",
       "url": "/exam/upsc",
       "name": "UPSC CSE Prelims",
@@ -619,7 +584,7 @@
       "faqs_count": 8,
       "similar": [
         "ras",
-        "ssc",
+        "ssc-cgl",
         "police-si"
       ],
       "trending": false,
@@ -732,7 +697,7 @@
     {
       "slug": "forest-guard",
       "url": "/exam/forest-guard",
-      "name": "Forest Guard & Forester",
+      "name": "Forest Guard (वनरक्षक)",
       "board": "RSSB",
       "board_full": "RSSB Jaipur",
       "pattern": "100 Qs / 100 Marks + PET",
@@ -741,11 +706,11 @@
       "portal_url": "https://rssb.rajasthan.gov.in",
       "app_url": "https://app.dishapyq.online/topics",
       "img": "/assets/og-preview.jpg",
-      "desc": "RSSB Rajasthan Forest Guard (वनरक्षक) एवं Forester (वनपाल) की A–Z जानकारी: योग्यता (10th/12th), 100 अंक पैटर्न, 1/3rd नेगेटिव मार्किंग, PET/PST (25km/16km Walk) और Pay Matrix।",
-      "qual": "10th / 12th",
+      "desc": "RSSB Rajasthan Forest Guard (वनरक्षक) की A–Z जानकारी: 10वीं योग्यता, 100 प्रश्न पैटर्न, 1/3rd नेगेटिव मार्किंग, PET/PST (25km/16km Walk), 2022 Cut-Off और Pay Matrix Level-4।",
+      "qual": "10th Pass",
       "age": "18–40",
-      "cet": "CET 12th (Forester)",
-      "pay": "L-4 / L-8",
+      "cet": "No",
+      "pay": "Level-4",
       "valid": "Direct Job",
       "stages": [
         "Written OMR (100 Marks)",
@@ -755,9 +720,9 @@
       "papers_count": 0,
       "faqs_count": 5,
       "similar": [
+        "forester",
         "animal-attendant",
-        "police-constable",
-        "cet-12th"
+        "police-constable"
       ],
       "trending": true,
       "typing_or_pet": "PET / PST Physical",
@@ -1103,6 +1068,146 @@
       ],
       "trending": false,
       "typing_or_pet": "Interview (24 Marks)",
+      "updated": "2026-12-28"
+    },
+    {
+      "slug": "forester",
+      "url": "/exam/forester",
+      "name": "RSSB Forester (वनपाल)",
+      "board": "RSSB",
+      "board_full": "RSSB Jaipur",
+      "pattern": "100 Qs / 100 Marks + PET",
+      "negative": "1/3rd · Option (E) Rule",
+      "portal_name": "rssb.rajasthan.gov.in",
+      "portal_url": "https://rssb.rajasthan.gov.in",
+      "app_url": "https://app.dishapyq.online/exam/cet/12th",
+      "img": "/assets/og-preview.jpg",
+      "desc": "RSSB Rajasthan Forester (वनपाल) की A–Z जानकारी: CET 12th पात्रता, 100 प्रश्न पैटर्न, 1/3rd नेगेटिव मार्किंग, PET/PST (25km/16km Walk), Admit Card और Pay Matrix Level-8।",
+      "qual": "12th Pass",
+      "age": "18–40",
+      "cet": "CET 12th",
+      "pay": "Level-8",
+      "valid": "Direct Job",
+      "stages": [
+        "CET 12th Eligibility",
+        "Written OMR (100 Marks)",
+        "PET & PST Physical",
+        "Medical & DV"
+      ],
+      "papers_count": 0,
+      "faqs_count": 5,
+      "similar": [
+        "forest-guard",
+        "cet-12th",
+        "police-constable"
+      ],
+      "trending": true,
+      "typing_or_pet": "PET / PST Walk (25/16 km)",
+      "updated": "2026-12-28"
+    },
+    {
+      "slug": "ssc-cgl",
+      "url": "/exam/ssc-cgl",
+      "name": "SSC CGL",
+      "board": "SSC",
+      "board_full": "SSC (ssc.gov.in)",
+      "pattern": "Tier-I (200) + Tier-II CBT",
+      "negative": "0.50 (T-I) / 1 Mark (T-II)",
+      "portal_name": "ssc.gov.in",
+      "portal_url": "https://ssc.gov.in",
+      "app_url": "https://app.dishapyq.online/exam/ssc",
+      "img": "/og/ssc.jpg",
+      "desc": "SSC CGL (Combined Graduate Level) की A–Z हिंदी जानकारी: पात्रता (Graduate), आयु सीमा, Tier-I व Tier-II पैटर्न, 7th CPC वेतन (Level 4–8), Admit Card (ssc.gov.in) और रणनीति।",
+      "qual": "Graduate",
+      "age": "18–32",
+      "cet": "No",
+      "pay": "Level-4 to L-8",
+      "valid": "Single Cycle",
+      "stages": [
+        "OTR Registration",
+        "Tier-I CBT (Qualifying)",
+        "Tier-II CBT + Typing",
+        "Final Merit & DV"
+      ],
+      "papers_count": 0,
+      "faqs_count": 5,
+      "similar": [
+        "ssc-chsl",
+        "ras",
+        "upsc"
+      ],
+      "trending": true,
+      "typing_or_pet": "DEST / Typing (Tier-II)",
+      "updated": "2026-12-28"
+    },
+    {
+      "slug": "ssc-chsl",
+      "url": "/exam/ssc-chsl",
+      "name": "SSC CHSL (10+2)",
+      "board": "SSC",
+      "board_full": "SSC (ssc.gov.in)",
+      "pattern": "Tier-I (200) + Tier-II + Typing",
+      "negative": "0.50 (T-I) / 1 Mark (T-II)",
+      "portal_name": "ssc.gov.in",
+      "portal_url": "https://ssc.gov.in",
+      "app_url": "https://app.dishapyq.online/exam/ssc",
+      "img": "/og/ssc.jpg",
+      "desc": "SSC CHSL (LDC, JSA एवं DEO) की A–Z हिंदी जानकारी: 12वीं पात्रता, आयु सीमा (18–27), Tier-I + Tier-II पैटर्न, टाइपिंग टेस्ट, Pay Matrix L-2/4/5 और ssc.gov.in Admit Card।",
+      "qual": "12th Pass",
+      "age": "18–27",
+      "cet": "No",
+      "pay": "Level-2 to L-5",
+      "valid": "Single Cycle",
+      "stages": [
+        "OTR Registration",
+        "Tier-I CBT (Qualifying)",
+        "Tier-II CBT + Typing/Skill",
+        "DV & Posting"
+      ],
+      "papers_count": 0,
+      "faqs_count": 5,
+      "similar": [
+        "ssc-cgl",
+        "ssc-gd",
+        "rssb-ldc"
+      ],
+      "trending": true,
+      "typing_or_pet": "Typing / Skill Test (Mandatory)",
+      "updated": "2026-12-28"
+    },
+    {
+      "slug": "ssc-gd",
+      "url": "/exam/ssc-gd",
+      "name": "SSC GD Constable",
+      "board": "SSC",
+      "board_full": "SSC (ssc.gov.in)",
+      "pattern": "80 Qs / 160 Marks + PET",
+      "negative": "0.25 Marks (1/8th)",
+      "portal_name": "ssc.gov.in",
+      "portal_url": "https://ssc.gov.in",
+      "app_url": "https://app.dishapyq.online/exam/ssc",
+      "img": "/og/ssc.jpg",
+      "desc": "SSC GD Constable (BSF, CISF, CRPF, ITBP, SSB, AR, SSF) की A–Z हिंदी जानकारी: 10वीं पात्रता, 80 प्रश्न/160 अंक CBT पैटर्न, Physical PET/PST, Pay Level-3 और ssc.gov.in Admit Card।",
+      "qual": "10th Pass",
+      "age": "18–23",
+      "cet": "No",
+      "pay": "Level-3",
+      "valid": "Single Cycle",
+      "stages": [
+        "CBT Exam (160 Marks)",
+        "PET & PST Physical",
+        "Medical Exam (DME)",
+        "Final Merit"
+      ],
+      "papers_count": 0,
+      "faqs_count": 5,
+      "similar": [
+        "police-constable",
+        "ssc-chsl",
+        "forest-guard"
+      ],
+      "trending": true,
+      "typing_or_pet": "PET / PST (5km / 1.6km Run)",
       "updated": "2026-12-28"
     }
   ]
