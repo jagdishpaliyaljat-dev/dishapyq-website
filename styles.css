@@ -1738,10 +1738,13 @@ details.faq p {
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--canvas-alt);
+  aspect-ratio: 1200 / 630;
 }
 .article-hero-img img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .article-cta-bar {
@@ -6684,13 +6687,188 @@ details.faq p {
 @media (prefers-reduced-motion: reduce) {
   .gp-badge,
   .gp-install-btn,
-  .sticky-pyq-gp-btn {
+  .sticky-pyq-gp-btn,
+  .wa-badge {
     transition: none;
   }
   .gp-badge:hover,
   .gp-install-btn:hover,
-  .sticky-pyq-gp-btn:hover {
+  .sticky-pyq-gp-btn:hover,
+  .wa-badge:hover {
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   v7: Twin Web App Store-Style Badges (.wa-badge)
+   Symmetrical companion to .gp-badge · Shared /assets/web-app-icon.svg
+   ========================================================================== */
+
+.wa-badge,
+.article-prose a.wa-badge,
+.app-inline-card a.wa-badge,
+.article-cta-bar a.wa-badge,
+.cta-banner a.wa-badge,
+.app-spotlight a.wa-badge,
+.ba-cta-stack a.wa-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 7px 16px 7px 12px;
+  border-radius: 12px;
+  background: #0B4F3E;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 1px 2px rgba(20, 21, 19, 0.16), 0 8px 18px -12px rgba(20, 21, 19, 0.42);
+  text-decoration: none !important;
+  line-height: 1.05;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), background-color 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.wa-badge:hover,
+.article-prose a.wa-badge:hover,
+.app-inline-card a.wa-badge:hover,
+.article-cta-bar a.wa-badge:hover,
+.ba-cta-stack a.wa-badge:hover {
+  background: #083C2F;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(20, 21, 19, 0.2), 0 12px 24px -12px rgba(20, 21, 19, 0.48);
+}
+
+.wa-badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wa-badge .wa-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.wa-badge .wa-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+}
+
+.wa-badge .wa-kicker {
+  font-size: 0.6875rem; /* 11px floor */
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: #CDE0D8;
+  line-height: 1;
+}
+
+.wa-badge .wa-label {
+  font-size: 0.96875rem; /* ~15.5px */
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+/* On-dark Warm Ivory variant for Deep Forest Emerald banners */
+.wa-badge.wa-badge--on-dark,
+.app-spotlight a.wa-badge.wa-badge--on-dark,
+.cta-banner a.wa-badge.wa-badge--on-dark {
+  background: #FAF8F4;
+  color: #0B4F3E !important;
+  border-color: #C7D9D2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14), 0 10px 22px -14px rgba(0, 0, 0, 0.32);
+}
+
+.wa-badge.wa-badge--on-dark .wa-kicker {
+  color: #3B524A;
+}
+
+.wa-badge.wa-badge--on-dark .wa-label {
+  color: #0B4F3E;
+}
+
+.wa-badge.wa-badge--on-dark:hover,
+.app-spotlight a.wa-badge.wa-badge--on-dark:hover,
+.cta-banner a.wa-badge.wa-badge--on-dark:hover {
+  background: #EAF3EF;
+  border-color: #FFFFFF;
+  color: #083C2F !important;
+}
+
+/* Compact variant for subpage inline cards, article CTA bars & book stacks */
+.wa-badge.wa-badge--sm,
+.article-prose a.wa-badge.wa-badge--sm,
+.app-inline-card a.wa-badge.wa-badge--sm,
+.article-cta-bar a.wa-badge.wa-badge--sm,
+.ba-cta-stack a.wa-badge.wa-badge--sm {
+  min-height: 40px;
+  padding: 5px 12px 5px 9px;
+  border-radius: 10px;
+  gap: 8px;
+}
+
+.wa-badge.wa-badge--sm .wa-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.wa-badge.wa-badge--sm .wa-kicker {
+  font-size: 0.6875rem; /* 11px floor */
+  letter-spacing: 0.03em;
+}
+
+.wa-badge.wa-badge--sm .wa-label {
+  font-size: 0.84rem;
+}
+
+/* Subtle icon chip inside #disha-app Play Store card footer */
+.gp-listing-wa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  background: #F1F5F3;
+  border: 1px solid #D3E1DC;
+  color: #0B4F3E !important;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.gp-listing-wa-pill:hover {
+  background: #E2EFE9;
+  border-color: #0B4F3E;
+  text-decoration: none !important;
+}
+
+.gp-listing-wa-pill img {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .hero-cta-centered .wa-badge,
+  .app-spotlight-ctas .wa-badge,
+  .cta-banner .cta-row .wa-badge {
+    width: 100%;
+  }
+  .app-inline-actions .wa-badge.wa-badge--sm {
+    flex: 1 1 auto;
   }
 }
 
