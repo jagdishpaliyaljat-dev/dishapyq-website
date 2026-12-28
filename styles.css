@@ -630,7 +630,7 @@ h1, h2, h3, .font-serif {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1322,7 +1322,7 @@ h1, h2, h3, .font-serif {
 }
 
 .guide-date {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -2121,7 +2121,7 @@ details.faq p {
 }
 
 .atlas-tab .tab-count {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   padding: 1px 6px;
@@ -2325,7 +2325,7 @@ details.faq p {
 }
 
 .compare-field label {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -2446,7 +2446,7 @@ details.faq p {
   overflow: hidden;
 }
 .cmp-row-card.is-diff {
-  border-left: 3px solid var(--accent);
+  border-left: 1px solid var(--accent-border);
 }
 .cmp-row-card.is-same {
   opacity: 0.92;
@@ -2457,7 +2457,7 @@ details.faq p {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -2465,14 +2465,14 @@ details.faq p {
   margin-bottom: 8px;
 }
 .cmp-diff-badge {
-  font-size: 9.5px;
+  font-size: 11.2px;
   padding: 2px 7px;
   border-radius: var(--pill);
   background: var(--accent-soft);
   color: var(--accent-deep);
 }
 .cmp-same-badge {
-  font-size: 9.5px;
+  font-size: 11.2px;
   padding: 2px 7px;
   border-radius: var(--pill);
   background: var(--canvas-alt);
@@ -2501,11 +2501,34 @@ details.faq p {
   background: rgba(230, 241, 237, 0.42);
   border-color: rgba(11, 79, 62, 0.14);
 }
-.cmp-cell a {
+.cmp-cell a:not(.btn) {
   color: var(--accent-deep);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.cmp-cell a.btn-primary {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+.cmp-cell a.btn-secondary {
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+#compareOutput,
+#bookCompareOutput {
+  min-height: 780px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .cmp-cell ul {
   margin: 0;
@@ -2627,7 +2650,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   }
   .atlas-table tbody td::before {
     content: attr(data-label);
-    font-size: 10px;
+    font-size: 11.2px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -2721,7 +2744,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 }
 
 .az-stat-label {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -2767,7 +2790,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
 }
 
@@ -2881,7 +2904,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 }
 
 .toc-title {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -2966,7 +2989,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   padding: 15px 18px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
+  border-left: 1px solid var(--accent-border);
   border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
   font-size: 14.5px;
   line-height: 1.6;
@@ -3095,7 +3118,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 }
 
 .footer-col h4 {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -3323,7 +3346,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   .subject-row-card { padding: 12px 12px; }
   .subject-row-card strong { font-size: 13px; }
   .subject-row-meta { font-size: 11px; }
-  .subject-bar-count { font-size: 10px; padding: 2px 6px; }
+  .subject-bar-count { font-size: 11.2px; padding: 2px 6px; }
 
   /* Compact horizontal editorial guide rows on mobile — HUGE UX win! */
   .guide-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -3719,7 +3742,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 }
 .book-stat-chip span {
   display: block;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -3751,8 +3774,8 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   border: 1px solid var(--line);
   background: var(--surface);
 }
-.ba-review-card.is-pros { border-top: 3px solid #0E6B4F; }
-.ba-review-card.is-cons { border-top: 3px solid #d97706; }
+.ba-review-card.is-pros { border-color: rgba(14, 107, 79, 0.28); background: #F5FAF8; }
+.ba-review-card.is-cons { border-color: rgba(184, 123, 20, 0.30); background: #FDF9F0; }
 .ba-review-card h3 {
   margin: 0 0 8px;
   font-size: 14.5px;
@@ -3772,7 +3795,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   align-items: center;
   padding: 2px 8px;
   border-radius: var(--pill);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -3821,7 +3844,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   padding: 14px 16px;
   background: var(--surface-tint);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
+  border-left: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
   font-size: 13.5px;
   line-height: 1.55;
@@ -5817,4 +5840,67 @@ details.faq p {
   .app-inline-actions .btn {
     width: 100%;
   }
+}
+
+
+/* ==========================================================================
+   v5: Full-Site UI/UX Audit Polish (All 84 Pages Unified)
+   ========================================================================== */
+
+/* Semantic card h2 matching crisp card title hierarchy (fixes h1 -> h3 skip) */
+.card h2 {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  line-height: 1.32;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Unified calm editorial subpage badge (removes legacy glowing green dot halo) */
+.page-hero .badge {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.page-hero .badge .dot {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--marigold);
+  box-shadow: none;
+}
+
+/* Crisp subtle framed inset on atlas data cards (fixes cramped-padding) */
+.atlas-kv-card,
+.atlas-table-wrap {
+  padding: 6px;
+  border-radius: 18px;
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+.atlas-kv-card .atlas-kv-row:first-child,
+.atlas-table-wrap thead th:first-child {
+  border-top-left-radius: 12px;
+}
+.atlas-table-wrap thead th:last-child {
+  border-top-right-radius: 12px;
+}
+
+/* Refined compare DIFF row highlight (replaces harsh left stripe) */
+.cmp-row.is-diff {
+  border-left: 1px solid var(--accent-border) !important;
+  background: #F4F8F6;
+}
+
+/* News hub editorial cover cards inside standard .guide-grid */
+.guide-grid .guide-card .guide-cover {
+  border-bottom: 1px solid var(--line-soft);
 }
