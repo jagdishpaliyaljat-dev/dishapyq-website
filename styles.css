@@ -6259,6 +6259,441 @@ details.faq p {
   text-decoration: none !important;
 }
 
+/* ==========================================================================
+   v6: Premium Google Play Store Theme Badges & Listing Cards
+   Shared 4-color SVG icon (/assets/google-play-icon.svg) · ≥11px UI floor
+   ========================================================================== */
+
+.gp-badge,
+.article-prose a.gp-badge,
+.app-inline-card a.gp-badge,
+.article-cta-bar a.gp-badge,
+.cta-banner a.gp-badge,
+.app-spotlight a.gp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 7px 16px 7px 13px;
+  border-radius: 12px;
+  background: #141513;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 1px 2px rgba(20, 21, 19, 0.16), 0 8px 18px -12px rgba(20, 21, 19, 0.45);
+  text-decoration: none !important;
+  line-height: 1.05;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), background-color 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.gp-badge:hover,
+.article-prose a.gp-badge:hover,
+.app-inline-card a.gp-badge:hover,
+.article-cta-bar a.gp-badge:hover {
+  background: #232622;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(20, 21, 19, 0.2), 0 12px 24px -12px rgba(20, 21, 19, 0.5);
+}
+
+.gp-badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gp-badge .gp-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.gp-badge .gp-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+}
+
+.gp-badge .gp-kicker {
+  font-size: 0.6875rem; /* 11px floor */
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: #D6DBD8;
+  line-height: 1;
+}
+
+.gp-badge .gp-label {
+  font-size: 0.96875rem; /* ~15.5px */
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+/* On-dark variant for Deep Forest Emerald banners */
+.gp-badge.gp-badge--on-dark,
+.app-spotlight a.gp-badge.gp-badge--on-dark,
+.cta-banner a.gp-badge.gp-badge--on-dark {
+  background: #FFFFFF;
+  color: #141513 !important;
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14), 0 10px 22px -14px rgba(0, 0, 0, 0.36);
+}
+
+.gp-badge.gp-badge--on-dark .gp-kicker {
+  color: #4A504B;
+}
+
+.gp-badge.gp-badge--on-dark .gp-label {
+  color: #141513;
+}
+
+.gp-badge.gp-badge--on-dark:hover,
+.app-spotlight a.gp-badge.gp-badge--on-dark:hover,
+.cta-banner a.gp-badge.gp-badge--on-dark:hover {
+  background: #F4F1EB;
+  color: #141513 !important;
+  border-color: #FFFFFF;
+}
+
+/* Compact variant for subpage inline cards & article CTA bars */
+.gp-badge.gp-badge--sm,
+.article-prose a.gp-badge.gp-badge--sm,
+.app-inline-card a.gp-badge.gp-badge--sm,
+.article-cta-bar a.gp-badge.gp-badge--sm {
+  min-height: 40px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 10px;
+  gap: 8px;
+}
+
+.gp-badge.gp-badge--sm .gp-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.gp-badge.gp-badge--sm .gp-kicker {
+  font-size: 0.6875rem; /* 11px floor */
+  letter-spacing: 0.03em;
+}
+
+.gp-badge.gp-badge--sm .gp-label {
+  font-size: 0.84rem;
+}
+
+/* Play Store Listing Card (replaces plain phone mock on #disha-app) */
+.gp-listing-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 372px;
+  margin-inline: auto;
+  padding: 20px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.45);
+}
+
+.gp-listing-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.gp-app-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #FAF8F4;
+  border: 1px solid #E5E0D5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 6px;
+}
+
+.gp-app-icon img {
+  width: 48px;
+  height: 35px;
+  aspect-ratio: 468 / 341;
+  object-fit: contain;
+  display: block;
+}
+
+.gp-listing-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.gp-listing-store-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #016B4B;
+  margin-bottom: 3px;
+}
+
+.gp-listing-store-tag img {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.gp-listing-name {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #141513;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.gp-listing-dev {
+  font-size: 0.75rem;
+  color: #555A54;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gp-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 12px 0;
+  margin-bottom: 14px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.gp-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 6px;
+}
+
+.gp-meta-item + .gp-meta-item {
+  border-left: 1px solid var(--line);
+}
+
+.gp-meta-item strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #141513;
+  line-height: 1.2;
+}
+
+.gp-meta-item span {
+  font-size: 0.6875rem;
+  color: #555A54;
+  line-height: 1.25;
+}
+
+.gp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.gp-chip {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #1F352E;
+  background: #F1F5F3;
+  border: 1px solid #DDE7E3;
+  padding: 4px 9px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.gp-install-btn,
+.app-spotlight a.gp-install-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #017A55;
+  color: #FFFFFF !important;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  border: 1px solid #017A55;
+  box-shadow: 0 2px 6px rgba(20, 21, 19, 0.14);
+  transition: background-color 0.18s var(--ease), transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.gp-install-btn:hover,
+.app-spotlight a.gp-install-btn:hover {
+  background: #016345;
+  border-color: #016345;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(20, 21, 19, 0.2);
+}
+
+.gp-install-icon-wrap {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gp-install-icon-wrap img {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.gp-listing-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #EFECE5;
+  font-size: 0.78rem;
+  color: #555A54;
+}
+
+.gp-listing-foot a {
+  color: #0B4F3E;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gp-listing-foot a:hover {
+  text-decoration: underline;
+}
+
+/* Subpage .app-inline-card Play Store micro-header */
+.app-inline-copy span.app-inline-play-tag,
+.app-inline-play-tag {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #016B4B;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.app-inline-play-tag img {
+  width: 13px;
+  height: 13px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.app-spotlight-ctas .btn-primary,
+.cta-banner .cta-row .btn-primary,
+.hero-cta-centered .btn-primary {
+  min-height: 48px;
+}
+
+.app-inline-actions .btn-primary.btn-sm,
+.article-cta-bar .btn-sm {
+  min-height: 40px;
+}
+
+/* Keep sticky bottom bar crisp with optional Play icon button */
+.sticky-pyq-gp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+  transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+
+.sticky-pyq-gp-btn:hover {
+  border-color: #017A55;
+  background: #F1F8F5;
+  transform: translateY(-1px);
+}
+
+.sticky-pyq-gp-btn img {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .gp-listing-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .gp-listing-card {
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .hero-cta-centered .gp-badge,
+  .app-spotlight-ctas .gp-badge,
+  .cta-banner .cta-row .gp-badge {
+    width: 100%;
+  }
+  .app-inline-actions .gp-badge.gp-badge--sm {
+    flex: 1 1 auto;
+  }
+  .article-cta-bar .cta-row {
+    align-items: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .sticky-pyq-gp-btn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-badge,
+  .gp-install-btn,
+  .sticky-pyq-gp-btn {
+    transition: none;
+  }
+  .gp-badge:hover,
+  .gp-install-btn:hover,
+  .sticky-pyq-gp-btn:hover {
+    transform: none;
+  }
+}
+
 @media print {
   .sticky-pyq-bar { display: none !important; }
 }

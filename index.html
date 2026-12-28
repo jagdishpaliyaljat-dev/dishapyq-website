@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=20261228r10" />
+    <link rel="stylesheet" href="/styles.css?v=20261228r11" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -110,7 +110,7 @@
         ]
       }
     </script>
-    <script src="/app.js?v=20261228r10" defer></script>
+    <script src="/app.js?v=20261228r11" defer></script>
     <script defer src="/ga-init.js"></script>
   </head>
   <body>
@@ -181,10 +181,12 @@
                 <span class="en">Start Free Practice</span>
                 <svg class="arrow-move" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
-              <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                <span class="hi">Google Play ऐप</span>
-                <span class="en">Google Play App</span>
+              <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">
+                <img class="gp-icon" src="/assets/google-play-icon.svg" alt="" width="22" height="22" aria-hidden="true" />
+                <span class="gp-copy">
+                  <span class="gp-kicker"><span class="hi">डाउनलोड करें</span><span class="en">GET IT ON</span></span>
+                  <span class="gp-label">Google Play</span>
+                </span>
               </a>
             </div>
 
@@ -493,49 +495,64 @@
                   <span class="en">Open Web App</span>
                   <svg class="arrow-move" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                 </a>
-                <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                  <span class="hi">Google Play से डाउनलोड</span>
-                  <span class="en">Get it on Google Play</span>
+                <a class="gp-badge gp-badge--on-dark" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">
+                  <img class="gp-icon" src="/assets/google-play-icon.svg" alt="" width="22" height="22" aria-hidden="true" />
+                  <span class="gp-copy">
+                    <span class="gp-kicker"><span class="hi">डाउनलोड करें</span><span class="en">GET IT ON</span></span>
+                    <span class="gp-label">Google Play</span>
+                  </span>
                 </a>
               </div>
             </div>
 
-            <div class="app-phone-mock" aria-label="DISHA PYQ App feature preview">
-              <div class="app-phone-top">
-                <div class="app-phone-top-brand">
-                  <img src="/assets/brand-logo.webp" alt="" width="36" height="26" />
-                  <span>app.dishapyq.online</span>
+            <div class="gp-listing-card" aria-label="DISHA PYQ on Google Play">
+              <div class="gp-listing-head">
+                <div class="gp-app-icon">
+                  <img src="/assets/brand-logo.webp" alt="DISHA PYQ App Icon" width="48" height="35" />
                 </div>
-                <span class="app-phone-chip">₹0 Free</span>
-              </div>
-              <div class="app-phone-grid">
-                <div class="app-phone-tile">
-                  <span class="app-phone-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>
-                  <strong>PYQ Vault</strong>
-                  <span>16,004+ MCQs</span>
-                </div>
-                <div class="app-phone-tile">
-                  <span class="app-phone-tile-icon is-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                  <strong>OMR Mock</strong>
-                  <span>5th Option (E)</span>
-                </div>
-                <div class="app-phone-tile">
-                  <span class="app-phone-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></span>
-                  <strong>Disha AI</strong>
-                  <span>HI / EN Tutor</span>
-                </div>
-                <div class="app-phone-tile">
-                  <span class="app-phone-tile-icon is-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
-                  <strong>Mistake Bank</strong>
-                  <span>Auto-Saved</span>
+                <div class="gp-listing-title-wrap">
+                  <div class="gp-listing-store-tag">
+                    <img src="/assets/google-play-icon.svg" alt="" width="13" height="13" aria-hidden="true" />
+                    <span>Google Play · Android App</span>
+                  </div>
+                  <h3 class="gp-listing-name">DISHA PYQ</h3>
+                  <div class="gp-listing-dev">Independent · com.rajexam.prep</div>
                 </div>
               </div>
-              <div class="app-phone-bar">
-                <a href="https://app.dishapyq.online">
-                  <span><span class="hi">प्रैक्टिस शुरू करें</span><span class="en">Start Practicing Now</span></span>
-                  <span aria-hidden="true">→</span>
-                </a>
+
+              <div class="gp-meta-strip">
+                <div class="gp-meta-item">
+                  <strong>16,004+</strong>
+                  <span><span class="hi">द्विभाषी PYQs</span><span class="en">Bilingual PYQs</span></span>
+                </div>
+                <div class="gp-meta-item">
+                  <strong>₹0 Free</strong>
+                  <span><span class="hi">कोर प्रैक्टिस</span><span class="en">Core Practice</span></span>
+                </div>
+                <div class="gp-meta-item">
+                  <strong>HI / EN</strong>
+                  <span><span class="hi">5th-Opt OMR</span><span class="en">5th-Opt OMR</span></span>
+                </div>
+              </div>
+
+              <div class="gp-chips" aria-label="App features">
+                <span class="gp-chip">PYQ Vault</span>
+                <span class="gp-chip">OMR Timer</span>
+                <span class="gp-chip">Disha AI</span>
+                <span class="gp-chip">Mistake Bank</span>
+              </div>
+
+              <a class="gp-install-btn" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">
+                <span class="gp-install-icon-wrap" aria-hidden="true">
+                  <img src="/assets/google-play-icon.svg" alt="" width="13" height="13" />
+                </span>
+                <span class="hi">Google Play से इंस्टॉल करें</span>
+                <span class="en">Install on Google Play</span>
+              </a>
+
+              <div class="gp-listing-foot">
+                <span><span class="hi">ब्राउज़र में भी उपलब्ध</span><span class="en">Also ready on Web</span></span>
+                <a href="https://app.dishapyq.online">app.dishapyq.online ↗</a>
               </div>
             </div>
           </div>
@@ -876,10 +893,12 @@
                 <span class="en">Open app.dishapyq.online</span>
                 <svg class="arrow-move" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
-              <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                <span class="hi">Google Play डाउनलोड</span>
-                <span class="en">Download on Google Play</span>
+              <a class="gp-badge gp-badge--on-dark" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener">
+                <img class="gp-icon" src="/assets/google-play-icon.svg" alt="" width="22" height="22" aria-hidden="true" />
+                <span class="gp-copy">
+                  <span class="gp-kicker"><span class="hi">डाउनलोड करें</span><span class="en">GET IT ON</span></span>
+                  <span class="gp-label">Google Play</span>
+                </span>
               </a>
             </div>
           </div>

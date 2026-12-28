@@ -860,6 +860,9 @@
           </div>
         </div>
         <div class="sticky-pyq-actions">
+          <a class="sticky-pyq-gp-btn" href="https://play.google.com/store/apps/details?id=com.rajexam.prep" target="_blank" rel="noopener" aria-label="Get DISHA PYQ on Google Play" title="Get it on Google Play">
+            <img src="/assets/google-play-icon.svg" alt="" width="16" height="16" aria-hidden="true" />
+          </a>
           <a class="btn btn-primary btn-sm sticky-pyq-cta" href="${appHref}" id="stickyPyqCta"></a>
           <button type="button" class="sticky-pyq-icon-btn" id="stickyBackTop" aria-label="Back to top" title="Back to top">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
