@@ -968,7 +968,7 @@ h1, h2, h3, .font-serif {
 }
 
 .exam-card-tag {
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1532,9 +1532,9 @@ details.faq summary::after {
 
 
 details.faq p {
-  margin: 12px 0 0;
+  margin: 0;
   padding-top: 12px;
-  border-top: 1px solid var(--line-soft);
+  border-top: 0;
   color: var(--ink-soft);
   font-size: 14px;
   line-height: 1.6;
@@ -3901,7 +3901,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   --header-bg: rgba(250, 248, 244, 0.9);
   --shadow-desk: 0 1px 3px rgba(20, 21, 19, 0.05), 0 22px 48px -24px rgba(11, 79, 62, 0.16);
   --shadow-card-hover: 0 1px 2px rgba(20, 21, 19, 0.04), 0 12px 28px -16px rgba(11, 79, 62, 0.16);
-  --shadow-btn: 0 1px 2px rgba(7, 54, 42, 0.18), 0 6px 16px -8px rgba(11, 79, 62, 0.42);
+  --shadow-btn: 0 1px 2px rgba(20, 21, 19, 0.10), 0 4px 12px -4px rgba(20, 21, 19, 0.18);
 }
 
 /* Smooth cross-document page transitions across all 84 static pages */
@@ -4085,7 +4085,7 @@ p, li { text-wrap: pretty; }
 .btn-primary:hover {
   background: var(--accent-deep);
   border-color: var(--accent-deep);
-  box-shadow: 0 2px 4px rgba(7, 54, 42, 0.2), 0 10px 22px -10px rgba(11, 79, 62, 0.5);
+  box-shadow: 0 2px 6px rgba(20, 21, 19, 0.14), 0 8px 18px -8px rgba(20, 21, 19, 0.22);
 }
 .btn:active {
   transform: translateY(0) scale(0.98);
@@ -4209,7 +4209,7 @@ p, li { text-wrap: pretty; }
 .omr-pill {
   background: var(--accent-soft);
   color: var(--accent-deep);
-  font-size: 0.6875rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
 }
 .omr-score {
@@ -4360,8 +4360,8 @@ p, li { text-wrap: pretty; }
 }
 .eyebrow {
   color: var(--accent);
-  font-size: 0.7rem;
-  letter-spacing: 0.11em;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
 }
 .eyebrow::before {
   background: var(--marigold);
@@ -4379,7 +4379,7 @@ p, li { text-wrap: pretty; }
 
 /* Architectural Full-Width Metrics Strip */
 .stats-strip {
-  padding: 0;
+  padding: 12px 0;
   background: var(--surface);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -4534,7 +4534,8 @@ p, li { text-wrap: pretty; }
   font-size: 0.9rem;
   color: #FFFFFF;
   letter-spacing: -0.02em;
-  box-shadow: inset 4px 0 0 rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0) 28%);
 }
 .book-spine.sp-emerald { background: #0B4F3E; }
 .book-spine.sp-marigold { background: #9C660C; }
@@ -4545,7 +4546,7 @@ p, li { text-wrap: pretty; }
 
 .book-shelf-info { flex: 1; min-width: 0; }
 .book-shelf-tag {
-  font-size: 0.6875rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -4768,7 +4769,7 @@ p, li { text-wrap: pretty; }
 .guide-cover-kicker {
   position: relative;
   z-index: 1;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -4789,7 +4790,7 @@ p, li { text-wrap: pretty; }
 }
 .guide-date {
   color: var(--accent);
-  font-size: 0.6875rem;
+  font-size: 0.72rem;
 }
 .guide-body h3 {
   font-family: var(--font-serif);
@@ -4858,9 +4859,14 @@ details.faq p {
 
 /* Comparison Table Polish */
 .compare-card {
+  padding: 8px;
   border-radius: 20px;
   border-color: var(--line-strong);
 }
+.compare-card .compare-mini thead th:first-child { border-top-left-radius: 12px; }
+.compare-card .compare-mini thead th:last-child { border-top-right-radius: 12px; }
+.compare-card .compare-mini tbody tr:last-child th { border-bottom-left-radius: 12px; }
+.compare-card .compare-mini tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
 .compare-mini thead th.col-disha {
   background: var(--accent);
   color: #FFFFFF;
@@ -4945,10 +4951,10 @@ details.faq p {
 .footer-col h3,
 .footer-col h4 {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   margin: 0 0 12px;
   color: var(--muted);
 }
@@ -5138,7 +5144,7 @@ details.faq p {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.6875rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -5210,7 +5216,7 @@ details.faq p {
 .dossier-compare-card:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 2px 6px rgba(20, 21, 19, 0.04), 0 14px 28px -18px rgba(11, 79, 62, 0.22);
+  box-shadow: 0 2px 6px rgba(20, 21, 19, 0.05), 0 14px 28px -18px rgba(20, 21, 19, 0.18);
 }
 
 .dossier-paper-top,
@@ -5254,7 +5260,7 @@ details.faq p {
   align-items: center;
   padding: 3px 9px;
   border-radius: var(--pill);
-  font-size: 0.675rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -5318,7 +5324,7 @@ details.faq p {
   background: var(--marigold-soft);
   border: 1px solid var(--marigold-border);
   color: var(--marigold-ink);
-  font-size: 0.625rem;
+  font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
@@ -5347,7 +5353,7 @@ details.faq p {
 }
 .dossier-pay-label {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
