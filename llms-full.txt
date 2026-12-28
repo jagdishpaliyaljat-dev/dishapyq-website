@@ -20,11 +20,11 @@
 
 ## Core Sections
 1. **Home Dashboard (`https://dishapyq.online/`)**: Quick access to subjects, live tests, PYQ vault, and daily practice.
-2. **Topics & Syllabus (`https://dishapyq.online/topics`)**: 16,004 subject-wise and chapter-wise bilingual MCQs, including dedicated Current Affairs.
-3. **Official PYQ Vault (`https://dishapyq.online/pyq-vault`)**: Authentic exam papers tagged by exam, year, shift, and official answer keys (6 CET 12th Level papers / 719 questions live now; more RPSC/RSSB papers being uploaded).
-4. **Live Mock Tests (`https://dishapyq.online/live-tests`)**: Timed full-length mock exams with 5th Option (E) OMR simulation and real-time leaderboard rankings.
-5. **Test Series (`https://dishapyq.online/test-series`)**: Structured full-length and sectional test series.
-6. **Exam News & Current Affairs (`https://dishapyq.online/news`)**: Official notification summaries, exam dates, and daily GK updates.
+2. **Topics & Syllabus (`https://dishapyq.online/topics/`)**: 16,004 subject-wise and chapter-wise bilingual MCQs, including dedicated Current Affairs.
+3. **Official PYQ Vault (`https://app.dishapyq.online/pyq-vault`)**: Authentic exam papers tagged by exam, year, shift, and official answer keys (6 CET 12th Level papers / 719 questions live now; more RPSC/RSSB papers being uploaded).
+4. **Live Mock Tests (`https://app.dishapyq.online/live-tests`)**: Timed full-length mock exams with 5th Option (E) OMR simulation and real-time leaderboard rankings.
+5. **Test Series (`https://app.dishapyq.online/test-series`)**: Structured full-length and sectional test series.
+6. **Exam News & Current Affairs (`https://dishapyq.online/news/`)**: Official notification summaries, exam dates, and daily GK updates.
 7. **Platform Comparisons**: [DishaPYQ vs Tayari24](https://dishapyq.online/compare/dishapyq-vs-tayari24) and [DishaPYQ vs Testline](https://dishapyq.online/compare/dishapyq-vs-testline).
 
 ## Subject & Topic Landing Pages
@@ -38,8 +38,8 @@
 - [Current Affairs MCQs](https://dishapyq.online/topics/current-affairs) (120 MCQs)
 
 ## Exam Landing Pages
-- [Rajasthan CET 12th Level PYQs](https://dishapyq.online/exam/cet/12th) (6 official papers, 719 questions live)
-- [Rajasthan CET PYQs & Mock Tests](https://dishapyq.online/exam/cet)
+- [Rajasthan CET 12th Level PYQs](https://dishapyq.online/exam/cet-12th) (6 official papers, 719 questions live)
+- [Rajasthan CET Graduate Level PYQs](https://dishapyq.online/exam/cet-graduate)
 
 ## Legal & Organization Pages
 - [About DishaPYQ](https://dishapyq.online/about)

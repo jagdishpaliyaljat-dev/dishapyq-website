@@ -19,12 +19,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dishapyq.online/compare/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://dishapyq.online/compare/dishapyq-vs-tayari24</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -41,30 +35,6 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://dishapyq.online/contact</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://dishapyq.online/privacy-policy</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://dishapyq.online/terms-of-service</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://dishapyq.online/disclaimer</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://dishapyq.online/exam/ras</loc>
@@ -259,12 +229,6 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://dishapyq.online/exams/compare</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://dishapyq.online/exam/animal-attendant</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -360,12 +324,6 @@
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://dishapyq.online/books/compare</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dishapyq.online/book/rbse-rajasthan-adhyayan</loc>
