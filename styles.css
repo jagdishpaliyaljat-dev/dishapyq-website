@@ -5433,3 +5433,388 @@ details.faq p {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   v4: High-Converting Mid-Page DISHA PYQ App Branding & Conversion Cards
+   Zero popups · Editorial restraint · Impeccable & WCAG AA/AAA clean
+   ========================================================================== */
+
+.app-spotlight-section {
+  background: var(--canvas);
+  padding: clamp(2.5rem, 4.5vw, 3.75rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.app-spotlight {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 26px;
+  background: var(--forest-deep);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #FAF8F4;
+  box-shadow: 0 2px 6px rgba(20, 21, 19, 0.08), 0 18px 42px -22px rgba(20, 21, 19, 0.3);
+}
+.app-spotlight::before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  right: -110px;
+  top: -120px;
+  pointer-events: none;
+}
+
+.app-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.app-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+.app-brand-badge img {
+  width: 48px;
+  height: 35px;
+  aspect-ratio: 468 / 341;
+  object-fit: contain;
+  display: block;
+}
+.app-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.app-brand-text strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+.app-brand-text span {
+  font-size: 0.78rem;
+  color: #C7D7D0;
+}
+
+.app-spotlight h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.55rem, 1.15rem + 1.55vw, 2.3rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0 0 12px;
+  max-width: 22ch;
+}
+.app-spotlight-lead {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #D2DFDA;
+  margin: 0 0 20px;
+  max-width: 50ch;
+}
+
+.app-proof-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.app-proof-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: #EEF3F1;
+  line-height: 1.45;
+}
+.app-proof-list svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  stroke: #F0C46B;
+  fill: none;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-spotlight-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.app-spotlight .btn-primary {
+  background: #FAF8F4;
+  color: var(--forest-deep);
+  border-color: #FAF8F4;
+  box-shadow: none;
+}
+.app-spotlight .btn-primary:hover {
+  background: #E6F1ED;
+  border-color: #E6F1ED;
+  color: var(--accent-deep);
+}
+.app-spotlight .btn-secondary {
+  background: transparent;
+  color: #FAF8F4;
+  border-color: rgba(250, 248, 244, 0.36);
+}
+.app-spotlight .btn-secondary:hover {
+  background: rgba(250, 248, 244, 0.12);
+  border-color: rgba(250, 248, 244, 0.6);
+  color: #FFFFFF;
+}
+
+/* Crisp Minimal Phone App Preview (Zero quiz/geography question!) */
+.app-phone-mock {
+  position: relative;
+  z-index: 1;
+  max-width: 340px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 14px;
+  border-radius: 26px;
+  background: #FAF8F4;
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16), 0 18px 36px -18px rgba(0, 0, 0, 0.42);
+}
+.app-phone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 4px 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.app-phone-top-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-phone-top-brand img {
+  width: 36px;
+  height: 26px;
+  aspect-ratio: 468 / 341;
+  object-fit: contain;
+}
+.app-phone-top-brand span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.app-phone-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.app-phone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.app-phone-tile {
+  padding: 13px 12px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.app-phone-tile:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+.app-phone-tile:nth-child(1),
+.app-phone-tile:nth-child(2) {
+  border-bottom: 1px solid var(--line);
+}
+.app-phone-tile-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.app-phone-tile-icon.is-gold {
+  background: var(--marigold-soft);
+  color: var(--marigold-ink);
+}
+.app-phone-tile-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.app-phone-tile strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.app-phone-tile span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.app-phone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.app-phone-bar a {
+  color: #FFFFFF;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+/* Reusable Inline App Conversion Card (Homepage mid-bottom + Exam / Book / News / Topic pages) */
+.app-inline-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 1px 3px rgba(20, 21, 19, 0.04), 0 10px 24px -18px rgba(20, 21, 19, 0.16);
+}
+.app-inline-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.app-inline-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.app-inline-logo img {
+  width: 44px;
+  height: 32px;
+  aspect-ratio: 468 / 341;
+  object-fit: contain;
+  display: block;
+}
+.app-inline-copy {
+  min-width: 0;
+}
+.app-inline-copy strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.app-inline-copy span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.app-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.article-prose .app-inline-card a.btn-primary,
+.app-inline-card a.btn-primary {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+.article-prose .app-inline-card a.btn-secondary,
+.app-inline-card a.btn-secondary {
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+.article-prose .app-inline-card a.btn-secondary:hover,
+.app-inline-card a.btn-secondary:hover {
+  color: var(--accent-deep) !important;
+}
+
+@media (max-width: 900px) {
+  .app-spotlight {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .app-phone-mock {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-spotlight {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+  .app-spotlight-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .app-spotlight-ctas .btn {
+    width: 100%;
+  }
+  .app-inline-card {
+    padding: 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .app-inline-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .app-inline-actions .btn {
+    width: 100%;
+  }
+}
