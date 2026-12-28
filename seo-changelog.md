@@ -2,7 +2,33 @@
 
 > इस लॉग का उद्देश्य Google Search Status Dashboard की अपडेट तारीख़ों और GSC प्रदर्शन ग्राफ़ के साथ हर बड़े वेबसाइट परिवर्तन का सटीक मिलान रखना है।
 
-## 2026-12-28 (Branch `seo/batch-2026-12-28` — P1 Technical Fixes Ready for Review)
+## 2026-12-28 (PART 2 — `seo/part2-batch1-2026-12-28`, `DRY_RUN = false`, `AUTO_MERGE_TO_MAIN = false`)
+- **प्री-अप्लाई जाँचें PASS:** `ras.html` में विज़िबल `[VERIFY]` नोट साफ़ किया (`0` लीक); सभी 5 `datePublished` वास्तविक Git हिस्ट्री से सत्यापित (`rpsc-5th-option`: `2026-12-26T12:56:19.647+00:00`, 3 पेज: `2026-12-27`, `disha-20-20`: `2026-12-28`); `0` डुप्लीकेट JSON-LD, `0` टूटे ToC एंकर, `0` अतिरिक्त `div` टेबल रैपर।
+- **ब्रांच पर लागू:** केवल 5 HTML फ़ाइलें अपडेट (`+136 / -93`), `check-freshness-readonly.py`: `35 → 34` फ़्लैग्ड पेज, `SITEMAP == CANONICAL`: `80/80`।
+- **Local QA PASS:** सभी 5 पेज मोबाइल (`384px`, `overflow=false`, `0` टूटी इमेज, `0` कंसोल एरर) + डेस्कटॉप (`1280px`, `proseTableDisplay=table`, `overflow=false`) + `#sec-3` ToC जंप (`scrollY: 3188`, `top: 82px`)।
+- **`main` (`3489be0`), `_headers`, `_redirects`, `ga-init.js`, Cloudflare, DNS, WAF, R2 अछूते।** अभी मर्ज/पुश नहीं किया गया (`READY_TO_MERGE_TO_MAIN`)।
+
+## 2026-12-28 (PART 2 — `UPDATE_BATCH`, `DRY_RUN = true`, Base Commit `3489be0`)
+- **लाइव कोड/`main`/Cloudflare/R2/`ga-init.js` बदलाव:** शून्य (`DRY_RUN = true`)।
+- **5 ड्राफ़्ट तैयार (`./article-drafts/`):** `rpsc-5th-option-e-omr-mock-test-guide`, `rajasthan-gk-500-one-liner-questions-hindi`, `computer-fundamentals-shortcut-keys-full-forms-hindi`, `ras`, `disha-20-20-rajasthan-gk`। सभी के मूल बैकअप `./article-backups/*-2026-12-28.html` में।
+- **सपोर्टिंग फ़ाइलें:** `scripts/generate-rss-proposal.py` (+ `audit-reports/rss-preview.xml`), `audit-reports/freshness-rollout-plan.md`, `audit-reports/part2-dryrun-report-2026-12-28.md`, और अपडेटेड `offpage-reports/offpage-plan-2026-12-28.md`।
+- **वैलिडेशन:** 5/5 ड्राफ़्ट `PASS` (`Title 50–54c`, `Desc 140–148c`, `h1=1`, `ai-sum=True`, `HowTo` added on 5th-option guide, `0` JSON-LD errors, `0` broken anchors, `0` internal `nofollow`, `0` missing img dims)।
+
+## 2026-12-28 (PART 1 — `PART_1_AUDIT_AND_STRATEGY`, `DRY_RUN = true`, Read-Only)
+- **कोड / Cloudflare / R2 / DNS बदलाव:** शून्य (केवल रीड-ओनली ऑडिट स्क्रिप्ट `scripts/check-freshness-readonly.py` और रिपोर्ट्स बनाई गईं)।
+- **नई जाँचें (AI SEO 2027 Dev Pillar):** Shadow DOM (`False`), Pop-ups/CAPTCHA/Read-More (`False`/`0`), Semantic HTML (PASS), AI Bots अलग-अलग जाँच (9/9 `200 OK`), RSS/XML Feed (`404` गायब), `SITEMAP==CANONICAL` (`80/80`), `book/` visible dates (`0/20`), GA4 custom AI referral tracking (`False`), AI Mention Baseline (10 प्रॉम्प्ट्स)।
+- **हैंडऑफ़ फ़ाइल:** `audit-reports/handoff-summary-part1.md` (`LIVE_UPDATE_ACTIVE = false`)।
+
+## 2026-12-28 (Post-Deploy Full Course+AEO Re-Audit — `AUDIT_ONLY`, `DRY_RUN = true`, Live Commit `3489be0`)
+- **लाइव बदलाव:** शून्य (केवल रीड-ओनली ऑडिट व रणनीति दस्तावेज़)।
+- **नई खोजें:**
+  - `index.html` JSON-LD में `sameAs` और पूरी साइट पर 0 सोशल प्रोफ़ाइल लिंक (`Disha Publication` से ब्रांड अलग करने हेतु तुरंत उपयोगी अवसर)।
+  - `exam/cet-12th.html` आदि में `4×` `quizpro.shop` बाहरी लिंक्स (`rel=NONE`); `40×` Amazon व `40×` Flipkart सही `noopener noreferrer nofollow`।
+  - `0` इंटरनल `nofollow`, `0` बिना डाइमेंशन इमेज (`621` इमेज), `0` `>120 KB` इमेज, `0` Inline CSS >4KB, `0` HTML-to-Text <12%, Rocket Loader OFF, Favicon `200 OK`, `dishapyq-indexnow-2026.txt` `200 OK`।
+  - केवल `1` Heading skip (`exam/rajasthan-police.html`: `H1→H3`) और `1` साल वाला पुराना URL (`news/rajasthan-exams-2026-pyq-strategy-cet-reet-ras-patwari.html` — Permalink Lock)।
+- **नई रिपोर्ट्स:** `keyword-plans/strategy-foundation.md`, `audit-reports/technical-audit-2026-12-28-v2.md`, `keyword-plans/keyword-cluster-map-v2-2026-12-28.md`, `offpage-reports/offpage-plan-v2-2026-12-28.md`।
+
+## 2026-12-28 (Branch `seo/batch-2026-12-28` → Deployed to `main` as `3489be0`)
 - **CLS सुधार (`width`/`height`):** सभी `62` बिना डाइमेंशन वाले `<img>` टैग्स (`topics/`: 40, `exam/`: 16, `news/`: 6) में सटीक वास्तविक पिक्सेल `width`/`height` जोड़े गए (`IMG_NO_DIMS: 62 → 0`)।
 - **`llms-full.txt` सुधार:** विरोधाभासी *"no paid subscription required"* हटाकर `llms.txt` / `pricing.html` के अनुरूप VIP Pass जानकारी जोड़ी और सभी 31 Exam पेज + 2 हब + 6 गाइड + लीगल पेज शामिल किए (`66` URLs)।
 - **`exam/reet.html` व `exam/cet.html` हब अपग्रेड:** दोनों हब पेजों में OG/Twitter कार्ड्स, `CollectionPage` + `BreadcrumbList` + `FAQPage` JSON-LD, तुलनात्मक टेबल, हीरो बैनर (`1200x630`), और मेटा डिस्क्रिप्शन (`148c` / `155c`) जोड़े गए।
