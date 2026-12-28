@@ -2,3 +2,6 @@ sitemap-existing.xml
 news-urls.txt
 .DS_Store
 .agent/
+article-backups/
+audit-reports/
+blogger-articles-log.md
