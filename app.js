@@ -49,6 +49,9 @@
     if (typeof window.__omrRefreshLang === 'function') {
       window.__omrRefreshLang(valid);
     }
+    if (typeof window.__pickerRefreshLang === 'function') {
+      window.__pickerRefreshLang(valid);
+    }
   }
 
   function detectActiveDockKey() {
@@ -365,6 +368,152 @@
     render();
   }
 
+  function initExamPicker() {
+    const section = document.getElementById('examPicker');
+    if (!section) return;
+    const pills = Array.from(section.querySelectorAll('[data-pick-exam]'));
+    const panel = document.getElementById('examPathPanel');
+    const titleEl = document.getElementById('epTitle');
+    const metaEl = document.getElementById('epMeta');
+    const guideLink = document.getElementById('epGuideLink');
+    const booksEl = document.getElementById('epBooks');
+    const ctaSub = document.getElementById('epCtaSub');
+    const appLink = document.getElementById('epAppLink');
+    const appLabel = document.getElementById('epAppLabel');
+
+    const DATA = {
+      ras: {
+        title: { hi: 'RPSC RAS', en: 'RPSC RAS' },
+        meta: { hi: 'RPSC · 150 प्रश्न / 200 अंक · Pay Level-14', en: 'RPSC · 150 Qs / 200 Marks · Pay Level-14' },
+        cta: { hi: 'RAS PYQs हल करें ↗', en: 'Practice RAS PYQs ↗' },
+        books: [
+          ['RBSE Raj. Adhyayan', '/book/rbse-rajasthan-adhyayan'],
+          ['NCERT (6–12)', '/book/ncert-foundation'],
+          ['Raj. Economic Review', '/book/rajasthan-economic-review'],
+        ],
+      },
+      'cet-12th': {
+        title: { hi: 'CET 12th Level', en: 'CET 12th Level' },
+        meta: { hi: 'RSSB · 150 प्रश्न / 300 अंक · 719+ शिफ्ट PYQs', en: 'RSSB · 150 Qs / 300 Marks · 719+ Shift PYQs' },
+        cta: { hi: 'CET 12th PYQs हल करें ↗', en: 'Practice CET 12th PYQs ↗' },
+        books: [
+          ['RBSE Raj. Adhyayan', '/book/rbse-rajasthan-adhyayan'],
+          ['Disha 20-20 GK', '/book/disha-20-20-rajasthan-gk'],
+          ['Computer RSCIT / Daksh', '/book/computer-rscit-daksh'],
+        ],
+      },
+      'cet-graduate': {
+        title: { hi: 'CET Graduate Level', en: 'CET Graduate Level' },
+        meta: { hi: 'RSSB · 150 प्रश्न / 300 अंक · L-5 से L-10 पद', en: 'RSSB · 150 Qs / 300 Marks · L-5 to L-10 Posts' },
+        cta: { hi: 'CET Grad PYQs हल करें ↗', en: 'Practice CET Grad PYQs ↗' },
+        books: [
+          ['RBSE Raj. Adhyayan', '/book/rbse-rajasthan-adhyayan'],
+          ['Raj. Economic Review', '/book/rajasthan-economic-review'],
+          ['Moomal PYQ Review', '/book/moomal-exam-review'],
+        ],
+      },
+      'reet-mains': {
+        title: { hi: 'REET Mains (3rd Grade)', en: 'REET Mains (3rd Grade)' },
+        meta: { hi: 'RSSB · 150 प्रश्न / 300 अंक · Pay Level-10', en: 'RSSB · 150 Qs / 300 Marks · Pay Level-10' },
+        cta: { hi: 'REET Mains PYQs हल करें ↗', en: 'Practice REET Mains ↗' },
+        books: [
+          ['RBSE Raj. Adhyayan', '/book/rbse-rajasthan-adhyayan'],
+          ['Shiksha Manovigyan', '/book/shiksha-manovigyan-psychology'],
+          ['Disha 20-20 GK', '/book/disha-20-20-rajasthan-gk'],
+        ],
+      },
+      'reet-level-1': {
+        title: { hi: 'REET Level 1 (Class 1–5)', en: 'REET Level 1 (Class 1–5)' },
+        meta: { hi: 'BSER · 150 प्रश्न / 150 अंक · पात्रता परीक्षा', en: 'BSER · 150 Qs / 150 Marks · Eligibility Test' },
+        cta: { hi: 'REET L1 PYQs हल करें ↗', en: 'Practice REET L1 PYQs ↗' },
+        books: [
+          ['Shiksha Manovigyan', '/book/shiksha-manovigyan-psychology'],
+          ['RBSE Raj. Adhyayan', '/book/rbse-rajasthan-adhyayan'],
+          ['Mathuria / RS Aggarwal', '/book/mathuria-rs-aggarwal-maths'],
+        ],
+      },
+      patwar: {
+        title: { hi: 'राजस्थान पटवारी (Patwari)', en: 'Rajasthan Patwari' },
+        meta: { hi: 'RSSB · 150 प्रश्न / 300 अंक · Pay Level-5', en: 'RSSB · 150 Qs / 300 Marks · Pay Level-5' },
+        cta: { hi: 'Patwari PYQs हल करें ↗', en: 'Practice Patwari PYQs ↗' },
+        books: [
+          ['Disha 20-20 GK', '/book/disha-20-20-rajasthan-gk'],
+          ['Raghav Prakash Hindi', '/book/raghav-prakash-hindi'],
+          ['Mathuria / RS Aggarwal', '/book/mathuria-rs-aggarwal-maths'],
+        ],
+      },
+      'rssb-ldc': {
+        title: { hi: 'RSSB LDC / Jr. Asst.', en: 'RSSB LDC / Jr. Asst.' },
+        meta: { hi: 'RSSB · लिखित + टाइपिंग · Pay Level-5', en: 'RSSB · Written + Typing · Pay Level-5' },
+        cta: { hi: 'LDC PYQs हल करें ↗', en: 'Practice LDC PYQs ↗' },
+        books: [
+          ['Raghav Prakash Hindi', '/book/raghav-prakash-hindi'],
+          ['Moomal PYQ Review', '/book/moomal-exam-review'],
+          ['Computer RSCIT / Daksh', '/book/computer-rscit-daksh'],
+        ],
+      },
+      'police-si': {
+        title: { hi: 'Rajasthan Police SI', en: 'Rajasthan Police SI' },
+        meta: { hi: 'RPSC · 400 अंक + PET · Pay Level-11', en: 'RPSC · 400 Marks + PET · Pay Level-11' },
+        cta: { hi: 'Police SI PYQs हल करें ↗', en: 'Practice Police SI ↗' },
+        books: [
+          ['Raghav Prakash Hindi', '/book/raghav-prakash-hindi'],
+          ['Hindi Granth Akademi', '/book/hindi-granth-akademi-rajasthan'],
+          ['Moomal PYQ Review', '/book/moomal-exam-review'],
+        ],
+      },
+    };
+
+    let current = 'ras';
+    try {
+      const saved = localStorage.getItem('dishapyq-target-exam');
+      if (saved && DATA[saved]) current = saved;
+    } catch {}
+
+    function render(slug) {
+      const d = DATA[slug] || DATA.ras;
+      const lang = root.getAttribute('data-lang') || 'hi';
+      pills.forEach((p) => {
+        const active = p.dataset.pickExam === slug;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (titleEl) titleEl.textContent = d.title[lang];
+      if (metaEl) metaEl.textContent = d.meta[lang];
+      if (guideLink) guideLink.setAttribute('href', `/exam/${slug}`);
+      if (booksEl) {
+        booksEl.innerHTML = d.books.map(([label, href]) => `<a href="${href}">${label}</a>`).join('');
+      }
+      if (ctaSub) {
+        ctaSub.textContent = lang === 'hi'
+          ? '5th-Option (E) OMR नियम व AI स्पष्टीकरण के साथ।'
+          : 'With 5th-Option (E) OMR checks & AI explanations.';
+      }
+      if (appLink) appLink.setAttribute('href', `https://app.dishapyq.online/exam/${slug}`);
+      if (appLabel) appLabel.textContent = d.cta[lang];
+    }
+
+    function select(slug) {
+      if (!DATA[slug] || slug === current) return;
+      current = slug;
+      try { localStorage.setItem('dishapyq-target-exam', slug); } catch {}
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !panel) {
+        render(slug);
+        return;
+      }
+      panel.classList.add('is-switching');
+      window.setTimeout(() => {
+        render(slug);
+        panel.classList.remove('is-switching');
+      }, 110);
+    }
+
+    pills.forEach((p) => p.addEventListener('click', () => select(p.dataset.pickExam)));
+    window.__pickerRefreshLang = () => render(current);
+    render(current);
+  }
+
   function initExamFilters() {
     const grid = document.getElementById('examGrid');
     const pills = Array.from(document.querySelectorAll('[data-exam-filter]'));
@@ -474,6 +623,7 @@
     }
     enhanceArticlePage();
     initOmrSimulator();
+    initExamPicker();
     initExamFilters();
     initGuideFilters();
     initAtlasTabs();

@@ -5904,3 +5904,197 @@ details.faq p {
 .guide-grid .guide-card .guide-cover {
   border-bottom: 1px solid var(--line-soft);
 }
+
+/* ==========================================================================
+   v6: Compact "Choose Your Exam" Guided Pathfinder (Homepage)
+   Zero nested card borders · Hairline 3-column strip · Impeccable clean
+   ========================================================================== */
+.exam-picker-band {
+  background: var(--canvas);
+  padding: clamp(2rem, 3.8vw, 3rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+.exam-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 16px;
+}
+.exam-picker-head h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+.exam-picker-head p {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.exam-picker-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.exam-picker-pill {
+  min-block-size: 40px;
+  padding: 8px 16px;
+  border-radius: var(--pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.16s var(--ease);
+}
+.exam-picker-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+.exam-picker-pill:active {
+  transform: scale(0.98);
+}
+.exam-picker-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.exam-path-strip {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.95fr;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.exam-path-strip.is-switching {
+  opacity: 0.35;
+  transform: translateY(3px);
+}
+.exam-path-col {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-right: 1px solid var(--line);
+}
+.exam-path-col:last-child {
+  border-right: 0;
+}
+.exam-path-col.is-cta {
+  justify-content: center;
+  align-items: flex-start;
+  background: #F4F8F6;
+}
+.exam-path-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.exam-path-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.exam-path-meta {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.exam-path-link {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.exam-path-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.exam-path-books {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+.exam-path-books a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-soft);
+  transition: color 0.16s var(--ease), padding-inline-start 0.16s var(--ease);
+}
+.exam-path-books a:last-child {
+  border-bottom: 0;
+}
+.exam-path-books a::after {
+  content: "→";
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.exam-path-books a:hover {
+  color: var(--accent-deep);
+  padding-inline-start: 4px;
+}
+.exam-path-books a:hover::after {
+  color: var(--accent);
+}
+.exam-path-cta-sub {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .exam-path-strip {
+    grid-template-columns: 1fr;
+  }
+  .exam-path-col {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 18px 18px;
+  }
+  .exam-path-col:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .exam-picker-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .exam-picker-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .exam-path-col.is-cta .btn {
+    width: 100%;
+  }
+}

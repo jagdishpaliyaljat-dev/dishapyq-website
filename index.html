@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=20261228r8" />
+    <link rel="stylesheet" href="/styles.css?v=20261228r9" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -110,7 +110,7 @@
         ]
       }
     </script>
-    <script src="/app.js?v=20261228r8" defer></script>
+    <script src="/app.js?v=20261228r9" defer></script>
     <script defer src="/ga-init.js"></script>
   </head>
   <body>
@@ -216,6 +216,62 @@
             <div class="metric-cell">
               <div class="metric-num">₹0</div>
               <div class="stat-label"><span class="hi">कोर प्रैक्टिस बिल्कुल फ़्री</span><span class="en">Free Core on Web &amp; App</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.5 COMPACT "CHOOSE YOUR EXAM" GUIDED PATHFINDER -->
+      <section class="exam-picker-band" id="examPicker" aria-labelledby="examPickerHeading">
+        <div class="container">
+          <div class="exam-picker-head">
+            <h2 id="examPickerHeading">
+              <span class="hi">आप किस परीक्षा की तैयारी कर रहे हैं?</span>
+              <span class="en">Which exam are you preparing for?</span>
+            </h2>
+            <p>
+              <span class="hi">1 टैप में अपनी परीक्षा का सीधा गाइड, ज़रूरी किताबें और फ़्री PYQ प्रैक्टिस लिंक पाएँ।</span>
+              <span class="en">Pick your target exam for an instant dossier, core booklist, and free PYQ practice link.</span>
+            </p>
+          </div>
+
+          <div class="exam-picker-pills" role="tablist" aria-label="Target Rajasthan exams">
+            <button type="button" class="exam-picker-pill is-active" role="tab" aria-selected="true" data-pick-exam="ras">RPSC RAS</button>
+            <button type="button" class="exam-picker-pill" role="tab" aria-selected="false" data-pick-exam="cet-12th">CET 12th</button>
+            <button type="button" class="exam-picker-pill" role="tab" aria-selected="false" data-pick-exam="cet-graduate">CET Graduate</button>
+            <button type="button" class="exam-picker-pill" role="tab" aria-selected="false" data-pick-exam="reet-mains">REET Mains</button>
+            <button type="button" class="exam-picker-pill" role="tab" aria-selected="false" data-pick-exam="reet-level-1">REET Level 1</button>
+            <button type="button" class="exam-picker-pill" role="tab" aria-selected="false" data-pick-exam="patwar"><span class="hi">पटवारी</span><span class="en">Patwari</span></button>
+            <button type="button" class="exam-picker-pill" role="tab" aria-selected="false" data-pick-exam="rssb-ldc">RSSB LDC</button>
+            <button type="button" class="exam-picker-pill" role="tab" aria-selected="false" data-pick-exam="police-si">Police SI</button>
+          </div>
+
+          <div class="exam-path-strip" id="examPathPanel" role="tabpanel" aria-live="polite">
+            <div class="exam-path-col">
+              <div class="exam-path-label">01 · <span class="hi">संपूर्ण परीक्षा गाइड</span><span class="en">Exam Dossier</span></div>
+              <div class="exam-path-title" id="epTitle">RPSC RAS</div>
+              <div class="exam-path-meta" id="epMeta">RPSC · 150 प्रश्न / 200 अंक · Pay Level-14</div>
+              <a class="exam-path-link" id="epGuideLink" href="/exam/ras">
+                <span class="hi">सिलेबस, कट-ऑफ़ व PDF खोलें →</span>
+                <span class="en">Open Syllabus, Cut-Off &amp; PDFs →</span>
+              </a>
+            </div>
+
+            <div class="exam-path-col">
+              <div class="exam-path-label">02 · <span class="hi">ज़रूरी 3 किताबें</span><span class="en">Core 3 Books</span></div>
+              <div class="exam-path-books" id="epBooks">
+                <a href="/book/rbse-rajasthan-adhyayan">RBSE Raj. Adhyayan</a>
+                <a href="/book/ncert-foundation">NCERT (6–12)</a>
+                <a href="/book/rajasthan-economic-review">Raj. Economic Review</a>
+              </div>
+            </div>
+
+            <div class="exam-path-col is-cta">
+              <div class="exam-path-label">03 · <span class="hi">सीधे प्रैक्टिस करें</span><span class="en">Practice Free</span></div>
+              <p class="exam-path-cta-sub" id="epCtaSub">5th-Option (E) OMR नियम व AI स्पष्टीकरण के साथ।</p>
+              <a class="btn btn-primary btn-sm" id="epAppLink" href="https://app.dishapyq.online/exam/ras">
+                <span id="epAppLabel">RAS PYQs हल करें ↗</span>
+              </a>
             </div>
           </div>
         </div>
