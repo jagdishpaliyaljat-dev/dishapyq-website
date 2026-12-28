@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=20261228r4" />
+    <link rel="stylesheet" href="/styles.css?v=20261228r5" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -110,7 +110,7 @@
         ]
       }
     </script>
-    <script src="/app.js?v=20261228r4" defer></script>
+    <script src="/app.js?v=20261228r5" defer></script>
     <script defer src="/ga-init.js"></script>
   </head>
   <body>
@@ -119,9 +119,8 @@
 
     <header class="site-header" id="siteHeader">
       <div class="container nav-wrap">
-        <a class="brand" href="/">
-          <img src="/assets/brand-mark.svg" alt="DISHA PYQ logo" width="32" height="32" />
-          <span>DISHA <span class="accent">PYQ</span></span>
+        <a class="brand" href="/" aria-label="DISHA PYQ — Home">
+          <img class="brand-wordmark" src="/assets/brand-logo.webp" alt="DISHA PYQ" width="55" height="40" />
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Main navigation">
@@ -155,10 +154,10 @@
     </header>
 
     <main id="main">
-      <!-- 1. ASYMMETRIC EDITORIAL HERO + ELEVATED INTERACTIVE OMR DESK -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-copy">
+      <!-- 1. CLEAN CENTERED EDITORIAL HERO -->
+      <section class="hero hero-centered">
+        <div class="container">
+          <div class="hero-copy hero-copy-centered">
             <div class="hero-kicker">
               <span class="hi">RPSC · RSSB · BSER · राजस्थान परीक्षाएँ</span>
               <span class="en">RPSC · RSSB · BSER · Rajasthan Exams</span>
@@ -176,7 +175,7 @@
               Practice 16,004+ bilingual Official PYQs, realistic 5th-Option (E) OMR mock tests with 1/3rd negative marking, and instant Disha AI explanations — fast, structured, and distraction-free.
             </p>
 
-            <div class="cta-row">
+            <div class="cta-row hero-cta-centered">
               <a class="btn btn-primary" href="https://app.dishapyq.online">
                 <span class="hi">मुफ़्त प्रैक्टिस शुरू करें</span>
                 <span class="en">Start Free Practice</span>
@@ -189,48 +188,12 @@
               </a>
             </div>
 
-            <div class="trust-row">
+            <div class="trust-row hero-trust-centered">
               <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="hi">कोर प्रैक्टिस ₹0</span><span class="en">Free Core (₹0)</span></span>
               <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="hi">हिंदी व अंग्रेज़ी</span><span class="en">Hindi &amp; English</span></span>
               <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="hi">ऑफ़लाइन PWA + Android</span><span class="en">Offline PWA + Android</span></span>
             </div>
           </div>
-
-          <aside class="omr-card" id="omrSimulator" aria-label="Interactive 5th Option OMR simulator">
-            <div class="omr-top">
-              <span class="omr-pill"><span id="omrTag">राजस्थान भूगोल · PYQ</span></span>
-              <span class="omr-score" id="omrScore">स्कोर: 0.00</span>
-            </div>
-
-            <div class="omr-tabs-row">
-              <div class="omr-tabs" role="tablist" aria-label="Sample questions">
-                <button type="button" class="omr-tab is-active" role="tab" aria-selected="true">Q1</button>
-                <button type="button" class="omr-tab" role="tab" aria-selected="false">Q2</button>
-                <button type="button" class="omr-tab" role="tab" aria-selected="false">Q3</button>
-              </div>
-              <span class="omr-rule-hint tabular">+1 · −1/3 · E=0</span>
-            </div>
-
-            <p class="omr-q" id="omrQuestion">क्षेत्रफल की दृष्टि से राजस्थान का सबसे बड़ा ज़िला कौन-सा है?</p>
-
-            <div class="omr-options" id="omrOptions">
-              <button type="button" class="omr-opt" data-status="wrong"><span class="bubble">A</span><span>बाड़मेर</span></button>
-              <button type="button" class="omr-opt" data-status="correct"><span class="bubble">B</span><span>जैसलमेर</span></button>
-              <button type="button" class="omr-opt" data-status="wrong"><span class="bubble">C</span><span>बीकानेर</span></button>
-              <button type="button" class="omr-opt" data-status="wrong"><span class="bubble">D</span><span>जोधपुर</span></button>
-              <button type="button" class="omr-opt is-skip-row" data-status="skip"><span class="bubble">E</span><span>अनुत्तरित प्रश्न (Skip — 0 अंक)</span></button>
-            </div>
-
-            <div class="omr-feedback" id="omrFeedback" aria-live="polite">
-              <span>कोई विकल्प चुनकर 5th-Option (E) नियम लाइव आज़माएँ।</span>
-            </div>
-
-            <div class="omr-footer">
-              <span class="hi">लाइव OMR डेमो · app.dishapyq.online</span>
-              <span class="en">Live OMR Preview · app.dishapyq.online</span>
-              <button type="button" class="btn-ghost" id="omrNext" style="font-size:0.78rem;font-weight:600;border:0;cursor:pointer;">अगला प्रश्न →</button>
-            </div>
-          </aside>
         </div>
       </section>
 
@@ -781,10 +744,9 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-col">
-            <a class="brand" href="/">
-              <img src="/assets/brand-mark.svg" alt="DISHA PYQ" width="32" height="32" />
-              <span>DISHA <span class="accent">PYQ</span></span>
-            </a>
+            <a class="brand" href="/" aria-label="DISHA PYQ — Home">
+          <img class="brand-wordmark" src="/assets/brand-logo.webp" alt="DISHA PYQ" width="55" height="40" />
+        </a>
             <p class="footer-brand-desc">
               <span class="hi">स्वतंत्र द्विभाषी प्रतियोगी परीक्षा अभ्यास प्लेटफ़ॉर्म। किसी सरकारी बोर्ड या Disha Publication से संबद्ध नहीं।</span>
               <span class="en">Independent bilingual competitive-exam preparation platform. Not affiliated with any government board or Disha Publication.</span>
