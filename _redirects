@@ -30,9 +30,8 @@
 /test-series https://app.dishapyq.online/test-series 301
 /test-series/* https://app.dishapyq.online/test-series/:splat 301
 /test_series https://app.dishapyq.online/test-series 301
-# /topics/* and /exam/* are now served as static SEO landing pages (200 OK) on dishapyq.online
+# /topics/, /topics/* and /exam/* are now served as static SEO landing pages (200 OK) on dishapyq.online
 # (each links directly to https://app.dishapyq.online/... for interactive practice).
-/topics https://app.dishapyq.online/topics 301
 /question https://app.dishapyq.online/question 301
 /question/* https://app.dishapyq.online/question/:splat 301
 /ai-notes https://app.dishapyq.online/ai-notes 301
