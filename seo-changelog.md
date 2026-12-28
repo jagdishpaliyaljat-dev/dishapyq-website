@@ -2,6 +2,14 @@
 
 > इस लॉग का उद्देश्य Google Search Status Dashboard की अपडेट तारीख़ों और GSC प्रदर्शन ग्राफ़ के साथ हर बड़े वेबसाइट परिवर्तन का सटीक मिलान रखना है।
 
+## 2026-12-28 (PART 2 — MERGED & LIVE on `main` Commit `e0c0a07`, GSC Indexed Requested 5/5)
+- **मर्ज:** `seo/part2-batch1-2026-12-28` (`ea8e546`) → `main` (`--no-ff` मर्ज कमिट **`e0c0a07`**, पुश पूर्ण)।
+- **लाइव HTTP QA:** 5/5 URLs `200 OK`, `Title 50–54c`, `Desc 140–148c`, self-canonical, `id="ai-summary"`, `jsonld_bad=0`, `dup={}`, `leaks=[]`, `noindex=False`; असली `HTTP 404` (`/nonexistent-seo-qa-check-20261228`) सत्यापित।
+- **Live Desktop (1280px) QA:** `computer-fundamentals-...` (`8` टेबल्स), `rpsc-5th-option...` (`2` टेबल्स) व `exam/ras` (`9` टेबल्स) — सभी `sw=1280, iw=1280`, `overflow=false`, `proseTableDisplay=table`।
+- **GSC Live Test + Request Indexing (5/5 ✅):** पाँचों URLs पर `"URL is available to Google"` + `"Breadcrumbs: 1 valid item detected"` + **`"Indexing requested"`** (विशेष जीत: 2 पेज पहले `URL is unknown to Google` और 1 पेज `Discovered - currently not indexed` थे!)।
+- **`35 → 34` स्पष्टीकरण:** `book/disha-20-20-rajasthan-gk.html` missing-visible-date सूची से बाहर हुआ; `exam/ras.html` केवल `2023–2025` ऐतिहासिक कट-ऑफ़/PYQ वर्ष मिलान के कारण `[REVIEW]` में दिखा।
+- **रोलबैक बैकअप:** `./article-backups/*-2026-12-28.html` सुरक्षित। अगली समीक्षा विंडो: **`2027-01-11` से `2027-01-25`**।
+
 ## 2026-12-28 (PART 2 — `seo/part2-batch1-2026-12-28`, `DRY_RUN = false`, `AUTO_MERGE_TO_MAIN = false`)
 - **प्री-अप्लाई जाँचें PASS:** `ras.html` में विज़िबल `[VERIFY]` नोट साफ़ किया (`0` लीक); सभी 5 `datePublished` वास्तविक Git हिस्ट्री से सत्यापित (`rpsc-5th-option`: `2026-12-26T12:56:19.647+00:00`, 3 पेज: `2026-12-27`, `disha-20-20`: `2026-12-28`); `0` डुप्लीकेट JSON-LD, `0` टूटे ToC एंकर, `0` अतिरिक्त `div` टेबल रैपर।
 - **ब्रांच पर लागू:** केवल 5 HTML फ़ाइलें अपडेट (`+136 / -93`), `check-freshness-readonly.py`: `35 → 34` फ़्लैग्ड पेज, `SITEMAP == CANONICAL`: `80/80`।
