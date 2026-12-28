@@ -6098,3 +6098,167 @@ details.faq p {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   v7: Smart Scroll-Spy Atlas Tabs + Scroll-Aware Sticky PYQ Bottom Bar
+   ========================================================================== */
+.atlas-tabs-wrap {
+  transition: box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.atlas-tabs-wrap.is-stuck {
+  box-shadow: 0 4px 16px -12px rgba(20, 21, 19, 0.22);
+}
+.atlas-tab {
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.atlas-tab.is-active {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent) !important;
+}
+.atlas-tab.is-active .tab-count {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+.sticky-pyq-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 58;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  transform: translateY(110%);
+  opacity: 0;
+  transition: transform 0.28s var(--ease), opacity 0.24s var(--ease);
+}
+.sticky-pyq-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.sticky-pyq-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(20, 21, 19, 0.08), 0 14px 32px -12px rgba(20, 21, 19, 0.24);
+}
+.sticky-pyq-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.sticky-pyq-logo {
+  width: 38px;
+  height: 28px;
+  aspect-ratio: 468 / 341;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.sticky-pyq-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+.sticky-pyq-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-pyq-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-pyq-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.sticky-pyq-cta {
+  white-space: nowrap;
+}
+.sticky-pyq-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  color: var(--ink-soft);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+.sticky-pyq-icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+}
+.sticky-pyq-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 600px) {
+  .sticky-pyq-bar {
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+  .sticky-pyq-inner {
+    padding: 8px 10px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+  .sticky-pyq-logo {
+    display: none;
+  }
+  .sticky-pyq-title {
+    font-size: 0.8rem;
+  }
+  .sticky-pyq-sub {
+    display: none;
+  }
+  .sticky-pyq-cta {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    min-block-size: 36px;
+  }
+  .sticky-pyq-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.dossier-showcase-head a.btn {
+  text-decoration: none !important;
+}
+
+@media print {
+  .sticky-pyq-bar { display: none !important; }
+}

@@ -52,6 +52,9 @@
     if (typeof window.__pickerRefreshLang === 'function') {
       window.__pickerRefreshLang(valid);
     }
+    if (typeof window.__stickyBarRefreshLang === 'function') {
+      window.__stickyBarRefreshLang(valid);
+    }
   }
 
   function detectActiveDockKey() {
@@ -627,6 +630,7 @@
     initExamFilters();
     initGuideFilters();
     initAtlasTabs();
+    initStickyPyqBar();
     trackRecentlyViewedExam();
     initAtlasDirectory();
     initEligibilityChecker();
@@ -730,25 +734,195 @@
   function initAtlasTabs() {
     const bar = document.querySelector('.atlas-tabs');
     if (!bar) return;
+    const wrap = bar.closest('.atlas-tabs-wrap');
     const links = Array.from(bar.querySelectorAll('.atlas-tab[href^="#"]'));
-    const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    if (!targets.length) return;
-    const setActive = (id) => {
-      links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
+    const pairs = links
+      .map((a) => {
+        const target = document.querySelector(a.getAttribute('href'));
+        return target ? { a, target, id: target.id } : null;
+      })
+      .filter(Boolean);
+    if (!pairs.length) return;
+
+    let currentId = pairs[0].id;
+    let clickLockUntil = 0;
+
+    const scrollTabIntoBar = (el) => {
+      if (bar.scrollWidth <= bar.clientWidth) return;
+      const targetLeft = el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2;
+      bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
     };
-    links.forEach((a) => {
-      a.addEventListener('click', () => {
-        const id = a.getAttribute('href').slice(1);
-        setActive(id);
+
+    const setActive = (id, forceScroll) => {
+      if (id === currentId && !forceScroll) return;
+      currentId = id;
+      pairs.forEach((p) => {
+        const active = p.id === id;
+        p.a.classList.toggle('is-active', active);
+        if (active) {
+          p.a.setAttribute('aria-current', 'location');
+          scrollTabIntoBar(p.a);
+        } else {
+          p.a.removeAttribute('aria-current');
+        }
+      });
+    };
+    pairs[0].a.setAttribute('aria-current', 'location');
+
+    pairs.forEach((p) => {
+      p.a.addEventListener('click', () => {
+        clickLockUntil = Date.now() + 700;
+        setActive(p.id, true);
       });
     });
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length) setActive(visible[0].target.id);
-      }, { rootMargin: '-120px 0px -65% 0px', threshold: 0 });
-      targets.forEach((t) => io.observe(t));
+
+    let rafPending = false;
+    const computeActive = () => {
+      rafPending = false;
+      if (wrap) {
+        wrap.classList.toggle('is-stuck', wrap.getBoundingClientRect().top <= 68);
+      }
+      if (Date.now() < clickLockUntil) return;
+      const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActive(pairs[pairs.length - 1].id, false);
+        return;
+      }
+      // Deterministic Scroll-Spy: pick last section whose top crossed 220px threshold
+      let chosen = pairs[0].id;
+      const threshold = 220;
+      for (let i = 0; i < pairs.length; i += 1) {
+        if (pairs[i].target.getBoundingClientRect().top <= threshold) {
+          chosen = pairs[i].id;
+        }
+      }
+      setActive(chosen, false);
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(computeActive);
+      }
+    }, { passive: true });
+    computeActive();
+  }
+
+  // Smart Scroll-Aware Sticky Bottom PYQ Bar + Back-to-Top (exam, book, topic, news articles)
+  function initStickyPyqBar() {
+    const path = (window.location.pathname || '').replace(/\.html$/, '').replace(/\/$/, '');
+    let mode = null;
+    let slug = '';
+    if (/^\/exam\/([a-z0-9-]+)$/.test(path)) {
+      mode = 'exam';
+      slug = path.split('/')[2];
+    } else if (/^\/book\/([a-z0-9-]+)$/.test(path)) {
+      mode = 'book';
+      slug = path.split('/')[2];
+    } else if (/^\/topics\/([a-z0-9-]+)$/.test(path)) {
+      mode = 'topic';
+      slug = path.split('/')[2];
+    } else if (/^\/news\/([a-z0-9-]+)$/.test(path)) {
+      mode = 'news';
+      slug = path.split('/')[2];
     }
+    if (!mode) return;
+    if (document.querySelector('.sticky-pyq-bar')) return;
+    try {
+      if (sessionStorage.getItem('dishapyq-sticky-dismissed') === '1') return;
+    } catch {}
+
+    const rawTitle = (document.querySelector('h1')?.textContent || document.title || 'DISHA PYQ')
+      .split('—')[0]
+      .split(':')[0]
+      .split('|')[0]
+      .trim()
+      .slice(0, 38);
+
+    const appHref = mode === 'exam'
+      ? `https://app.dishapyq.online/exam/${slug}`
+      : mode === 'topic'
+        ? `https://app.dishapyq.online/topics/${slug}`
+        : mode === 'book'
+          ? 'https://app.dishapyq.online/pyq-vault'
+          : 'https://app.dishapyq.online/live-tests';
+
+    const bar = document.createElement('aside');
+    bar.className = 'sticky-pyq-bar';
+    bar.setAttribute('aria-label', 'Quick practice bar');
+    bar.innerHTML = `
+      <div class="sticky-pyq-inner">
+        <div class="sticky-pyq-left">
+          <img class="sticky-pyq-logo" src="/assets/brand-logo.webp" alt="DISHA PYQ" width="38" height="28" />
+          <div class="sticky-pyq-meta">
+            <strong class="sticky-pyq-title">${rawTitle}</strong>
+            <span class="sticky-pyq-sub" id="stickyPyqSub"></span>
+          </div>
+        </div>
+        <div class="sticky-pyq-actions">
+          <a class="btn btn-primary btn-sm sticky-pyq-cta" href="${appHref}" id="stickyPyqCta"></a>
+          <button type="button" class="sticky-pyq-icon-btn" id="stickyBackTop" aria-label="Back to top" title="Back to top">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+          <button type="button" class="sticky-pyq-icon-btn" id="stickyDismiss" aria-label="Hide bar" title="Hide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>`;
+    document.body.appendChild(bar);
+
+    const subEl = bar.querySelector('#stickyPyqSub');
+    const ctaEl = bar.querySelector('#stickyPyqCta');
+    const refreshLang = (l) => {
+      const lang = l || root.getAttribute('data-lang') || 'hi';
+      if (subEl) {
+        subEl.textContent = lang === 'hi'
+          ? '5th-Option (E) OMR · बिल्कुल फ़्री'
+          : '5th-Option (E) OMR · Free Practice';
+      }
+      if (ctaEl) {
+        const label = mode === 'news'
+          ? (lang === 'hi' ? 'मॉक टेस्ट दें ↗' : 'Take Mock Test ↗')
+          : mode === 'book'
+            ? (lang === 'hi' ? 'PYQs हल करें ↗' : 'Practice PYQs ↗')
+            : (lang === 'hi' ? 'फ़्री PYQ हल करें ↗' : 'Solve PYQs Free ↗');
+        ctaEl.textContent = label;
+      }
+    };
+    window.__stickyBarRefreshLang = refreshLang;
+    refreshLang();
+
+    bar.querySelector('#stickyBackTop')?.addEventListener('click', () => {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+
+    bar.querySelector('#stickyDismiss')?.addEventListener('click', () => {
+      bar.classList.remove('is-visible');
+      try { sessionStorage.setItem('dishapyq-sticky-dismissed', '1'); } catch {}
+      window.setTimeout(() => bar.remove(), 260);
+    });
+
+    const footer = document.querySelector('.site-footer');
+    let raf = false;
+    const updateVisibility = () => {
+      raf = false;
+      if (!document.body.contains(bar)) return;
+      const pastHero = window.scrollY > 420;
+      let nearFooter = false;
+      if (footer) {
+        const r = footer.getBoundingClientRect();
+        nearFooter = r.top < window.innerHeight - 20;
+      }
+      bar.classList.toggle('is-visible', pastHero && !nearFooter);
+    };
+    window.addEventListener('scroll', () => {
+      if (!raf) {
+        raf = true;
+        window.requestAnimationFrame(updateVisibility);
+      }
+    }, { passive: true });
+    updateVisibility();
   }
 
   // Recently Viewed Exams (localStorage — zero login needed)
