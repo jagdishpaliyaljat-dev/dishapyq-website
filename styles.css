@@ -1081,7 +1081,7 @@ h1, h2, h3, .font-serif {
   border-color: var(--emerald-border);
 }
 .card-icon.indigo {
-  background: #EEF2FF;
+  background: #EDF3F8;
   color: var(--indigo);
   border-color: rgba(30, 64, 107, 0.20);
 }
@@ -1776,7 +1776,7 @@ details.faq p {
    Timeline Log, Syllabus Overlap, Changelog & Print Checklist
    ────────────────────────────────────────────── */
 .elig-card {
-  background: linear-gradient(135deg, #F6F2FF 0%, #FFFFFF 100%);
+  background: linear-gradient(135deg, #F3F8F6 0%, #FFFFFF 100%);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-lg);
   padding: 20px 22px;
@@ -2183,14 +2183,25 @@ details.faq p {
 }
 
 .atlas-select {
-  padding: 10px 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 10px 36px 10px 14px;
   border-radius: var(--pill);
   border: 1px solid var(--line);
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234A504B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 14px 14px;
   color: var(--ink);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.atlas-select:hover {
+  border-color: var(--line-strong);
+  background-color: #FCFBF9;
 }
 .atlas-select:focus {
   border-color: var(--accent);
@@ -2341,7 +2352,7 @@ details.faq p {
   justify-content: center;
   width: 40px;
   height: 40px;
-  margin-top: 18px;
+  margin-top: 22px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -2696,7 +2707,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   justify-content: space-between;
   gap: 14px;
   padding: 18px 22px;
-  background: linear-gradient(135deg, #F6F2FF 0%, #FFFFFF 100%);
+  background: linear-gradient(135deg, #F3F8F6 0%, #FFFFFF 100%);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius);
   margin-bottom: 34px;
@@ -2864,9 +2875,8 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   gap: 16px;
   margin: 26px 0;
   padding: 20px 22px;
-  background: linear-gradient(135deg, #F6F2FF 0%, #FFFFFF 100%);
+  background: linear-gradient(135deg, #F3F8F6 0%, #FFFFFF 100%);
   border: 1px solid var(--accent-border);
-  border-left: 4px solid var(--accent);
   border-radius: var(--radius-sm);
 }
 
@@ -3511,7 +3521,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 
 /* Compact Collapsible Book Stack Finder */
 .ba-finder-details {
-  background: linear-gradient(180deg, #faf8ff 0%, #f3effd 100%);
+  background: linear-gradient(180deg, #F6FAF8 0%, #EDF5F2 100%);
   border: 1px solid rgba(11, 79, 62, 0.22);
   border-radius: var(--radius-md);
   margin-bottom: 20px;
@@ -3615,15 +3625,15 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--bc, var(--accent));
+  border-top: 2px solid var(--bc, var(--accent));
   border-radius: var(--radius-md);
   padding: 14px 15px 12px;
   gap: 10px;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 .book-card:hover {
-  border-color: var(--bc, #a78bfa);
-  box-shadow: 0 10px 24px -16px rgba(15, 11, 31, 0.22);
+  border-color: var(--bc, var(--accent));
+  box-shadow: 0 10px 24px -16px rgba(20, 21, 19, 0.16);
   transform: translateY(-2px);
 }
 .book-card-top {
@@ -3722,7 +3732,7 @@ details.toc-collapse .toc-list { margin-top: 12px; padding-top: 10px; border-top
 .bc-govt   { --bc: #0E6B4F; --bc-soft: #ecfdf5; --bc-ink: #09503B; --bc-line: rgba(5,150,105,.22); }
 .bc-curr   { --bc: #d97706; --bc-soft: #fffbeb; --bc-ink: #b45309; --bc-line: rgba(217,119,6,.22); }
 .bc-hindi  { --bc: #e11d48; --bc-soft: #fff1f2; --bc-ink: #be123c; --bc-line: rgba(225,29,72,.2); }
-.bc-eng    { --bc: #1E406B; --bc-soft: #eef2ff; --bc-ink: #4338ca; --bc-line: rgba(30,64,107,.20); }
+.bc-eng    { --bc: #1E406B; --bc-soft: #EDF3F8; --bc-ink: #1E406B; --bc-line: rgba(30,64,107,.20); }
 .bc-polity { --bc: #b91c1c; --bc-soft: #fef2f2; --bc-ink: #991b1b; --bc-line: rgba(185,28,28,.18); }
 .bc-sci    { --bc: #0d9488; --bc-soft: #f0fdfa; --bc-ink: #0f766e; --bc-line: rgba(13,148,136,.2); }
 .bc-math   { --bc: #0284c7; --bc-soft: #f0f9ff; --bc-ink: #0369a1; --bc-line: rgba(2,132,199,.2); }
@@ -6874,4 +6884,40 @@ details.faq p {
 
 @media print {
   .sticky-pyq-bar { display: none !important; }
+}
+
+/* ==========================================================================
+   v8: Cross-Page UX Polish (Zero legacy purple · Bespoke controls · Motion)
+   ========================================================================== */
+.card.card-featured {
+  border-top: 2px solid var(--accent);
+}
+.compare-swap-btn {
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), transform 0.2s var(--ease);
+}
+.compare-swap-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: scale(1.05);
+}
+.compare-picker .atlas-select {
+  padding-right: 34px;
+}
+@media (max-width: 680px) {
+  .compare-picker .compare-swap-btn {
+    margin: 4px auto;
+    transform: rotate(90deg);
+  }
+  .compare-picker .compare-swap-btn:hover {
+    transform: rotate(90deg) scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .compare-swap-btn,
+  .atlas-select {
+    transition: none;
+  }
+  .compare-swap-btn:hover {
+    transform: none;
+  }
 }
