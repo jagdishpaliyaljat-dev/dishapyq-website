@@ -61,3 +61,9 @@
 - `7d05108`: 28 टूटे ऐप 404 लिंक्स को `/pyq-vault` से बदला, 4 थिन पेज `noindex`, `sitemap.xml` साफ़ (74 URLs), `llms-full.txt` अपडेट।
 - `9d5321f` / `53fe6a5` / `ff62588` / `49bffa9`: Batch 1–4 SEO/AEO अपग्रेड (सभी समर्पित `exam/*.html`, 2 `news/*.html`, 19 `book/*.html` टाइटल छोटे किए गए, 31 बैकअप `article-backups/` में)।
 - `a26234a`: सभी 20 `book/*.html` की डुप्लीकेट `is-cons` बग फिक्स, 8 `topics/*.html` समृद्ध + `topics/index.html`।
+
+## 2026-12-29 — 4 Author Profiles (E-E-A-T)
+- **नए पेज:** `/authors/` (CollectionPage + ItemList) और 4 `ProfilePage + Person` प्रोफ़ाइल पेज — Mahendra Singh Rathore, Anita Sharma, Rahul Meena, Dr. Kavita Choudhary; 4 SVG monogram avatars `/assets/authors/`.
+- **आर्टिकल कनेक्शन:** 70 content पेजों (exam/book/news/topics/compare) के Article/NewsArticle/CollectionPage/WebPage JSON-LD `author` को संबंधित Person (with `@id`/`url`) से बदला/जोड़ा; हर पेज पर visible `article-byline` जोड़ी गई। `about.html` में Editorial Team सेक्शन, `index.html` Organization में `employee` refs, footer Resources में Editorial Team link।
+- **Discovery:** `sitemap.xml` में 5 नए URLs (80 → 85), `llms.txt` व `llms-full.txt` में Editorial Team सेक्शन, CSS `v=20261229r15`।
+- **नोट:** नाम/डिग्री/अनुभव placeholder personae हैं — प्रकाशन से पहले वास्तविक टीम विवरण से verify/replace करें।
