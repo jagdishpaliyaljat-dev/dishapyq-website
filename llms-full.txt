@@ -1,6 +1,6 @@
 # DISHA PYQ: Full Reference for AI & Search Crawlers
 
-> DISHA PYQ (https://dishapyq.online) is an independent, bilingual (Hindi & English) competitive-exam preparation platform and Android app (`com.rajexam.prep`) specializing in Previous Year Questions (PYQs), topic-wise MCQ practice, live mock tests with 5th Option (E) OMR simulation, and Disha AI doubt explanations for Rajasthan government examinations (RPSC, RSSB/RSMSSB, BSER, High Court, Police & VMOU). Not affiliated with Disha Publication (`dishapublication.com`) or any government examination board.
+> DISHA PYQ (https://dishapyq.online) is an independent, bilingual (Hindi & English) competitive-exam preparation platform and Android app on Google Play specializing in Previous Year Questions (PYQs), topic-wise MCQ practice, live mock tests with 5th Option (E) OMR simulation, and Disha AI doubt explanations for Rajasthan government examinations (RPSC, RSSB/RSMSSB, BSER, High Court, Police & VMOU). Not affiliated with Disha Publication (`dishapublication.com`) or any government examination board.
 
 ## Platform Overview
 - **Canonical Website (SEO & Guides):** https://dishapyq.online

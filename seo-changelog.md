@@ -72,3 +72,7 @@
 - **Confirmed official profiles जोड़े:** Telegram `https://t.me/dishapyq20`, Instagram `https://www.instagram.com/disha.pyq`, X `https://x.com/dishapyq`.
 - `index.html` / `about.html` के Organization JSON-LD में `sameAs` array; सभी 90 HTML पेजों के footer में `footer-social` icons (`rel="me noopener"`, accessible labels) जोड़े गए; `llms.txt` / `llms-full.txt` में पुराना Telegram URL update + Instagram/X links; CSS `v=20261229r16`.
 - **Disha Publication disambiguation:** footer का "Not affiliated with Disha Publication" note पहले से है; अब verified social `sameAs` + `rel="me"` links भी entity signals मजबूत करते हैं।
+
+## 2026-12-29 — Package Name Visible Text हटाया
+- सभी 89 footer pages से `Package: com.rajexam.prep` line हटाई; home page का `Independent · com.rajexam.prep` → `Independent · Google Play`; about/disclaimer/privacy/terms/compare/news body व meta/JSON-LD से visible package name हटाया।
+- Google Play links के URLs (और `llms` links) unchanged हैं क्योंकि store link के लिए package id ज़रूरी है; `llms-full.txt` का plain text mention भी हटाया।
