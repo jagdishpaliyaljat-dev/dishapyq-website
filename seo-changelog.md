@@ -79,3 +79,6 @@
 
 ## 2026-12-29 — Homepage Title Shortened
 - Homepage `<title>` 65 → 55 chars: `DISHA PYQ — RPSC, RAS, CET, REET & Patwari PYQ Practice`; `og:title` व `twitter:title` भी इसी से align किए ताकि search snippet में brand-first title consistently दिखे।
+
+## 2026-12-29 — Homepage Meta Description Trimmed
+- Homepage `<meta name="description">` 207 → 140 chars (राजस्थान + RPSC, RSSB CET, REET, Patwari + Official PYQ + 5th-Option OMR + AI Tutor + 16,004+ प्रश्न फ़्री), ताकि Google SERP में पूरा snippet दिखे।
