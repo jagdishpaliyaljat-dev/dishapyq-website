@@ -76,3 +76,6 @@
 ## 2026-12-29 — Package Name Visible Text हटाया
 - सभी 89 footer pages से `Package: com.rajexam.prep` line हटाई; home page का `Independent · com.rajexam.prep` → `Independent · Google Play`; about/disclaimer/privacy/terms/compare/news body व meta/JSON-LD से visible package name हटाया।
 - Google Play links के URLs (और `llms` links) unchanged हैं क्योंकि store link के लिए package id ज़रूरी है; `llms-full.txt` का plain text mention भी हटाया।
+
+## 2026-12-29 — Homepage Title Shortened
+- Homepage `<title>` 65 → 55 chars: `DISHA PYQ — RPSC, RAS, CET, REET & Patwari PYQ Practice`; `og:title` व `twitter:title` भी इसी से align किए ताकि search snippet में brand-first title consistently दिखे।
