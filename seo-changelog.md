@@ -67,3 +67,8 @@
 - **आर्टिकल कनेक्शन:** 70 content पेजों (exam/book/news/topics/compare) के Article/NewsArticle/CollectionPage/WebPage JSON-LD `author` को संबंधित Person (with `@id`/`url`) से बदला/जोड़ा; हर पेज पर visible `article-byline` जोड़ी गई। `about.html` में Editorial Team सेक्शन, `index.html` Organization में `employee` refs, footer Resources में Editorial Team link।
 - **Discovery:** `sitemap.xml` में 5 नए URLs (80 → 85), `llms.txt` व `llms-full.txt` में Editorial Team सेक्शन, CSS `v=20261229r15`।
 - **नोट:** नाम/डिग्री/अनुभव placeholder personae हैं — प्रकाशन से पहले वास्तविक टीम विवरण से verify/replace करें।
+
+## 2026-12-29 — Social Profiles (sameAs + Footer)
+- **Confirmed official profiles जोड़े:** Telegram `https://t.me/dishapyq20`, Instagram `https://www.instagram.com/disha.pyq`, X `https://x.com/dishapyq`.
+- `index.html` / `about.html` के Organization JSON-LD में `sameAs` array; सभी 90 HTML पेजों के footer में `footer-social` icons (`rel="me noopener"`, accessible labels) जोड़े गए; `llms.txt` / `llms-full.txt` में पुराना Telegram URL update + Instagram/X links; CSS `v=20261229r16`.
+- **Disha Publication disambiguation:** footer का "Not affiliated with Disha Publication" note पहले से है; अब verified social `sameAs` + `rel="me"` links भी entity signals मजबूत करते हैं।
